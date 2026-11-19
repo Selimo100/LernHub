@@ -3,6 +3,34 @@
   publish = "."
   command = ""
 
+# Publish-Root = Repo-Root, also Repo-Dateien explizit sperren, damit nur
+# index.html, 404.html, favicon.svg und summaries/ ausgeliefert werden.
+# (Netlify schliesst .git und netlify.toml ohnehin aus – die Regeln sind der Gürtel
+# zum Hosenträger und decken zusätzlich README, .gitignore und .claude ab.)
+[[redirects]]
+  from = "/.git/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

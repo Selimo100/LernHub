@@ -254,10 +254,12 @@
         line-height: 1.5;
       }
 
+      /* auto-fill statt auto-fit: Gruppen mit nur einer Karte ziehen sie nicht
+         über die volle Breite — alle Fächerkarten bleiben gleich breit. */
       .subjects {
         display: grid;
         gap: 18px;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       }
 
       .school-block {
@@ -371,8 +373,9 @@
 
       .subject-card h3 {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
-        gap: 8px;
+        gap: 2px 8px;
         margin: 0;
         color: var(--subject);
         font-size: 1.15rem;
@@ -506,7 +509,8 @@
         font-size: 1rem;
         border: 1px solid var(--border);
         border-radius: 999px;
-        background: var(--card);
+        /* deckend, weil das Feld über dem dunklen Hero sitzt */
+        background: #fff;
         box-shadow: var(--shadow);
         color: var(--text);
         outline: none;
