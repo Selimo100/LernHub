@@ -22,13 +22,20 @@ abgespeckt: keine PDF-Verwaltung, kein Upload, kein Build-Schritt.
 ## Projektstruktur
 
 ```
-index.html          Startseite: Fächerübersicht + Live-Suche
+index.html          Startseite: Seitenleiste mit Fachregister + Suche
+404.html            Fehlerseite
 favicon.svg         Wortmarke
+logo-bfsu.jpg       Schullogo (zugeschnitten, 640 px)
 netlify.toml        Deploy-Konfiguration (publish = Repo-Root, kein Build)
 summaries/<fach>/   Eigenständige HTML-Zusammenfassungen
 ```
 
 Kein Framework, keine Abhängigkeiten, kein Build. Reines HTML/CSS/JS.
+
+Die Startseite besteht aus einer festen Seitenleiste (Schullogo, Wortmarke,
+Fachregister) und einer Hauptspalte mit Suchfeld und einem Abschnitt pro Fach.
+Auf schmalen Bildschirmen wird die Leiste zur Kopfzeile mit horizontal
+scrollbarer Fachreihe.
 
 ## Neue Zusammenfassung hinzufügen
 
@@ -36,15 +43,17 @@ Die Seiten entstehen mit dem Claude-Code-Skill `/studyhub-summary`, aufgerufen i
 Ordner mit dem Prüfungsmaterial. Das Skill legt die Seite unter
 `summaries/<fach>/<name>.html` ab und trägt den Link in `index.html` ein.
 
-Von Hand geht es genauso – Link in die `.link-list` der passenden `.subject-card`:
+Von Hand ist es genau eine Zeile in der `<ul class="eintraege">` des passenden
+`<section class="fach">`:
 
 ```html
 <li><a href="./summaries/frw/buchungssaetze.html" target="_blank" rel="noopener">Buchungssätze</a></li>
 ```
 
-Die Live-Suche braucht keinen separaten Index: sie liest ihre Einträge beim Laden
-aus dem DOM. Der Platzhalter „Noch keine Zusammenfassungen" verschwindet
-automatisch, sobald eine Karte einen Link enthält.
+Mehr nicht. Das Skript der Startseite baut beim Laden das Fachregister in der
+Seitenleiste, zählt die Einträge je Fach, setzt und entfernt den Hinweis
+„Noch nichts hier." und versorgt die Suche. Zähler und Registereinträge
+deshalb nie von Hand ins HTML schreiben – sie werden beim Laden überschrieben.
 
 Dateinamen: Kleinbuchstaben, `snake_case`, ASCII (Umlaute umschreiben –
 `pruefung`, `loesung`), Endung `.html`.
@@ -55,11 +64,18 @@ Farbpalette (Dopely Palette 04):
 
 | Token | Hex | Verwendung |
 |---|---|---|
-| Dusk Purple | `#120A2A` | Hero-Grund, Theme-Color |
-| Deep Violet | `#4C1D95` | Überschriften, Wortmarke |
-| Bright Purple | `#7C3AED` | Akzent, Buttons, Links |
-| Lavender Glow | `#C4B5FD` | Hero-Highlights, Netz-Knoten |
+| Dusk Purple | `#120A2A` | Fuss des Leisten-Verlaufs, Theme-Color |
+| Deep Violet | `#4C1D95` | Fachüberschriften und ihre Trennlinie |
+| Bright Purple | `#7C3AED` | Fokus, Hover-Marker |
+| Lavender Glow | `#C4B5FD` | Text und Zähler in der Seitenleiste |
 | Violet White | `#F5F3FF` | Seitenhintergrund |
+
+Schrift: **Bricolage Grotesque** für Überschriften, **Public Sans** für den
+Rest, beide über Google Fonts.
+
+Auf der Startseite erscheint bewusst keine Fachsprache – keine Dateipfade,
+Endungen, Klassennamen oder Befehle. Die Seite ist für Lernende, nicht für
+Entwickler.
 
 ## Lokale Vorschau
 
