@@ -1,0 +1,3024 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abschreibungen, Rückstellungen und Rechnungsabgrenzungen – FRW · Prüfungsvorbereitung</title>
+    <meta name="description" content="Vollständige Prüfungsvorbereitung FRW: Abschreibungen, Rückstellungen und aktive/passive Rechnungsabgrenzungen mit Theorie, Beispielen, Übungen und Lösungen." />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <meta name="theme-color" content="#120a2a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --dusk: #120a2a;
+        --deep: #4c1d95;
+        --bright: #7c3aed;
+        --lavender: #c4b5fd;
+        --paper: #f5f3ff;
+
+        --ink: #1d1430;
+        --ink-soft: #5d5578;
+        --rule: #e4def7;
+        --surface: #ffffff;
+        --tint: #faf8ff;
+
+        --soll: #6d28d9;
+        --haben: #0f766e;
+        --warn: #b45309;
+        --warn-bg: #fffbeb;
+        --ok: #15803d;
+        --ok-bg: #f0fdf4;
+        --bad: #b91c1c;
+        --bad-bg: #fef2f2;
+
+        --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+        --text: "Public Sans", "Segoe UI", system-ui, sans-serif;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition-duration: 0.01ms !important; }
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--text);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ---------- Layout ---------- */
+      .layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: auto;
+        background: var(--dusk);
+        color: var(--lavender);
+        padding: 22px 18px 28px;
+        border-right: 1px solid #1f1240;
+      }
+
+      .logo { display: flex; gap: 12px; align-items: center; margin-bottom: 22px; }
+      .logo .mark {
+        width: 40px; height: 40px; flex: none; border-radius: 11px;
+        background: linear-gradient(135deg, var(--bright), var(--lavender));
+      }
+      .logo strong {
+        display: block; font-family: var(--display); font-weight: 700;
+        font-size: 15px; color: #fff; line-height: 1.25; letter-spacing: -0.01em;
+      }
+      .logo span { display: block; font-size: 11.5px; color: #9c8fc9; margin-top: 2px; }
+
+      .toc ul { list-style: none; margin: 0; padding: 0; }
+      .toc > ul > li > a {
+        display: block; padding: 7px 10px; border-radius: 8px;
+        color: #cbbdf2; text-decoration: none; font-size: 13.5px; line-height: 1.35;
+      }
+      .toc a:hover, .toc a:focus-visible { background: #241347; color: #fff; }
+      .toc .grp {
+        font-family: var(--display); font-size: 10.5px; font-weight: 700;
+        letter-spacing: 0.1em; text-transform: uppercase; color: #7b6aae;
+        padding: 16px 10px 5px;
+      }
+      .sidebar-note {
+        margin: 22px 0 0; padding: 12px; border-radius: 10px;
+        background: #1c1038; border: 1px solid #2c1a55;
+        font-size: 12.5px; line-height: 1.5; color: #b7a7e4;
+      }
+      .sidebar-note em { color: #e4dbff; }
+      h1, h2, h3, h4 { overflow-wrap: break-word; }
+
+      .content { min-width: 0; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 44px); }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: linear-gradient(150deg, var(--dusk) 0%, var(--deep) 62%, #5b21b6 100%);
+        color: #fff; padding: clamp(36px, 6vw, 62px) 0 clamp(32px, 5vw, 50px);
+      }
+      .eyebrow {
+        font-family: var(--display); font-size: 11.5px; font-weight: 700;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--lavender);
+        margin: 0 0 12px;
+      }
+      header.hero h1 {
+        font-family: var(--display); font-weight: 800;
+        font-size: clamp(28px, 5.2vw, 46px); line-height: 1.08;
+        letter-spacing: -0.025em; margin: 0 0 14px; color: #fff;
+      }
+      header.hero p.lede {
+        margin: 0; max-width: 62ch; font-size: clamp(15px, 1.6vw, 17.5px);
+        color: #dcd2f7; line-height: 1.6;
+      }
+      .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .fact {
+        background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(196, 181, 253, 0.3);
+        border-radius: 999px; padding: 6px 14px; font-size: 13px; color: #ece7fb;
+      }
+      .fact b { color: #fff; font-weight: 600; }
+
+      /* ---------- Sections ---------- */
+      main { padding: clamp(28px, 4vw, 48px) 0 60px; }
+      section { scroll-margin-top: 16px; margin: 0 0 clamp(34px, 5vw, 56px); }
+
+      h2 {
+        font-family: var(--display); font-weight: 700;
+        font-size: clamp(21px, 3vw, 29px); line-height: 1.15; letter-spacing: -0.02em;
+        margin: 0 0 6px; color: var(--dusk);
+        padding-top: 14px; border-top: 3px solid var(--rule);
+      }
+      h2 .num {
+        display: inline-block; font-size: 0.55em; color: var(--bright);
+        vertical-align: 0.35em; margin-right: 10px; letter-spacing: 0.08em;
+      }
+      h3 {
+        font-family: var(--display); font-weight: 700; font-size: clamp(16.5px, 2vw, 20px);
+        margin: 30px 0 8px; color: var(--deep); letter-spacing: -0.01em;
+      }
+      h4 {
+        font-family: var(--display); font-weight: 700; font-size: 15px;
+        margin: 22px 0 6px; color: var(--ink);
+      }
+      p { margin: 0 0 12px; }
+      .sub { color: var(--ink-soft); margin: 0 0 20px; font-size: 15px; max-width: 70ch; }
+      ul, ol { margin: 0 0 14px; padding-left: 22px; }
+      li { margin: 0 0 6px; }
+      strong { font-weight: 600; }
+      em { font-style: normal; font-weight: 600; color: var(--deep); }
+      code {
+        font-family: var(--mono); font-size: 0.88em; background: #ede9fe;
+        padding: 1.5px 5px; border-radius: 4px; color: #5b21b6;
+      }
+      a { color: var(--bright); }
+
+      /* ---------- Cards ---------- */
+      .card {
+        background: var(--surface); border: 1px solid var(--rule);
+        border-radius: 14px; padding: clamp(16px, 2.4vw, 24px); margin: 0 0 18px;
+      }
+      .card > :last-child, .box > :last-child, .note > :last-child { margin-bottom: 0; }
+
+      .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
+      .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
+
+      .box {
+        border-radius: 12px; padding: 14px 16px; margin: 0 0 16px;
+        border-left: 4px solid var(--bright); background: var(--tint);
+        border-top: 1px solid var(--rule); border-right: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      .box .lab {
+        font-family: var(--display); font-size: 11px; font-weight: 700;
+        letter-spacing: 0.1em; text-transform: uppercase; color: var(--bright);
+        display: block; margin-bottom: 5px;
+      }
+      .box.merke { border-left-color: var(--deep); }
+      .box.merke .lab { color: var(--deep); }
+      .box.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+      .box.warn .lab { color: var(--warn); }
+      .box.tip { border-left-color: var(--ok); background: var(--ok-bg); }
+      .box.tip .lab { color: var(--ok); }
+      .box.err { border-left-color: var(--bad); background: var(--bad-bg); }
+      .box.err .lab { color: var(--bad); }
+
+      /* ---------- Tabellen ---------- */
+      .tw { overflow-x: auto; margin: 0 0 16px; -webkit-overflow-scrolling: touch; }
+      table { border-collapse: collapse; width: 100%; min-width: 440px; font-size: 14.5px; background: var(--surface); }
+      caption {
+        text-align: left; font-size: 12.5px; color: var(--ink-soft);
+        padding: 0 0 7px; font-weight: 500;
+      }
+      th, td { border: 1px solid var(--rule); padding: 8px 11px; text-align: left; vertical-align: top; }
+      thead th { background: #efeafe; color: var(--deep); font-weight: 600; font-size: 13px; }
+      tbody tr:nth-child(even) { background: var(--tint); }
+      td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      /* ---------- Buchungssatz ---------- */
+      .bs { margin: 0 0 14px; }
+      .bs table { min-width: 380px; }
+      .bs th:nth-child(1) { width: 38%; }
+      .bs th:nth-child(2) { width: 38%; }
+      .bs .s { color: var(--soll); font-weight: 600; }
+      .bs .h { color: var(--haben); font-weight: 600; }
+      .bs thead th:nth-child(1) { color: var(--soll); }
+      .bs thead th:nth-child(2) { color: var(--haben); }
+
+      .formel {
+        background: var(--dusk); color: #e9e2ff; border-radius: 12px;
+        padding: 16px 18px; margin: 0 0 16px; font-size: 15.5px; line-height: 1.75;
+      }
+      .formel b { color: var(--lavender); font-weight: 600; }
+      .formel .f {
+        display: block; font-family: var(--mono); font-size: 14.5px;
+        background: rgba(255,255,255,0.07); border-radius: 7px;
+        padding: 9px 12px; margin: 8px 0;
+      }
+
+      /* ---------- Zeitstrahl ---------- */
+      .strahl {
+        position: relative; margin: 10px 0 18px; padding: 26px 0 8px;
+        border-top: 2px solid var(--lavender);
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      }
+      .strahl .pt { position: relative; font-size: 12.5px; color: var(--ink-soft); text-align: center; }
+      .strahl .pt::before {
+        content: ""; position: absolute; top: -33px; left: 50%; transform: translateX(-50%);
+        width: 11px; height: 11px; border-radius: 50%; background: var(--bright);
+        border: 2px solid var(--paper);
+      }
+      .strahl .pt b { display: block; color: var(--dusk); font-size: 13px; }
+      .strahl .pt.grenze::before { background: var(--warn); }
+      .strahl .pt.grenze b { color: var(--warn); }
+
+      /* ---------- Chips ---------- */
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
+      .chip {
+        font-size: 12.5px; padding: 4px 11px; border-radius: 999px;
+        background: #ede9fe; color: var(--deep); border: 1px solid #ddd3fb; font-weight: 500;
+      }
+      .chip.a { background: #ecfdf5; color: var(--haben); border-color: #a7f3d0; }
+      .chip.p { background: #fef3c7; color: var(--warn); border-color: #fde68a; }
+
+      /* ---------- Übungen ---------- */
+      .lvl {
+        display: inline-block; font-family: var(--display); font-size: 10.5px;
+        font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+        padding: 3px 9px; border-radius: 6px; margin-bottom: 9px;
+      }
+      .l1 { background: #dcfce7; color: #166534; }
+      .l2 { background: #dbeafe; color: #1e40af; }
+      .l3 { background: #ede9fe; color: #5b21b6; }
+      .l4 { background: #fef3c7; color: #92400e; }
+      .l5 { background: #fee2e2; color: #991b1b; }
+
+      .ue { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: clamp(15px, 2.2vw, 22px); margin: 0 0 16px; }
+      .ue h4 { margin-top: 0; }
+      .ue .pts { float: right; font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+
+      details {
+        margin: 12px 0 0; border: 1px solid #c7e9d4; border-radius: 10px;
+        background: var(--ok-bg); overflow: hidden;
+      }
+      details > summary {
+        cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 14px;
+        color: var(--ok); list-style: none; user-select: none;
+      }
+      details > summary::-webkit-details-marker { display: none; }
+      details > summary::before { content: "▸ "; display: inline-block; transition: transform 0.15s; }
+      details[open] > summary::before { content: "▾ "; }
+      details > summary:focus-visible { outline: 2px solid var(--ok); outline-offset: -2px; }
+      .loesung { padding: 0 14px 14px; font-size: 14.5px; border-top: 1px solid #c7e9d4; padding-top: 12px; }
+      .loesung table { background: #fff; }
+      .loesung .step {
+        font-family: var(--display); font-size: 11px; font-weight: 700;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ok);
+        margin: 14px 0 4px;
+      }
+      .loesung .step:first-child { margin-top: 0; }
+
+      /* ---------- Checkliste ---------- */
+      .check { list-style: none; padding: 0; }
+      .check li {
+        position: relative; padding-left: 28px; margin-bottom: 9px;
+      }
+      .check li::before {
+        content: ""; position: absolute; left: 0; top: 4px;
+        width: 16px; height: 16px; border: 2px solid var(--lavender);
+        border-radius: 4px;
+      }
+
+      footer {
+        border-top: 1px solid var(--rule); padding: 26px 0 40px;
+        color: var(--ink-soft); font-size: 14px;
+      }
+      footer a { color: var(--bright); text-decoration: none; font-weight: 600; }
+      footer a:hover { text-decoration: underline; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 980px) {
+        .layout { display: block; }
+        .sidebar { position: static; height: auto; border-right: 0; padding: 18px 16px 20px; }
+        .toc > ul { display: flex; flex-wrap: wrap; gap: 5px; }
+        .toc > ul > li > a { padding: 5px 10px; background: #231345; border-radius: 999px; font-size: 12.5px; }
+        .toc .grp { width: 100%; padding: 10px 2px 3px; }
+        .sidebar-note { display: none; }
+      }
+      @media print {
+        .sidebar { display: none; }
+        .layout { display: block; }
+        details { break-inside: avoid; }
+        details[open] { background: #fff; }
+        body { background: #fff; font-size: 11pt; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="mark"></div>
+          <div>
+            <strong>Abschluss&shy;buchungen</strong>
+            <span>FRW · Abschreibungen, Rückstellungen, Abgrenzungen</span>
+          </div>
+        </div>
+        <nav class="toc" aria-label="Seitennavigation">
+          <ul>
+            <li class="grp">Orientierung</li>
+            <li><a href="#ueberblick">1 · Der rote Faden</a></li>
+            <li><a href="#pruefungsfokus">2 · Prüfungsfokus</a></li>
+
+            <li class="grp">Abschreibungen</li>
+            <li><a href="#abschr-basis">3 · Grundidee und Erfolgsregel</a></li>
+            <li><a href="#abschr-methode">4 · Direkt oder indirekt</a></li>
+            <li><a href="#abschr-verfahren">5 · Linear oder degressiv</a></li>
+            <li><a href="#abschr-saetze">6 · Sätze der Steuerverwaltung</a></li>
+            <li><a href="#abschr-verkauf">7 · Verkauf von Anlagevermögen</a></li>
+            <li><a href="#abschr-wirkung">8 · Erfolg, Liquidität, stille Reserven</a></li>
+
+            <li class="grp">Rechnungsabgrenzungen</li>
+            <li><a href="#ra-basis">9 · Die Jahresgrenze</a></li>
+            <li><a href="#ra-faelle">10 · Die vier Falltypen</a></li>
+            <li><a href="#ra-rueckbuchung">11 · Rückbuchung am 01.01.</a></li>
+
+            <li class="grp">Rückstellungen</li>
+            <li><a href="#rst-basis">12 · Begriff und Voraussetzungen</a></li>
+            <li><a href="#rst-buchungen">13 · Bildung, Verwendung, Auflösung</a></li>
+
+            <li class="grp">Zusammenführen</li>
+            <li><a href="#abgrenzung">14 · VLL, pRA oder Rückstellung?</a></li>
+            <li><a href="#fehler">15 · Typische Fehler</a></li>
+            <li><a href="#uebungen">16 · Übungen mit Lösungen</a></li>
+            <li><a href="#simulation">17 · Prüfungssimulation</a></li>
+            <li><a href="#lastminute">18 · Last-Minute-Repetition</a></li>
+          </ul>
+        </nav>
+        <p class="sidebar-note">
+          Tipp: Alle drei Themen beantworten dieselbe Frage — <em>in welches
+          Geschäftsjahr gehört dieser Aufwand oder Ertrag?</em> Wer diese Frage
+          zuerst stellt, findet den Buchungssatz fast von selbst.
+        </p>
+      </aside>
+
+      <div class="content">
+        <header class="hero">
+          <div class="wrap">
+            <p class="eyebrow">BFSU · Finanz- und Rechnungswesen</p>
+            <h1>Abschreibungen, Rückstellungen und Rechnungsabgrenzungen</h1>
+            <p class="lede">
+              Die drei Themen des Rechnungsabschlusses in einer Prüfung. Diese Seite
+              führt sie von der Grundidee bis zur Prüfungsaufgabe durch: vollständige
+              Theorie, durchgerechnete Beispiele, die typischen Fallen der Lehrperson
+              und 23 Aufgaben mit ausführlichen Lösungen.
+            </p>
+            <div class="facts">
+              <span class="fact"><b>13</b> Lernziele</span>
+              <span class="fact"><b>23</b> Aufgaben mit Lösung</span>
+              <span class="fact"><b>Level 1–5</b> inkl. Prüfungssimulation</span>
+              <span class="fact">Quellen: <b>Handouts, Merkblatt ESTV, QV-Aufgaben</b></span>
+            </div>
+          </div>
+        </header>
+
+        <main class="wrap">
+
+          <!-- ============ 1 ============ -->
+          <section id="ueberblick">
+            <h2><span class="num">01</span>Der rote Faden</h2>
+            <p class="sub">
+              Warum drei Themen in einer Prüfung zusammenkommen — und warum das
+              eigentlich eine gute Nachricht ist.
+            </p>
+
+            <p>
+              Die Erfolgsrechnung muss <em>alle</em> Aufwände und Erträge zeigen, die ihre
+              Ursache im aktuellen Geschäftsjahr haben — und nur diese. Das ist das
+              Prinzip der <em>periodengerechten Abgrenzung</em>. Beim Rechnungsabschluss
+              (meist per 31.12.) stimmt die Buchhaltung aber fast nie von selbst mit
+              diesem Prinzip überein, weil Zahlung und wirtschaftliche Leistung zeitlich
+              auseinanderfallen.
+            </p>
+            <p>
+              Genau für diese Lücken gibt es drei Werkzeuge. Sie unterscheiden sich nur
+              darin, <strong>welche Art von Lücke</strong> sie schliessen:
+            </p>
+
+            <div class="tw">
+              <table>
+                <caption>Die drei Werkzeuge des Rechnungsabschlusses im Vergleich</caption>
+                <thead>
+                  <tr>
+                    <th>Werkzeug</th>
+                    <th>Welche Lücke?</th>
+                    <th>Betrag und Fälligkeit</th>
+                    <th>Gegenkonto in der Bilanz</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Abschreibung</strong></td>
+                    <td>Ein Vermögenswert verliert über die Jahre an Wert. Der Verbrauch dieses Jahres ist noch nicht erfasst.</td>
+                    <td>geschätzt, aber planmässig berechnet</td>
+                    <td>Aktivkonto direkt oder Wertberichtigung (Minus-Aktivkonto)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rechnungs&shy;abgrenzung</strong></td>
+                    <td>Zahlung und Leistung liegen in verschiedenen Jahren. Der Aufwand oder Ertrag steht im falschen Jahr.</td>
+                    <td><strong>sicher</strong> und genau berechenbar</td>
+                    <td>aRA (Aktivkonto) oder pRA (Passivkonto)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rückstellung</strong></td>
+                    <td>Ein Risiko aus diesem Jahr führt wahrscheinlich künftig zu einem Mittelabfluss.</td>
+                    <td><strong>unsicher</strong> in Höhe und/oder Fälligkeit, aber verlässlich schätzbar</td>
+                    <td>Rückstellungen (Passivkonto, Fremdkapital)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box merke">
+              <span class="lab">Merke</span>
+              <p>
+                Die drei Themen sind keine drei Welten, sondern drei Antworten auf
+                <strong>eine</strong> Frage: <em>Welcher Aufwand und welcher Ertrag gehört
+                wirtschaftlich in dieses Geschäftsjahr?</em> Deshalb prüft die Lehrperson
+                sie auch gemeinsam — der schwierige Teil ist nicht das Buchen, sondern
+                das <strong>Erkennen</strong>, welches Werkzeug der Fall verlangt.
+                Abschnitt 14 trainiert genau diese Entscheidung.
+              </p>
+            </div>
+
+            <h3>Die Lernziele dieser Prüfung</h3>
+            <p>
+              Die Handouts nennen für Rechnungsabgrenzungen und Rückstellungen eigene
+              Lernziele; für die Abschreibungen ergeben sie sich aus dem Theorie-Handout
+              und den QV-Aufgaben. Zusammengefasst:
+            </p>
+            <div class="tw">
+              <table>
+                <caption>Lernziele L1–L13 und wo sie auf dieser Seite behandelt werden</caption>
+                <thead>
+                  <tr><th style="width:52px">Nr.</th><th>Sie können …</th><th style="width:128px">Abschnitt</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>L1</td><td>die Abschreibung als Anwendung der Erfolgsregel erklären und den Buchwert bestimmen</td><td>3</td></tr>
+                  <tr><td>L2</td><td>eine Abschreibung direkt und indirekt verbuchen und den Unterschied erklären</td><td>4</td></tr>
+                  <tr><td>L3</td><td>den Abschreibungsbetrag linear und degressiv ermitteln, inkl. Abschreibungssatz und Restwert</td><td>5</td></tr>
+                  <tr><td>L4</td><td>die Sätze der Eidgenössischen Steuerverwaltung richtig anwenden (Buchwert vs. Anschaffungswert)</td><td>6</td></tr>
+                  <tr><td>L5</td><td>den Verkauf von Anlagevermögen zum, über und unter Buchwert verbuchen</td><td>7</td></tr>
+                  <tr><td>L6</td><td>die Auswirkung von Abschreibungen auf Erfolg, Liquidität und stille Reserven beurteilen</td><td>8</td></tr>
+                  <tr><td>L7</td><td>aktive Rechnungsabgrenzungen korrekt verbuchen</td><td>9, 10</td></tr>
+                  <tr><td>L8</td><td>passive Rechnungsabgrenzungen korrekt verbuchen</td><td>9, 10</td></tr>
+                  <tr><td>L9</td><td>die Rückbuchungen am 01.01. korrekt tätigen</td><td>11</td></tr>
+                  <tr><td>L10</td><td>den Grund der Berichtigung bezeichnen: Leistungsguthaben, Geldguthaben, Leistungsschuld, Geldschuld</td><td>10</td></tr>
+                  <tr><td>L11</td><td>die Bildung von Rückstellungen korrekt verbuchen</td><td>13</td></tr>
+                  <tr><td>L12</td><td>die Verwendung und die Auflösung von Rückstellungen korrekt verbuchen</td><td>13</td></tr>
+                  <tr><td>L13</td><td>VLL, passive Rechnungsabgrenzungen und Rückstellungen in eigenen Worten unterscheiden</td><td>14</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ 2 ============ -->
+          <section id="pruefungsfokus">
+            <h2><span class="num">02</span>Prüfungsfokus</h2>
+            <p class="sub">Was Sie auswendig können müssen, was Sie verstehen müssen und was Sie nachschlagen dürfen.</p>
+
+            <div class="grid2">
+              <div class="card">
+                <h4 style="margin-top:0">Auswendig — ohne Nachdenken</h4>
+                <ul>
+                  <li><code>aRA</code> steht am <strong>31.12. immer im Soll</strong>, am 01.01. immer im Haben.</li>
+                  <li><code>pRA</code> steht am <strong>31.12. immer im Haben</strong>, am 01.01. immer im Soll.</li>
+                  <li>Abschreibung direkt: <code>Abschreibungen / Aktivkonto</code></li>
+                  <li>Abschreibung indirekt: <code>Abschreibungen / WB Aktivkonto</code></li>
+                  <li>Buchwert indirekt = Aktivkonto − Wertberichtigung</li>
+                  <li>Linear rechnet vom <strong>Anschaffungswert</strong>, degressiv vom <strong>Buchwert</strong>.</li>
+                  <li>Rückstellung bilden: <code>Aufwand / Rückstellungen</code></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4 style="margin-top:0">Verstehen — sonst kippt die Aufgabe</h4>
+                <ul>
+                  <li>Warum nicht „Aufwand = aRA“ gilt, sondern die Frage <em>zu gross oder zu klein?</em></li>
+                  <li>Warum die Wertberichtigung ein Minus-Aktivkonto ist und trotzdem wie ein Passivkonto funktioniert.</li>
+                  <li>Warum beim Verkauf indirekt abgeschriebener Anlagen zuerst die Wertberichtigung aufgelöst wird.</li>
+                  <li>Warum die Auflösung im gleichen Jahr anders gebucht wird als später.</li>
+                  <li>Warum eine Abschreibung erfolgswirksam, aber liquiditätsunwirksam ist.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="box tip">
+                <span class="lab">Dürfen Sie nachschlagen</span>
+                <p>
+                  Die Prozentsätze der Eidgenössischen Steuerverwaltung werden in QV-Aufgaben
+                  als Auszug mitgeliefert. Lernen Sie <strong>nicht</strong> die Tabelle
+                  auswendig — lernen Sie, die richtige Zeile zu finden und zu wissen, ob
+                  der Satz vom Buchwert oder vom Anschaffungswert gilt.
+                </p>
+              </div>
+              <div class="box warn">
+                <span class="lab">Wo die Punkte verloren gehen</span>
+                <ol style="margin-bottom:0">
+                  <li>aRA und pRA vertauscht, weil nicht geprüft wurde, ob der Erfolg zu gross oder zu klein ist.</li>
+                  <li>Degressiv vom Anschaffungswert statt vom Buchwert gerechnet.</li>
+                  <li>Beim Verkauf die Auflösung der Wertberichtigung vergessen.</li>
+                  <li>Auflösung einer Rückstellung über den a. o. Ertrag gebucht, obwohl sie im gleichen Jahr erfolgte.</li>
+                  <li>Die Anzahl Monate beim Marchzins falsch abgezählt.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 3 ============ -->
+          <section id="abschr-basis">
+            <h2><span class="num">03</span>Abschreibungen: Grundidee und Erfolgsregel</h2>
+            <p class="sub">Lernziel L1 — warum eine Abschreibung überhaupt ein Aufwand ist.</p>
+
+            <p>
+              Ein Unternehmen kauft ein Fahrzeug für CHF 40'000. Im Moment des Kaufs ist
+              das <strong>kein Aufwand</strong>, sondern ein Aktiventausch: Geld wird zu
+              Fahrzeug. Das Vermögen ist gleich gross geblieben, nur anders zusammengesetzt.
+            </p>
+            <p>
+              Über die Jahre verbraucht sich das Fahrzeug aber. Und hier greift die
+              <em>Erfolgsregel</em>:
+            </p>
+
+            <div class="box merke">
+              <span class="lab">Erfolgsregel</span>
+              <p>
+                Derjenige Teil eines Vermögens, der innerhalb des Geschäftsjahres
+                verbraucht wird, gilt als <strong>Aufwand</strong> und wird — meistens beim
+                Rechnungsabschluss — im Aufwandskonto <strong>Abschreibungen</strong>
+                (Nr. 6800 im Kontenrahmen KMU) erfasst.
+              </p>
+            </div>
+
+            <p>
+              Eine Abschreibung ist also keine Zahlung und kein Trick, sondern die
+              buchhalterische Erfassung eines <strong>Wertverlusts</strong>, der
+              tatsächlich stattgefunden hat.
+            </p>
+
+            <h3>Die zwei Fragen jeder Abschreibungsaufgabe</h3>
+            <p>
+              Jede Prüfungsaufgabe zu Abschreibungen lässt sich in genau zwei Fragen
+              zerlegen. Verwechseln Sie sie nicht — sie sind voneinander unabhängig:
+            </p>
+            <div class="grid2">
+              <div class="card">
+                <h4 style="margin-top:0">Frage 1: <em>Wie viel?</em></h4>
+                <p style="margin-bottom:6px">Das <strong>Abschreibungsverfahren</strong> bestimmt den Betrag.</p>
+                <div class="chips">
+                  <span class="chip">linear</span><span class="chip">degressiv</span>
+                </div>
+                <p style="margin-bottom:0">→ Abschnitte 5 und 6</p>
+              </div>
+              <div class="card">
+                <h4 style="margin-top:0">Frage 2: <em>Wie gebucht?</em></h4>
+                <p style="margin-bottom:6px">Die <strong>Abschreibungsmethode</strong> bestimmt das Habenkonto.</p>
+                <div class="chips">
+                  <span class="chip">direkt</span><span class="chip">indirekt</span>
+                </div>
+                <p style="margin-bottom:0">→ Abschnitt 4</p>
+              </div>
+            </div>
+            <div class="box warn">
+              <span class="lab">Achtung</span>
+              <p>
+                „Degressiv“ sagt nichts darüber aus, ob direkt oder indirekt gebucht
+                wird — und „indirekt“ sagt nichts über den Betrag. In Prüfungsaufgaben
+                kommen beide Angaben getrennt vor, zum Beispiel: <em>„Das Mobiliar soll um
+                40 % degressiv abgeschrieben werden“</em> plus ein vorhandenes Konto
+                <em>„WB Mobiliar“</em>, aus dem Sie die indirekte Methode ableiten.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 4 ============ -->
+          <section id="abschr-methode">
+            <h2><span class="num">04</span>Direkt oder indirekt verbuchen</h2>
+            <p class="sub">Lernziel L2 — zwei Darstellungen, ein Ergebnis.</p>
+
+            <h3>Die direkte Abschreibung</h3>
+            <p>
+              Der Wertverlust wird direkt vom Aktivkonto abgezogen. Das Aktivkonto zeigt
+              danach den <strong>Buchwert</strong>.
+            </p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody><tr><td class="s">Abschreibungen (6800)</td><td class="h">Fahrzeuge (1530)</td><td class="n">10'000</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>Die indirekte Abschreibung</h3>
+            <p>
+              Das Aktivkonto bleibt unverändert auf dem Anschaffungswert stehen. Der
+              Wertverlust wird separat im Konto <strong>Wertberichtigung</strong> (WB)
+              gesammelt.
+            </p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody><tr><td class="s">Abschreibungen (6800)</td><td class="h">WB Fahrzeuge (1539)</td><td class="n">10'000</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="box merke">
+              <span class="lab">Das WB-Konto verstehen</span>
+              <p>
+                Das Konto <strong>Wertberichtigung</strong> funktioniert wie ein
+                Passivkonto (Zunahme im Haben), wird in der Bilanz aber als
+                <strong>Minuspostion zum zugehörigen Aktivkonto</strong> geführt. Deshalb
+                heisst es <em>Minus-Aktivkonto</em>. Sein Saldo zeigt die
+                <strong>Summe aller bisherigen Abschreibungen</strong> auf diesem Objekt.
+              </p>
+            </div>
+
+            <h3>Durchgerechnet: Fahrzeug über zwei Jahre</h3>
+            <p>Anschaffung im Jahr 1 für CHF 40'000, Abschreibung CHF 10'000 pro Jahr.</p>
+
+            <div class="tw">
+              <table>
+                <caption>Vergleich der beiden Methoden nach zwei Jahren</caption>
+                <thead>
+                  <tr><th></th><th>Direkte Abschreibung</th><th>Indirekte Abschreibung</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Buchungssatz</strong></td>
+                    <td>Abschreibungen / Fahrzeuge</td>
+                    <td>Abschreibungen / WB Fahrzeuge</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Saldo Fahrzeuge Ende Jahr 2</strong></td>
+                    <td class="n">20'000</td>
+                    <td class="n">40'000</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Saldo WB Fahrzeuge Ende Jahr 2</strong></td>
+                    <td>— existiert nicht —</td>
+                    <td class="n">20'000</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Darstellung in der Bilanz</strong></td>
+                    <td>Fahrzeuge 20'000</td>
+                    <td>Fahrzeuge 40'000<br />− WB Fahrzeuge 20'000</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Buchwert</strong></td>
+                    <td class="n">20'000</td>
+                    <td class="n">40'000 − 20'000 = 20'000</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Aufwand Jahr 2</strong></td>
+                    <td class="n">10'000</td>
+                    <td class="n">10'000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box tip">
+              <span class="lab">Fazit</span>
+              <p>
+                Der Unterschied zwischen direkter und indirekter Abschreibung liegt
+                <strong>nur in der Darstellung</strong> — es ist eine Formsache.
+                Inhaltlich führen beide zum gleichen Ergebnis: Abschreibungsaufwand im
+                Soll, Vermögensabnahme im Haben, gleicher Buchwert, gleicher Erfolg.
+                Der Vorteil der indirekten Methode: Man sieht in der Bilanz weiterhin,
+                <strong>wie teuer</strong> die Anlage einmal war und <strong>wie viel</strong>
+                bereits abgeschrieben wurde.
+              </p>
+            </div>
+
+            <div class="box warn">
+              <span class="lab">So erkennen Sie die Methode in der Aufgabe</span>
+              <ul style="margin-bottom:0">
+                <li>Es gibt ein Konto <strong>„WB …“</strong> in der Kontenliste → indirekt.</li>
+                <li>Die Aufgabe sagt ausdrücklich <em>„nach der direkten Methode“</em> → direkt.</li>
+                <li>Die Aufgabe nennt eine Anlage mit Anschaffungswert <em>und</em> bisher
+                    aufgelaufenen Abschreibungen → indirekt.</li>
+                <li>Steht nichts und gibt es kein WB-Konto → direkt.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ============ 5 ============ -->
+          <section id="abschr-verfahren">
+            <h2><span class="num">05</span>Linear oder degressiv: den Betrag ermitteln</h2>
+            <p class="sub">Lernziel L3 — die Rechnung hinter der Abschreibung.</p>
+
+            <h3>Lineare Abschreibung</h3>
+            <p>
+              Der jährliche Abschreibungsbetrag <strong>bleibt gleich</strong>. Verbindet
+              man die Buchwerte am Ende der Nutzungsjahre, ergibt sich eine gerade
+              Entwertungslinie, die auf null führt. Sinnvoll für Vermögenswerte, die über
+              ihre Lebensdauer <strong>gleichmässig</strong> an Wert verlieren — zum
+              Beispiel Mobiliar.
+            </p>
+
+            <div class="formel">
+              <b>Jährlicher Abschreibungsbetrag</b>
+              <span class="f">(Anschaffungskosten − Restwert) ÷ Nutzungsdauer in Jahren</span>
+              <b>Linearer Abschreibungssatz in %</b> — bezieht sich auf die <b>Anschaffungskosten</b>
+              <span class="f">jährlicher Abschreibungsbetrag ÷ (Anschaffungskosten − Restwert) × 100</span>
+            </div>
+
+            <p>
+              Zu den <strong>Anschaffungskosten</strong> gehören auch Transport-,
+              Installations- und Montagekosten. Der <strong>Restwert</strong> ist der Wert,
+              den das Vermögen am Ende des letzten Nutzungsjahres noch haben soll — er ist
+              oft 0.
+            </p>
+
+            <h4>Beispiel: Fahrzeug 40'000, Nutzungsdauer 4 Jahre, Restwert 0</h4>
+            <p>40'000 ÷ 4 = <strong>10'000 pro Jahr</strong>. Satz: 10'000 ÷ 40'000 × 100 = <strong>25 %</strong>.</p>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Jahr</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th></tr></thead>
+                <tbody>
+                  <tr><td>Abschreibungsbetrag</td><td class="n">10'000</td><td class="n">10'000</td><td class="n">10'000</td><td class="n">10'000</td></tr>
+                  <tr><td>Buchwert am Jahresende</td><td class="n">30'000</td><td class="n">20'000</td><td class="n">10'000</td><td class="n">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box tip">
+              <span class="lab">Restwert einrechnen</span>
+              <p>
+                Soll am Ende ein Restwert von CHF 4'000 stehen bleiben, ziehen Sie ihn
+                <strong>zuerst</strong> von den Anschaffungskosten ab:
+                (40'000 − 4'000) ÷ 4 = <strong>9'000 pro Jahr</strong>. Der Satz wird dann
+                auf die abschreibbare Basis bezogen: 9'000 ÷ 36'000 × 100 = 25 %.
+              </p>
+            </div>
+
+            <h3>Degressive Abschreibung</h3>
+            <p>
+              Der jährliche Abschreibungsbetrag <strong>nimmt von Jahr zu Jahr ab</strong>,
+              weil der Satz immer auf den <strong>aktuellen Buchwert</strong> angewendet
+              wird. Die Entwertungslinie ist gekrümmt und erreicht die Null theoretisch
+              nie. Sinnvoll für Vermögenswerte, die in der Zeit kurz nach dem Erwerb
+              <strong>stärker</strong> an Wert verlieren — zum Beispiel Computer und Fahrzeuge.
+            </p>
+
+            <div class="formel">
+              <b>Degressiver Abschreibungssatz in %</b> — bezieht sich auf den <b>aktuellen Buchwert</b>
+              <span class="f">Abschreibungsbetrag des Jahres = Buchwert am Jahresanfang × Satz</span>
+              Faustregel: Der degressive Satz ist in der Regel <b>doppelt so gross</b> wie der lineare.
+            </div>
+
+            <h4>Beispiel: Fahrzeug 40'000, degressiv 50 %</h4>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Jahr</th><th class="n">Buchwert Anfang</th><th class="n">Abschreibung</th><th class="n">Buchwert Ende</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="n">40'000</td><td class="n">20'000</td><td class="n">20'000</td></tr>
+                  <tr><td>2</td><td class="n">20'000</td><td class="n">10'000</td><td class="n">10'000</td></tr>
+                  <tr><td>3</td><td class="n">10'000</td><td class="n">5'000</td><td class="n">5'000</td></tr>
+                  <tr><td>4</td><td class="n">5'000</td><td class="n">2'500</td><td class="n">2'500</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              In der Praxis wird im letzten Nutzungsjahr der verbleibende Wert auf 0 oder
+              auf 1 abgeschrieben — dieser eine Franken heisst <em>Erinnerungsfranken</em>.
+            </p>
+
+            <div class="box warn">
+              <span class="lab">Die häufigste Rechenfalle</span>
+              <p>
+                Bei der <strong>indirekten</strong> Methode steht auf dem Aktivkonto immer
+                noch der Anschaffungswert. Wer degressiv rechnet, darf den Satz
+                <strong>nicht</strong> darauf anwenden, sondern muss zuerst den Buchwert
+                bilden:
+              </p>
+              <p style="margin-bottom:0">
+                <strong>Buchwert = Saldo Aktivkonto − Saldo Wertberichtigung</strong>
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 6 ============ -->
+          <section id="abschr-saetze">
+            <h2><span class="num">06</span>Die Sätze der Eidgenössischen Steuerverwaltung</h2>
+            <p class="sub">Lernziel L4 — das Merkblatt A/1995 richtig lesen.</p>
+
+            <p>
+              Für die direkte Bundessteuer gibt die Eidgenössische Steuerverwaltung
+              Normalsätze vor. Diese Sätze tauchen in QV-Aufgaben als Auszug auf. Der
+              entscheidende Satz im Merkblatt steht in der Überschrift und in Fussnote 3:
+            </p>
+
+            <div class="box merke">
+              <span class="lab">Die eine Regel, die Sie brauchen</span>
+              <p>
+                Die Normalsätze sind Prozentsätze <strong>des Buchwertes</strong> — also
+                degressiv. Für Abschreibungen <strong>vom Anschaffungswert</strong> — also
+                linear — sind die genannten Sätze <strong>um die Hälfte zu reduzieren</strong>.
+              </p>
+              <p style="margin-bottom:0">
+                Kurz: <strong>degressiv = Tabellenwert · linear = Tabellenwert ÷ 2</strong>
+              </p>
+            </div>
+
+            <div class="tw">
+              <table>
+                <caption>Auszug aus dem Merkblatt A/1995 der ESTV, in beiden Lesarten</caption>
+                <thead>
+                  <tr><th>Anlagegut</th><th class="n">degressiv<br />(vom Buchwert)</th><th class="n">linear<br />(vom Anschaffungswert)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Geschäftshäuser, Büro- und Bankgebäude — Gebäude allein</td><td class="n">4 %</td><td class="n">2 %</td></tr>
+                  <tr><td>Geschäftshäuser — Gebäude und Land zusammen</td><td class="n">3 %</td><td class="n">1,5 %</td></tr>
+                  <tr><td>Fabrikgebäude, Lagergebäude — Gebäude allein</td><td class="n">8 %</td><td class="n">4 %</td></tr>
+                  <tr><td>Fabrikgebäude — Gebäude und Land zusammen</td><td class="n">7 %</td><td class="n">3,5 %</td></tr>
+                  <tr><td>Gebäude Gastwirtschaft und Hotellerie — Gebäude allein</td><td class="n">6 %</td><td class="n">3 %</td></tr>
+                  <tr><td>Wohnhäuser von Immobiliengesellschaften — Gebäude allein</td><td class="n">2 %</td><td class="n">1 %</td></tr>
+                  <tr><td>Geschäftsmobiliar, Werkstatt- und Lagereinrichtungen</td><td class="n">25 %</td><td class="n">12,5 %</td></tr>
+                  <tr><td>Apparate und Maschinen zu Produktionszwecken</td><td class="n">30 %</td><td class="n">15 %</td></tr>
+                  <tr><td>Motorfahrzeuge aller Art</td><td class="n">40 %</td><td class="n">20 %</td></tr>
+                  <tr><td>Büromaschinen</td><td class="n">40 %</td><td class="n">20 %</td></tr>
+                  <tr><td>Datenverarbeitungsanlagen (Hardware und Software)</td><td class="n">40 %</td><td class="n">20 %</td></tr>
+                  <tr><td>Immaterielle Werte, Goodwill, Lizenz- und Nutzungsrechte</td><td class="n">40 %</td><td class="n">20 %</td></tr>
+                  <tr><td>Werkzeuge, Geräte, Gebinde, Gerüstmaterial, Paletten</td><td class="n">45 %</td><td class="n">22,5 %</td></tr>
+                  <tr><td>Transportmittel ohne Motorfahrzeuge, z. B. Anhänger</td><td class="n">30 %</td><td class="n">15 %</td></tr>
+                  <tr><td>Hochregallager und ähnliche Einrichtungen</td><td class="n">15 %</td><td class="n">7,5 %</td></tr>
+                  <tr><td>Tanks, Container, Geleiseanschlüsse, Wasserleitungen</td><td class="n">20 %</td><td class="n">10 %</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box warn">
+              <span class="lab">Zwei Feinheiten, die in Aufgaben vorkommen</span>
+              <ul style="margin-bottom:0">
+                <li>
+                  <strong>Auf Land wird grundsätzlich nicht abgeschrieben.</strong> Der
+                  höhere Satz für „Gebäude allein“ darf nur angewendet werden, wenn
+                  Gebäude und Land <strong>getrennt</strong> aktiviert sind. Erscheinen sie
+                  in einer einzigen Bilanzposition, gilt der tiefere Satz „Gebäude und Land
+                  zusammen“ — und die Abschreibung ist nur bis auf den Landwert zulässig.
+                </li>
+                <li>
+                  <strong>Sonderfälle:</strong> Für energiesparende Einrichtungen und
+                  Umweltschutzanlagen dürfen im ersten und zweiten Jahr bis zu
+                  <strong>50 % vom Buchwert</strong> abgeschrieben werden, danach gelten die
+                  üblichen Sätze.
+                </li>
+              </ul>
+            </div>
+
+            <h3>Durchgerechnet: eine echte QV-Konstellation</h3>
+            <p>
+              Ein Unternehmen schreibt Fahrzeuge vom Buchwert ab, Mobiliar vom
+              Anschaffungswert, jeweils nach den Sätzen der ESTV. Die Anlagekonten zeigen
+              vor der Verbuchung diese provisorischen Salden:
+            </p>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Konto</th><th class="n">Provisorischer Saldo</th></tr></thead>
+                <tbody>
+                  <tr><td>Fahrzeuge</td><td class="n">780'000</td></tr>
+                  <tr><td>WB Fahrzeuge</td><td class="n">340'000</td></tr>
+                  <tr><td>Mobiliar und Einrichtungen</td><td class="n">420'000</td></tr>
+                  <tr><td>WB Mobiliar und Einrichtungen</td><td class="n">205'000</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p><strong>Fahrzeuge — vom Buchwert, also degressiv, Motorfahrzeuge 40 %:</strong></p>
+            <ul>
+              <li>Buchwert = 780'000 − 340'000 = <strong>440'000</strong></li>
+              <li>Abschreibung = 440'000 × 40 % = <strong>176'000</strong></li>
+            </ul>
+            <p><strong>Mobiliar — vom Anschaffungswert, also linear, Geschäftsmobiliar 25 % ÷ 2 = 12,5 %:</strong></p>
+            <ul>
+              <li>Abschreibung = 420'000 × 12,5 % = <strong>52'500</strong></li>
+              <li>Die Wertberichtigung von 205'000 wird hier <strong>nicht</strong> abgezogen —
+                  die Basis ist der Anschaffungswert.</li>
+            </ul>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">Abschreibungen</td><td class="h">WB Fahrzeuge</td><td class="n">176'000</td></tr>
+                    <tr><td class="s">Abschreibungen</td><td class="h">WB Mobiliar und Einrichtungen</td><td class="n">52'500</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="box tip">
+              <span class="lab">Prüfungstipp</span>
+              <p>
+                Die Aufgabe gibt die Wertberichtigung auch dann an, wenn Sie sie für die
+                lineare Rechnung gar nicht brauchen. Das ist <strong>Absicht</strong> — eine
+                eingebaute Falle. Lesen Sie zuerst, ob „vom Buchwert“ oder „vom
+                Anschaffungswert“ abgeschrieben wird, und entscheiden Sie erst dann, welche
+                Zahlen Sie überhaupt anfassen.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 7 ============ -->
+          <section id="abschr-verkauf">
+            <h2><span class="num">07</span>Verkauf von Anlagevermögen</h2>
+            <p class="sub">Lernziel L5 — zum, über und unter Buchwert.</p>
+
+            <p>
+              Beim Verkauf einer Anlage arbeiten Sie immer die gleiche Reihenfolge ab.
+              Diese Reihenfolge ist der halbe Punktegewinn:
+            </p>
+            <div class="card">
+              <ol style="margin-bottom:0">
+                <li><strong>Abschreibung des laufenden Jahres</strong> noch verbuchen (falls verlangt).</li>
+                <li><strong>Bei indirekter Methode: Wertberichtigung auflösen.</strong>
+                    <code>WB Aktivkonto / Aktivkonto</code> über den gesamten WB-Saldo.
+                    Danach steht auf dem Aktivkonto genau der Buchwert.</li>
+                <li><strong>Verkauf buchen</strong> über den Buchwert:
+                    <code>Bank oder Kasse / Aktivkonto</code>.</li>
+                <li><strong>Differenz zum Verkaufspreis erfassen</strong> — Gewinn oder Verlust.</li>
+              </ol>
+            </div>
+
+            <div class="box merke">
+              <span class="lab">Warum Schritt 2 nötig ist</span>
+              <p>
+                Die bestehenden Wertberichtigungen beziehen sich auf eine Anlage, die das
+                Unternehmen nach dem Verkauf nicht mehr besitzt. Sie werden durch den
+                Verkauf <strong>überflüssig</strong> und müssen aufgelöst werden — sonst
+                bliebe in der Bilanz eine Minusposition zu einem Vermögen stehen, das es
+                gar nicht mehr gibt. Bei der <strong>direkten</strong> Methode entfällt
+                dieser Schritt, weil es kein WB-Konto gibt.
+              </p>
+            </div>
+
+            <h3>Fall A — Verkauf zum Buchwert</h3>
+            <p>
+              Fahrzeug, Anschaffungswert 40'000, WB-Saldo nach der Abschreibung des
+              laufenden Jahres 30'000, Buchwert also 10'000. Verkauf per Post für 10'000.
+            </p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">WB Fahrzeuge</td><td class="h">Fahrzeuge</td><td class="n">30'000</td></tr>
+                    <tr><td class="s">Post</td><td class="h">Fahrzeuge</td><td class="n">10'000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p>Das Konto Fahrzeuge geht auf null, es entsteht weder Gewinn noch Verlust.</p>
+
+            <h3>Fall B — Verkauf über Buchwert</h3>
+            <p>Gleiche Ausgangslage, Verkauf aber für 12'000.</p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">WB Fahrzeuge</td><td class="h">Fahrzeuge</td><td class="n">30'000</td></tr>
+                    <tr><td class="s">Post</td><td class="h">Fahrzeuge</td><td class="n">10'000</td></tr>
+                    <tr><td class="s">Post</td><td class="h">Ausserordentlicher Ertrag (8510)</td><td class="n">2'000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p>
+              Der Mehrerlös von 2'000 ist ein Gewinn aus der Veräusserung. Weil er seine
+              Ursache in zu hohen Abschreibungen früherer Jahre hat, ist er
+              <strong>periodenfremd</strong> und wird ausserordentlich erfasst.
+            </p>
+
+            <h3>Fall C — Verkauf unter Buchwert</h3>
+            <p>Gleiche Ausgangslage, Verkauf aber für 9'000.</p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">WB Fahrzeuge</td><td class="h">Fahrzeuge</td><td class="n">30'000</td></tr>
+                    <tr><td class="s">Post</td><td class="h">Fahrzeuge</td><td class="n">9'000</td></tr>
+                    <tr><td class="s">Ausserordentlicher Aufwand (8500)</td><td class="h">Fahrzeuge</td><td class="n">1'000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p>
+              Es resultiert ein Verlust von 1'000 — das Fahrzeug war offensichtlich zu
+              wenig abgeschrieben. Ist der Verlust <strong>periodenfremd</strong>, wird er
+              über das Konto Nr. 8500 erfasst. Gehört er wirtschaftlich ins laufende Jahr,
+              darf er stattdessen als zusätzliche Abschreibung gebucht werden.
+            </p>
+
+            <h3>Sonderfall: Anlage wird entsorgt statt verkauft</h3>
+            <p>
+              Eine Variante, die in QV-Aufgaben oft vorkommt: Beim Kauf eines neuen
+              Fahrzeugs nimmt der Händler das alte <strong>gratis</strong> zurück. Dann gibt
+              es keinen Erlös, und der ganze Restbuchwert muss weg.
+            </p>
+            <p>
+              Beispiel: Der alte Kleintransporter wurde vor 10 Jahren für 48'000 gekauft
+              und bis jetzt um 42'846 indirekt abgeschrieben. Der neue kostet 65'000 und
+              wird vom Bankkonto überwiesen, eine Rechnung wurde noch nicht verbucht.
+            </p>
+            <p>Restbuchwert alt = 48'000 − 42'846 = <strong>5'154</strong>.</p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">Fahrzeuge</td><td class="h">Bank</td><td class="n">65'000</td></tr>
+                    <tr><td class="s">WB Fahrzeuge</td><td class="h">Fahrzeuge</td><td class="n">42'846</td></tr>
+                    <tr><td class="s">Abschreibungen</td><td class="h">Fahrzeuge</td><td class="n">5'154</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="box warn">
+              <span class="lab">Falle in dieser Aufgabe</span>
+              <p>
+                Der Hinweis <em>„Es wurde noch keine Rechnung verbucht“</em> bedeutet: Es
+                gibt <strong>keine</strong> Verbindlichkeit aus Lieferungen und Leistungen,
+                die ausgebucht werden müsste. Der Kauf geht direkt
+                <code>Fahrzeuge / Bank</code>. Wer hier zusätzlich über VLL bucht, verliert
+                einen Punkt.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 8 ============ -->
+          <section id="abschr-wirkung">
+            <h2><span class="num">08</span>Erfolg, Liquidität und stille Reserven</h2>
+            <p class="sub">Lernziel L6 — die Beurteilungsfragen der Prüfung.</p>
+
+            <h3>Erfolgswirksam oder liquiditätswirksam?</h3>
+            <div class="box merke">
+              <span class="lab">Die Kurzantwort</span>
+              <p>
+                Eine Abschreibung ist <strong>erfolgswirksam</strong> und
+                <strong>liquiditätsunwirksam</strong>. Sie verkleinert den Gewinn, aber es
+                fliesst kein Geld ab — niemand überweist etwas, wenn ein Fahrzeug an Wert
+                verliert.
+              </p>
+            </div>
+
+            <h3>Der indirekte Liquiditätseffekt</h3>
+            <p>
+              Das Handout führt diesen Punkt mit einem bewusst einfachen Beispiel vor:
+              Ein Handelsunternehmen kauft Waren für 20 bar ein und verkauft Waren für
+              60 bar. Das Fahrzeug soll um 10 abgeschrieben werden. Ein Gewinn wird dem
+              Eigentümer <strong>bar ausbezahlt</strong>.
+            </p>
+            <div class="tw">
+              <table>
+                <caption>Vergleich ohne und mit Abschreibung</caption>
+                <thead>
+                  <tr><th></th><th class="n">Fall 1: ohne Abschreibung</th><th class="n">Fall 2: mit Abschreibung</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Handelserlöse</td><td class="n">60</td><td class="n">60</td></tr>
+                  <tr><td>Handelswarenaufwand</td><td class="n">−20</td><td class="n">−20</td></tr>
+                  <tr><td>Abschreibungen</td><td class="n">0</td><td class="n">−10</td></tr>
+                  <tr><td><strong>Jahresgewinn</strong></td><td class="n"><strong>40</strong></td><td class="n"><strong>30</strong></td></tr>
+                  <tr><td>Gewinnentnahme bar</td><td class="n">−40</td><td class="n">−30</td></tr>
+                  <tr><td><strong>Schlussbestand Kasse</strong><br /><span style="color:var(--ink-soft);font-size:13px">(−20 Einkauf +60 Verkauf − Entnahme)</span></td><td class="n"><strong>0</strong></td><td class="n"><strong>10</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box tip">
+              <span class="lab">Die Pointe</span>
+              <p>
+                Die Abschreibung selbst bewegt kein Geld. Aber sie verkleinert den Gewinn —
+                und damit die Gewinnausschüttung. Im Gegenwert der Abschreibung bleiben
+                liquide Mittel (hier: 10) im Unternehmen. Man sagt: Die Abschreibung führt
+                zu einer <strong>Reservierung von liquiden Mitteln für die
+                Neuanschaffung</strong> des Vermögens. Das ist der <em>indirekte</em>
+                Liquiditätseffekt — und genau danach wird in Beurteilungsaufgaben gefragt.
+              </p>
+            </div>
+
+            <h3>Stille Reserven</h3>
+            <p>
+              Wird <strong>mehr</strong> abgeschrieben, als dem tatsächlichen Wertverlust
+              entspricht, sinkt der Buchwert unter den wirklichen Wert. Die Differenz heisst
+              <em>stille Reserve</em>: Sie ist vorhanden, aber in der Bilanz nicht sichtbar.
+            </p>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Vorgang</th><th>Wirkung auf stille Reserven</th><th>Wirkung auf den Gewinn</th></tr></thead>
+                <tbody>
+                  <tr><td>Mehr abschreiben als der Wertverlust</td><td>Bildung stiller Reserven</td><td>Gewinn wird kleiner ausgewiesen</td></tr>
+                  <tr><td>Weniger abschreiben als der Wertverlust</td><td>Auflösung stiller Reserven</td><td>Gewinn wird grösser ausgewiesen</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Durchgerechnet: Abschreibung mit Auflösung stiller Reserven</h4>
+            <p>
+              Der effektive Wertverlust des Geschäftsfahrzeugs beträgt CHF 7'200. Auf dem
+              Fahrzeug werden stille Reserven von CHF 2'000 aufgelöst. Verbuchung nach der
+              direkten Methode.
+            </p>
+            <p>
+              Stille Reserven auflösen heisst: Es wird <strong>weniger</strong> abgeschrieben
+              als der effektive Wertverlust. Der gebuchte Betrag ist deshalb
+              7'200 − 2'000 = <strong>5'200</strong>.
+            </p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody><tr><td class="s">Abschreibungen</td><td class="h">Fahrzeuge</td><td class="n">5'200</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="box warn">
+              <span class="lab">Vorzeichen nicht verdrehen</span>
+              <p>
+                <strong>Auflösung</strong> stiller Reserven → weniger abschreiben →
+                <strong>minus</strong>. <strong>Bildung</strong> stiller Reserven → mehr
+                abschreiben → <strong>plus</strong>. Wer das verwechselt, rechnet hier 9'200
+                statt 5'200 und verliert die ganze Aufgabe.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 9 ============ -->
+          <section id="ra-basis">
+            <h2><span class="num">09</span>Rechnungsabgrenzungen: die Jahresgrenze</h2>
+            <p class="sub">Lernziele L7 und L8 — der Entscheidungsweg, der nie versagt.</p>
+
+            <p>
+              Eine Rechnungsabgrenzung ist nötig, wenn <strong>Zahlung und wirtschaftliche
+              Leistung zeitlich nicht übereinstimmen</strong> und dabei die Jahresgrenze
+              überschritten wird. Die entscheidende Frage lautet deshalb nie „wann wurde
+              bezahlt“, sondern:
+            </p>
+
+            <div class="formel">
+              <b>Die entscheidende Frage</b>
+              <span class="f">In welcher Periode wurde die wirtschaftliche Leistung erbracht?</span>
+            </div>
+
+            <div class="box err">
+              <span class="lab">Nicht auswendig lernen</span>
+              <p>
+                „Aufwand = aRA“ und „Ertrag = pRA“ sind <strong>falsch</strong>. Beide
+                Zuordnungen kommen in beiden Richtungen vor. Das Handout schreibt es
+                ausdrücklich hin: Entscheidend ist, ob Aufwand oder Ertrag per 31.12.
+                <strong>zu gross oder zu klein</strong> ist.
+              </p>
+            </div>
+
+            <h3>Der Entscheidungsweg in vier Schritten</h3>
+            <div class="card">
+              <ol style="margin-bottom:0">
+                <li><strong>Zu welcher Periode gehört die wirtschaftliche Leistung?</strong>
+                    Trennen Sie gedanklich am 31.12.</li>
+                <li><strong>Welches Erfolgskonto ist betroffen</strong> — ein Aufwand oder
+                    ein Ertrag? Nennen Sie es konkret, nicht „Aufwand“, sondern
+                    „Raumaufwand“.</li>
+                <li><strong>Ist dieses Erfolgskonto per 31.12. zu gross oder zu klein?</strong>
+                    Also: Steht mehr oder weniger darauf, als ins Jahr gehört?</li>
+                <li><strong>Leiten Sie aRA oder pRA und den Buchungssatz ab.</strong>
+                    Das Erfolgskonto wird auf der <em>Gegenseite</em> korrigiert, das
+                    Abgrenzungskonto nimmt die andere Seite.</li>
+              </ol>
+            </div>
+
+            <h3>Die zwei Konten</h3>
+            <div class="grid2">
+              <div class="card">
+                <h4 style="margin-top:0"><span class="chip a">aRA</span> Aktive Rechnungsabgrenzung</h4>
+                <p>
+                  Ein <strong>Aktivkonto</strong> (Nr. 1300). Es stellt ein
+                  <strong>Guthaben</strong> dar: Das Unternehmen hat etwas gut, das erst
+                  nächstes Jahr wirksam wird.
+                </p>
+                <p style="margin-bottom:0">
+                  <strong>Am 31.12. immer im Soll:</strong> <code>aRA / …</code><br />
+                  <strong>Am 01.01. immer im Haben:</strong> <code>… / aRA</code>
+                </p>
+              </div>
+              <div class="card">
+                <h4 style="margin-top:0"><span class="chip p">pRA</span> Passive Rechnungsabgrenzung</h4>
+                <p>
+                  Ein <strong>Passivkonto</strong> (Nr. 2300). Es stellt eine
+                  <strong>Schuld</strong> dar: Das Unternehmen schuldet noch etwas, das
+                  wirtschaftlich schon ins alte Jahr gehört.
+                </p>
+                <p style="margin-bottom:0">
+                  <strong>Am 31.12. immer im Haben:</strong> <code>… / pRA</code><br />
+                  <strong>Am 01.01. immer im Soll:</strong> <code>pRA / …</code>
+                </p>
+              </div>
+            </div>
+
+            <div class="box merke">
+              <span class="lab">Die Eselsbrücke, die wirklich trägt</span>
+              <p>
+                Fragen Sie sich: <em>Habe ich am 31.12. etwas gut, oder schulde ich etwas?</em>
+              </p>
+              <ul style="margin-bottom:0">
+                <li><strong>Etwas gut</strong> → Guthaben → Aktivseite → <strong>aRA</strong></li>
+                <li><strong>Etwas geschuldet</strong> → Schuld → Passivseite → <strong>pRA</strong></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ============ 10 ============ -->
+          <section id="ra-faelle">
+            <h2><span class="num">10</span>Die vier Falltypen</h2>
+            <p class="sub">Lernziel L10 — Leistungsguthaben, Leistungsschuld, Geldguthaben, Geldschuld.</p>
+
+            <p>
+              Es gibt genau vier Konstellationen. Zwei entstehen, weil <strong>zu früh
+              bezahlt</strong> wurde, zwei, weil <strong>noch nicht bezahlt</strong> wurde.
+              Wenn Sie diese Tabelle beherrschen, ist jeder Abgrenzungsfall der Prüfung
+              gelöst:
+            </p>
+
+            <div class="tw">
+              <table>
+                <caption>Die vier Falltypen der Rechnungsabgrenzung</caption>
+                <thead>
+                  <tr>
+                    <th>Grund der Berichtigung</th>
+                    <th>Situation am 31.12.</th>
+                    <th>Erfolgskonto ist …</th>
+                    <th>Buchung am 31.12.</th>
+                    <th>Konto</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Leistungs&shy;guthaben</strong></td>
+                    <td>Wir haben bereits bezahlt, die Leistung aber noch nicht erhalten.</td>
+                    <td><strong>Aufwand zu gross</strong></td>
+                    <td><code>aRA / Aufwandskonto</code></td>
+                    <td><span class="chip a">aRA</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Geld&shy;guthaben</strong></td>
+                    <td>Wir haben bereits geleistet, sind aber noch nicht bezahlt worden.</td>
+                    <td><strong>Ertrag zu klein</strong></td>
+                    <td><code>aRA / Ertragskonto</code></td>
+                    <td><span class="chip a">aRA</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Leistungs&shy;schuld</strong></td>
+                    <td>Wir wurden bereits bezahlt, haben aber noch nicht geleistet.</td>
+                    <td><strong>Ertrag zu gross</strong></td>
+                    <td><code>Ertragskonto / pRA</code></td>
+                    <td><span class="chip p">pRA</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Geld&shy;schuld</strong></td>
+                    <td>Wir haben die Leistung bereits erhalten, aber noch nicht bezahlt.</td>
+                    <td><strong>Aufwand zu klein</strong></td>
+                    <td><code>Aufwandskonto / pRA</code></td>
+                    <td><span class="chip p">pRA</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box tip">
+              <span class="lab">Muster erkennen</span>
+              <p style="margin-bottom:0">
+                <strong>Zu gross</strong> heisst immer: Das Erfolgskonto muss
+                <strong>verkleinert</strong> werden, steht also auf der Gegenseite seiner
+                normalen Seite. <strong>Zu klein</strong> heisst: Es muss
+                <strong>vergrössert</strong> werden, steht also auf seiner normalen Seite
+                (Aufwand im Soll, Ertrag im Haben).
+              </p>
+            </div>
+
+            <h3>Fall 1 — Leistungsguthaben: vorausbezahlte Miete</h3>
+            <p>
+              Lisa und Tom überweisen im November 2023 per Bank bereits die Büromiete für
+              den Januar 2024 über CHF 4'000. Die Zahlung wurde als Raumaufwand erfasst.
+            </p>
+            <div class="strahl">
+              <div class="pt"><b>30.11.2023</b>Zahlung 4'000</div>
+              <div class="pt grenze"><b>31.12.2023</b>Jahresgrenze — wir sind hier</div>
+              <div class="pt"><b>Januar 2024</b>Leistung (Nutzung des Büros)</div>
+            </div>
+            <ul>
+              <li>Betroffenes Erfolgskonto: <strong>Raumaufwand</strong></li>
+              <li>Per 31.12.2023: <strong>zu gross</strong> um 4'000 — die Leistung gehört ins Jahr 2024.</li>
+              <li>Korrektur: Der Raumaufwand muss im Haben vermindert werden.</li>
+              <li>Grund: <strong>Leistungsguthaben</strong> — bereits bezahlt, noch nicht erhalten.</li>
+            </ul>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Wann</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">aRA</td><td class="h">Raumaufwand</td><td class="n">4'000</td><td>31.12.2023</td></tr>
+                    <tr><td class="s">Raumaufwand</td><td class="h">aRA</td><td class="n">4'000</td><td>01.01.2024</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>Fall 2 — Leistungsschuld: nicht eingelöste Gutscheine</h3>
+            <p>
+              Lisa und Tom verkaufen im November 2023 bar Geschenkgutscheine im Wert von
+              CHF 1'000 und erfassen diese vollständig als Ertrag. Von den Gutscheinen
+              wurden 80 % im Jahr 2023 eingelöst.
+            </p>
+            <ul>
+              <li>Nicht eingelöst: 20 % von 1'000 = <strong>200</strong></li>
+              <li>Betroffenes Erfolgskonto: <strong>Dienstleistungsertrag</strong></li>
+              <li>Per 31.12.2023: <strong>zu gross</strong> um 200 — für diese 200 wurde noch keine Leistung erbracht.</li>
+              <li>Grund: <strong>Leistungsschuld</strong> — bereits bezahlt worden, noch nicht geleistet.</li>
+            </ul>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Wann</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">Dienstleistungsertrag</td><td class="h">pRA</td><td class="n">200</td><td>31.12.2023</td></tr>
+                    <tr><td class="s">pRA</td><td class="h">Dienstleistungsertrag</td><td class="n">200</td><td>01.01.2024</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="box err">
+              <span class="lab">Hier geht es oft schief</span>
+              <p>
+                Die Versuchung ist gross, <code>aRA / Dienstleistungsertrag</code> zu
+                schreiben, weil „Ertrag“ im Satz vorkommt. Das ist falsch. Lisa und Tom
+                haben das Geld bereits kassiert und <strong>schulden</strong> noch eine
+                Leistung — eine Schuld steht auf der <strong>Passivseite</strong>. Also
+                <strong>pRA</strong>, und der zu grosse Ertrag wird im <strong>Soll</strong>
+                vermindert.
+              </p>
+            </div>
+
+            <h3>Fall 3 — Geldschuld: nachschüssiger Darlehenszins</h3>
+            <p>
+              Lisa und Tom haben am 31. August 2023 per Bank ein Passivdarlehen von
+              CHF 50'000 aufgenommen. Der Zins von 3 % wird nachschüssig bezahlt, also
+              jeweils nach Ablauf eines Jahres.
+            </p>
+            <div class="strahl">
+              <div class="pt"><b>31.08.2023</b>Aufnahme Darlehen</div>
+              <div class="pt grenze"><b>31.12.2023</b>4 Monate Zins sind entstanden</div>
+              <div class="pt"><b>31.08.2024</b>Zahlung ganzer Zins 1'500</div>
+            </div>
+            <ul>
+              <li>Jahreszins = 50'000 × 3 % = 1'500</li>
+              <li>Abzugrenzen sind 4 Monate: 1'500 ÷ 12 × 4 = <strong>500</strong></li>
+              <li>Betroffenes Erfolgskonto: <strong>Finanzaufwand</strong></li>
+              <li>Per 31.12.2023: <strong>zu klein</strong> — es wurde noch gar nichts gebucht.</li>
+              <li>Grund: <strong>Geldschuld</strong> — Leistung bereits erhalten, noch nicht bezahlt.</li>
+            </ul>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Wann</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">Finanzaufwand</td><td class="h">pRA</td><td class="n">500</td><td>31.12.2023</td></tr>
+                    <tr><td class="s">pRA</td><td class="h">Finanzaufwand</td><td class="n">500</td><td>01.01.2024</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="box err">
+              <span class="lab">Passivdarlehen oder Aktivdarlehen?</span>
+              <p>
+                Das ist die wichtigste Unterscheidung bei Zinsaufgaben — und eine klassische
+                Fehlerquelle:
+              </p>
+              <ul style="margin-bottom:0">
+                <li><strong>Darlehen aufgenommen</strong> (Passivdarlehen) → wir zahlen Zins →
+                    <strong>Finanzaufwand</strong> → bei nachschüssiger Zahlung
+                    <code>Finanzaufwand / pRA</code></li>
+                <li><strong>Darlehen gewährt</strong> (Aktivdarlehen) → wir erhalten Zins →
+                    <strong>Finanzertrag</strong> → bei nachschüssiger Zahlung
+                    <code>aRA / Finanzertrag</code></li>
+              </ul>
+            </div>
+
+            <h3>Fall 4 — Geldguthaben: noch nicht fakturierte Leistung</h3>
+            <p>
+              Einige November-Rechnungen an Kundinnen und Kunden über CHF 1'200 werden erst
+              im Januar 2024 versendet, weil Lisa und Tom vorher nicht dazu kamen.
+            </p>
+            <ul>
+              <li>Betroffenes Erfolgskonto: <strong>Dienstleistungsertrag</strong></li>
+              <li>Per 31.12.2023: <strong>zu klein</strong> um 1'200 — die Leistung wurde im November erbracht, aber nie verbucht.</li>
+              <li>Grund: <strong>Geldguthaben</strong> — bereits geleistet, noch nicht bezahlt worden.</li>
+            </ul>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Wann</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">aRA</td><td class="h">Dienstleistungsertrag</td><td class="n">1'200</td><td>31.12.2023</td></tr>
+                    <tr><td class="s">Dienstleistungsertrag</td><td class="h">aRA</td><td class="n">1'200</td><td>01.01.2024</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>Marchzinsen richtig abzählen</h3>
+            <p>
+              Ein Marchzins ist der Zins für den angebrochenen Zeitraum zwischen dem letzten
+              Zinstermin und dem Bilanzstichtag. Die Rechnung ist immer gleich:
+            </p>
+            <div class="formel">
+              <span class="f">Marchzins = Kapital × Zinssatz × Anzahl Monate ÷ 12</span>
+              <b>Anzahl Monate</b> = vom letzten Zinstermin (oder vom Beginn) bis zum 31.12.
+            </div>
+            <div class="box warn">
+              <span class="lab">Monate abzählen</span>
+              <p style="margin-bottom:0">
+                Zinstermine 30. April und 31. Oktober, Stichtag 31.12. → der letzte Termin
+                war der 31. Oktober → <strong>November und Dezember = 2 Monate</strong>.
+                Nicht drei. Zählen Sie die <em>vollen Monate nach</em> dem Termin, nicht die
+                Monatsnamen bis zum Stichtag.
+              </p>
+            </div>
+            <p>
+              Beispiel aus einer alten Abschlussprüfung: Hypothek CHF 1'800'000, Zinssatz
+              1,25 %, Zinstermine 30. April und 31. Oktober.
+            </p>
+            <ul>
+              <li>Jahreszins = 1'800'000 × 1,25 % = 22'500</li>
+              <li>2 Monate = 22'500 ÷ 12 × 2 = <strong>3'750</strong></li>
+              <li>Zins ist angefallen, aber noch nicht bezahlt → Aufwand zu klein → Geldschuld</li>
+            </ul>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                  <tbody><tr><td class="s">Liegenschaftenaufwand</td><td class="h">pRA</td><td class="n">3'750</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 11 ============ -->
+          <section id="ra-rueckbuchung">
+            <h2><span class="num">11</span>Die Rückbuchung am 01.01.</h2>
+            <p class="sub">Lernziel L9 — warum das Abgrenzungskonto wieder verschwindet.</p>
+
+            <p>
+              Die Abgrenzungskonten sind <strong>Hilfskonten</strong>. Sie sollen den Erfolg
+              eines einzelnen Jahres richtig stellen, nicht dauerhaft in der Bilanz stehen
+              bleiben. Deshalb wird jede Abgrenzung im neuen Jahr sofort wieder aufgehoben:
+              Das Konto wird mit <strong>genau derselben Buchung in umgekehrter
+              Richtung</strong> geschlossen.
+            </p>
+
+            <div class="tw">
+              <table>
+                <caption>Der vollständige Ablauf über die Jahresgrenze</caption>
+                <thead>
+                  <tr><th>Schritt</th><th>Datum</th><th>Was passiert</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>im Jahr</td><td>Der Geschäftsfall wird normal verbucht — oft im falschen Jahr.</td></tr>
+                  <tr><td>2</td><td><strong>31.12.</strong></td><td><strong>Abgrenzung:</strong> Das Erfolgskonto wird korrigiert, das Abgrenzungskonto nimmt die Gegenseite.</td></tr>
+                  <tr><td>3</td><td>31.12.</td><td>Das Abgrenzungskonto wird über die Bilanz abgeschlossen und erscheint dort als Guthaben (aRA) oder Schuld (pRA).</td></tr>
+                  <tr><td>4</td><td>01.01.</td><td>Eröffnung: Das Abgrenzungskonto wird aus der Bilanz eröffnet.</td></tr>
+                  <tr><td>5</td><td><strong>01.01.</strong></td><td><strong>Rückbuchung:</strong> Die Abgrenzung wird umgekehrt. Das Erfolgskonto des neuen Jahres erhält den Betrag, das Abgrenzungskonto geht auf null.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box merke">
+              <span class="lab">Die Regel in einer Zeile</span>
+              <p style="margin-bottom:0">
+                Die Rückbuchung ist <strong>immer</strong> der Abschlussbuchungssatz mit
+                vertauschten Seiten und demselben Betrag. Steht <code>aRA / Werbeaufwand
+                34'800</code> am 31.12., lautet die Rückbuchung
+                <code>Werbeaufwand / aRA 34'800</code> am 01.01. Mehr ist nicht zu überlegen.
+              </p>
+            </div>
+
+            <h3>Durchgerechnet: Werbekampagne über die Jahresgrenze</h3>
+            <p>
+              Aus einer alten Abschlussprüfung: Für eine Werbekampagne in den Jahren
+              2021/2022 bezahlte die NaturalBio AG im Herbst 2021 CHF 58'000 an eine
+              Influencer-Agentur. Rund 40 % der Beiträge sind bereits online, die
+              restlichen Beiträge werden im nächsten Jahr geschaltet.
+            </p>
+            <ul>
+              <li>Ins Jahr 2021 gehören 40 % = 23'200. Ins Jahr 2022 gehören 60 % = <strong>34'800</strong>.</li>
+              <li>Der Werbeaufwand 2021 ist um 34'800 <strong>zu gross</strong>.</li>
+              <li>Bezahlt, aber noch nicht erhalten → <strong>Leistungsguthaben</strong> → aRA.</li>
+            </ul>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Wann</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">aRA</td><td class="h">Werbeaufwand</td><td class="n">34'800</td><td>31.12.2021</td></tr>
+                    <tr><td class="s">Werbeaufwand</td><td class="h">aRA</td><td class="n">34'800</td><td>01.01.2022</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p>
+              Ergebnis: 2021 trägt 23'200 Werbeaufwand, 2022 trägt 34'800 — obwohl das Geld
+              vollständig 2021 geflossen ist. Genau das ist periodengerechte Abgrenzung.
+            </p>
+          </section>
+
+          <!-- ============ 12 ============ -->
+          <section id="rst-basis">
+            <h2><span class="num">12</span>Rückstellungen: Begriff und Voraussetzungen</h2>
+            <p class="sub">Grundlage für die Lernziele L11 bis L13.</p>
+
+            <p>
+              Eine Rückstellung ist eine <strong>Verpflichtung, die wahrscheinlich ist, deren
+              Höhe oder Fälligkeit aber noch nicht feststeht</strong>. Sie beruht auf einem
+              Ereignis der Vergangenheit und führt voraussichtlich zu einem künftigen
+              Mittelabfluss.
+            </p>
+
+            <div class="box merke">
+              <span class="lab">Rechtsgrundlage: Art. 960e OR</span>
+              <ul style="margin-bottom:0">
+                <li>
+                  <strong>Abs. 2:</strong> Sind aufgrund vergangener Ereignisse künftige
+                  Mittelabflüsse wahrscheinlich, <strong>müssen</strong> Rückstellungen
+                  gebildet werden — zulasten der Erfolgsrechnung. Das Gegenkonto bei der
+                  Bildung ist also immer ein <strong>Aufwandskonto</strong>.
+                </li>
+                <li>
+                  <strong>Abs. 3:</strong> Rückstellungen <strong>dürfen</strong> zusätzlich
+                  gebildet werden für: regelmässig anfallende Aufwendungen aus
+                  Garantieverpflichtungen, Sanierungen von Sachanlagen,
+                  Restrukturierungen sowie die Sicherung des dauernden Gedeihens des
+                  Unternehmens.
+                </li>
+                <li>
+                  <strong>Abs. 4:</strong> Rückstellungen, die nicht mehr begründet sind,
+                  <strong>müssen nicht</strong> aufgelöst werden. Das Schweizer Recht erlaubt
+                  hier bewusst die Bildung stiller Reserven.
+                </li>
+              </ul>
+            </div>
+
+            <h3>Was für ein Konto ist das?</h3>
+            <div class="grid3">
+              <div class="card">
+                <h4 style="margin-top:0">Kontoart</h4>
+                <p style="margin-bottom:0">Passives Bilanzkonto — <strong>Fremdkapital</strong>, in der Regel langfristig.</p>
+              </div>
+              <div class="card">
+                <h4 style="margin-top:0">Gegenbuchung</h4>
+                <p style="margin-bottom:0">Bei der Bildung immer ein <strong>Erfolgskonto</strong> (Aufwand).</p>
+              </div>
+              <div class="card">
+                <h4 style="margin-top:0">Wann gebildet</h4>
+                <p style="margin-bottom:0">Sobald das Risiko bekannt ist, spätestens beim <strong>Rechnungsabschluss</strong>.</p>
+              </div>
+            </div>
+
+            <h3>Die drei Voraussetzungen</h3>
+            <p>Eine Rückstellung darf nur gebildet werden, wenn alle drei zutreffen:</p>
+            <ol>
+              <li>Die Verpflichtung beruht auf einem <strong>vergangenen Ereignis</strong>.</li>
+              <li>Sie führt zu einem <strong>wahrscheinlichen künftigen Mittelabfluss</strong>.</li>
+              <li>Höhe und/oder Fälligkeit sind <strong>ungewiss, aber verlässlich schätzbar</strong>.</li>
+            </ol>
+
+            <h3>Wofür Rückstellungen gebildet werden</h3>
+            <p>
+              Die Erfolgsrechnung muss alle Aufwände zeigen, die ihre Ursache im aktuellen
+              Geschäftsjahr haben. Deshalb befasst sich das Thema spätestens beim
+              Rechnungsabschluss mit den Geschäftsrisiken:
+            </p>
+            <div class="grid2">
+              <div class="card">
+                <h4 style="margin-top:0">Garantierisiken</h4>
+                <p style="margin-bottom:0">
+                  Ein Unternehmen verpflichtet sich, Garantieleistungen zu erbringen.
+                  Die Reparaturen fallen erst nächstes Jahr an, verursacht wurden sie aber
+                  durch die Verkäufe dieses Jahres.
+                </p>
+              </div>
+              <div class="card">
+                <h4 style="margin-top:0">Prozessrisiken</h4>
+                <p style="margin-bottom:0">
+                  Ein Unternehmen rechnet aufgrund seiner Leistungen mit
+                  Schadenersatzklagen. Der Prozess dauert Jahre, der Auslöser liegt aber im
+                  laufenden Geschäftsjahr.
+                </p>
+              </div>
+            </div>
+            <p>
+              Weitere typische Beispiele aus dem Unterricht: Sanierung von Liegenschaften,
+              lang andauernde Gerichtsprozesse, Restrukturierungen.
+            </p>
+
+            <h3>Warum Unternehmen Rückstellungen bilden</h3>
+            <p>
+              Betriebswirtschaftlich sind Rückstellungen ein <strong>Polster</strong>: Sie
+              sichern Mittel für Kosten, die mit grosser Wahrscheinlichkeit kommen. Die
+              Bildung verkleinert den ausgewiesenen Erfolg und verhindert damit eine
+              <strong>zu hohe Gewinnausschüttung</strong> an die Eigentümer oder Aktionäre.
+              Das Geld bleibt im Unternehmen und steht zur Verfügung, wenn das Risiko
+              eintritt.
+            </p>
+          </section>
+
+          <!-- ============ 13 ============ -->
+          <section id="rst-buchungen">
+            <h2><span class="num">13</span>Bildung, Verwendung, Auflösung</h2>
+            <p class="sub">Lernziele L11 und L12 — die drei Schritte und ihre Buchungssätze.</p>
+
+            <p>
+              Der Lebenszyklus einer Rückstellung hat drei Schritte. Schritt 2 teilt sich in
+              zwei Varianten, die auch <strong>nebeneinander</strong> vorkommen können:
+            </p>
+
+            <h3>Schritt 1 — Bildung</h3>
+            <p>
+              Die Rückstellung wird zulasten eines Aufwandskontos gebildet.
+              <strong>Welches</strong> Aufwandskonto, hängt von der Art des Risikos ab:
+            </p>
+            <div class="tw">
+              <table>
+                <caption>Welches Aufwandskonto bei der Bildung?</caption>
+                <thead><tr><th>Art des Risikos</th><th>Aufwandskonto</th><th>Buchungssatz</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Betrieblich bedingt</strong><br />z. B. Garantieverpflichtungen</td>
+                    <td>Sonstiger Betriebsaufwand bzw. betriebliche Aufwandzunahme (z. B. Garantieaufwand)</td>
+                    <td><code>Sonstiger Betriebsaufwand / Rückstellungen</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Aussergewöhnlich</strong><br />z. B. Prozessrisiken</td>
+                    <td>Ausserordentlicher bzw. betriebsfremder Aufwand</td>
+                    <td><code>Ausserordentlicher Aufwand / Rückstellungen</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box merke">
+              <span class="lab">Merke</span>
+              <p style="margin-bottom:0">
+                Aufwendungen für <strong>betrieblich bedingte</strong> Rückstellungen werden
+                als betriebliche Aufwandzunahme oder als sonstiger Betriebsaufwand erfasst.
+                Aufwendungen für <strong>aussergewöhnliche</strong> Rückstellungen werden als
+                ausserordentlicher Aufwand gebucht.
+              </p>
+            </div>
+
+            <h3>Schritt 2a — Verwendung</h3>
+            <p>
+              Die Rückstellung wird <strong>verwendet</strong>, wenn die Verpflichtung
+              endgültig eintritt und beglichen werden muss. Das Geld fliesst, die Schuld
+              verschwindet — eine reine Bilanzbuchung, also
+              <strong>erfolgsunwirksam</strong>.
+            </p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th></tr></thead>
+                  <tbody><tr><td class="s">Rückstellungen</td><td class="h">Bank / Post / Kasse</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>Schritt 2b — Auflösung</h3>
+            <p>
+              Die Rückstellung wird <strong>aufgelöst</strong>, wenn die Verpflichtung nicht
+              oder nur teilweise eintritt — der zurückgestellte Betrag war zu hoch. Das ist
+              eine <strong>erfolgswirksame</strong> Buchung, denn der seinerzeit gebuchte
+              Aufwand muss rückgängig gemacht werden. Welches Gegenkonto, hängt vom
+              <strong>Zeitpunkt</strong> ab:
+            </p>
+            <div class="tw">
+              <table>
+                <caption>Auflösung: das Gegenkonto hängt vom Jahr ab</caption>
+                <thead><tr><th>Situation</th><th>Gegenkonto</th><th>Buchungssatz</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Auflösung <strong>im gleichen Jahr</strong> wie die Bildung</td>
+                    <td>dasselbe Aufwandskonto wie bei der Bildung, z. B. sonstiger Betriebsaufwand</td>
+                    <td><code>Rückstellungen / Aufwandskonto gemäss Bildung</code></td>
+                  </tr>
+                  <tr>
+                    <td>Auflösung <strong>nicht im gleichen Jahr</strong></td>
+                    <td>Ausserordentlicher Ertrag</td>
+                    <td><code>Rückstellungen / Ausserordentlicher Ertrag</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="box tip">
+              <span class="lab">Warum zwei Varianten?</span>
+              <p style="margin-bottom:0">
+                Im gleichen Jahr korrigiert man schlicht eine Buchung desselben
+                Geschäftsjahres — da gehört die Korrektur auf dasselbe Konto zurück. In
+                einem späteren Jahr wäre dieses Aufwandskonto aber bereits abgeschlossen.
+                Der Ertrag hat seine Ursache in der Vergangenheit, ist also
+                <strong>periodenfremd</strong> und gehört ins ausserordentliche Ergebnis.
+              </p>
+            </div>
+
+            <h3>Durchgerechnet: der Prozessfall über vier Jahre</h3>
+            <p>
+              2016 wurde gegen das Unternehmen eine Schadenersatzforderung von CHF 100'000
+              angestrebt. Die komplizierte Auseinandersetzung führte zu einem längeren
+              Prozess, der erst 2019 abgeschlossen wurde. Das Gericht verurteilte das
+              Unternehmen zur Zahlung von CHF 30'000.
+            </p>
+            <div class="bs">
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Jahr</th></tr></thead>
+                  <tbody>
+                    <tr><td class="s">Sonstiger Betriebsaufwand (Prozessaufwand)</td><td class="h">Rückstellungen</td><td class="n">100'000</td><td>2016 — Bildung</td></tr>
+                    <tr><td class="s">Rückstellungen</td><td class="h">Bank</td><td class="n">30'000</td><td>2019 — Verwendung</td></tr>
+                    <tr><td class="s">Rückstellungen</td><td class="h">Ausserordentlicher Ertrag</td><td class="n">70'000</td><td>2019 — Auflösung</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p>
+              Die Auflösung läuft über den ausserordentlichen Ertrag, weil sie
+              <strong>nicht im selben Jahr</strong> wie die Bildung erfolgte. Nach diesen
+              drei Buchungen ist das Konto Rückstellungen auf null: 100'000 − 30'000 −
+              70'000 = 0.
+            </p>
+            <div class="box warn">
+              <span class="lab">Prüfungstipp</span>
+              <p style="margin-bottom:0">
+                Wenn eine Aufgabe sagt „der Rest wird nicht mehr benötigt“, erwartet sie
+                <strong>zwei</strong> Buchungen: Verwendung <em>und</em> Auflösung. Rechnen
+                Sie den Auflösungsbetrag als Differenz: gebildeter Betrag minus
+                tatsächliche Zahlung. Und prüfen Sie am Schluss, ob das Rückstellungskonto
+                wirklich auf null geht — das ist Ihre eingebaute Kontrolle.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 14 ============ -->
+          <section id="abgrenzung">
+            <h2><span class="num">14</span>VLL, pRA oder Rückstellung?</h2>
+            <p class="sub">Lernziel L13 — die Entscheidung, auf die es in der Prüfung ankommt.</p>
+
+            <p>
+              Alle drei sind <strong>Verpflichtungen auf der Passivseite</strong>. Alle drei
+              betreffen etwas, das noch bezahlt werden muss. Unterschieden werden sie nach
+              <strong>Sicherheit</strong> und <strong>Bestimmtheit</strong>:
+            </p>
+
+            <div class="tw">
+              <table>
+                <caption>Die drei Passivpositionen im direkten Vergleich</caption>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Verbindlichkeiten aus Lieferungen und Leistungen (VLL)</th>
+                    <th>Passive Rechnungs&shy;abgrenzung (pRA)</th>
+                    <th>Rückstellungen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Besteht die Verpflichtung?</strong></td>
+                    <td>sicher</td>
+                    <td>sicher</td>
+                    <td><strong>möglich</strong> — unsicher, ob sich das Risiko realisiert</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Betrag</strong></td>
+                    <td>bekannt, steht auf der Rechnung</td>
+                    <td>sicher berechenbar</td>
+                    <td><strong>geschätzt</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fälligkeit</strong></td>
+                    <td>bekannt</td>
+                    <td>bekannt</td>
+                    <td><strong>unsicher</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Liegt eine Rechnung vor?</strong></td>
+                    <td>ja</td>
+                    <td>nein</td>
+                    <td>nein</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Typisches Beispiel</strong></td>
+                    <td>Lieferantenrechnung für Waren, noch nicht bezahlt</td>
+                    <td>Darlehenszins für November und Dezember, zahlbar im nächsten Jahr</td>
+                    <td>Garantieverpflichtungen, laufender Gerichtsprozess</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box merke">
+              <span class="lab">In eigenen Worten — so könnte die Prüfungsantwort aussehen</span>
+              <p>
+                Bei einer <strong>Verbindlichkeit aus Lieferungen und Leistungen</strong>
+                ist alles bekannt: Es gibt eine Rechnung mit Betrag und Zahlungsfrist, sie
+                ist nur noch nicht bezahlt.
+              </p>
+              <p>
+                Bei einer <strong>passiven Rechnungsabgrenzung</strong> gibt es noch keine
+                Rechnung, aber die Schuld steht fest und lässt sich genau ausrechnen — zum
+                Beispiel der aufgelaufene Zins von zwei Monaten.
+              </p>
+              <p style="margin-bottom:0">
+                Bei einer <strong>Rückstellung</strong> ist nicht einmal sicher, ob gezahlt
+                werden muss. Die Bildung ist mit einer passiven Rechnungsabgrenzung
+                verwandt und vergrössert ebenfalls den Aufwand. Im Gegensatz zur pRA ist sie
+                aber eine <strong>mögliche</strong> statt sichere Verpflichtung, und sie ist
+                zusätzlich unsicher bezüglich Fälligkeit und Betragshöhe.
+              </p>
+            </div>
+
+            <h3>Entscheidungsweg für gemischte Abschlussaufgaben</h3>
+            <div class="card">
+              <ol style="margin-bottom:0">
+                <li>
+                  <strong>Geht es um einen Vermögenswert, der an Wert verliert?</strong>
+                  → Abschreibung. Prüfen: linear oder degressiv, direkt oder indirekt.
+                </li>
+                <li>
+                  <strong>Liegt eine Rechnung vor, die nur noch nicht bezahlt ist?</strong>
+                  → VLL, keine Abgrenzung nötig.
+                </li>
+                <li>
+                  <strong>Ist die Verpflichtung sicher und genau berechenbar, aber noch
+                  nicht verbucht oder im falschen Jahr verbucht?</strong>
+                  → Rechnungsabgrenzung. Prüfen: Aufwand oder Ertrag, zu gross oder zu klein.
+                </li>
+                <li>
+                  <strong>Ist unsicher, ob und wie viel gezahlt werden muss?</strong>
+                  → Rückstellung. Prüfen: betrieblich oder ausserordentlich.
+                </li>
+                <li>
+                  <strong>Keines davon?</strong> → „Keine Buchung“ ist eine gültige
+                  Prüfungsantwort und kommt in QV-Aufgaben tatsächlich vor.
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- ============ 15 ============ -->
+          <section id="fehler">
+            <h2><span class="num">15</span>Typische Fehler und Fallen</h2>
+            <p class="sub">Die Stellen, an denen in Lösungen und Übungsblättern am häufigsten Punkte verloren gehen.</p>
+
+            <div class="tw">
+              <table>
+                <caption>Fehlerkatalog mit Gegenmittel</caption>
+                <thead><tr><th style="width:30%">Falle</th><th>Was schiefgeht</th><th>Gegenmittel</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>„Ertrag also pRA“</strong></td>
+                    <td>Das Erfolgskonto wird dem Abgrenzungskonto zugeordnet statt der Richtung der Korrektur.</td>
+                    <td>Immer zuerst fragen: zu gross oder zu klein? Erst dann aRA oder pRA.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Gutscheine</strong></td>
+                    <td>Nicht eingelöste Gutscheine werden als aRA gebucht, weil „Ertrag“ im Text steht.</td>
+                    <td>Geld kassiert, Leistung geschuldet → Leistungsschuld → pRA, Ertrag im Soll vermindern.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Darlehen aufgenommen vs. gewährt</strong></td>
+                    <td>Beim aufgenommenen Darlehen wird <code>Finanzaufwand / aRA</code> gebucht statt <code>Finanzaufwand / pRA</code>.</td>
+                    <td>Aufgenommen = wir zahlen Zins = Schuld = pRA. Gewährt = wir erhalten Zins = Guthaben = aRA.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Degressiv vom Anschaffungswert</strong></td>
+                    <td>Bei indirekter Abschreibung wird der Satz auf das Aktivkonto angewendet, ohne die WB abzuziehen.</td>
+                    <td>Degressiv immer: Buchwert = Aktivkonto − WB, <em>dann</em> den Satz anwenden.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ESTV-Satz nicht halbiert</strong></td>
+                    <td>Beim Abschreiben vom Anschaffungswert wird der volle Tabellenwert genommen.</td>
+                    <td>Tabellenwert = Buchwert-Satz. Vom Anschaffungswert immer <strong>÷ 2</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>WB beim Verkauf vergessen</strong></td>
+                    <td>Die Anlage wird ausgebucht, das WB-Konto bleibt mit einem Saldo stehen.</td>
+                    <td>Reihenfolge einhalten: abschreiben → WB auflösen → verkaufen → Differenz.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stille Reserven falsch gerichtet</strong></td>
+                    <td>Bei Auflösung wird addiert statt subtrahiert.</td>
+                    <td>Auflösung = weniger abschreiben = Wertverlust <strong>minus</strong> stille Reserven.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Auflösung Rückstellung</strong></td>
+                    <td>Immer ausserordentlicher Ertrag, auch wenn im gleichen Jahr aufgelöst wird.</td>
+                    <td>Gleiches Jahr → gleiches Aufwandskonto. Späteres Jahr → ausserordentlicher Ertrag.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Verwendung als Aufwand gebucht</strong></td>
+                    <td><code>Aufwand / Bank</code> statt <code>Rückstellungen / Bank</code> — der Aufwand wird doppelt erfasst.</td>
+                    <td>Der Aufwand wurde bei der <em>Bildung</em> schon gebucht. Die Verwendung ist erfolgsunwirksam.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Monate falsch gezählt</strong></td>
+                    <td>Vom Zinstermin 31.10. bis 31.12. werden 3 statt 2 Monate gerechnet.</td>
+                    <td>Volle Monate <em>nach</em> dem Termin zählen: November, Dezember = 2.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rückbuchung umgedreht</strong></td>
+                    <td>Die Rückbuchung wiederholt den Abschlusssatz statt ihn zu spiegeln.</td>
+                    <td>Rückbuchung = Abschlusssatz mit vertauschten Seiten, gleicher Betrag.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Unnötige VLL</strong></td>
+                    <td>Bei „Rechnung noch nicht verbucht, direkt per Bank bezahlt“ wird trotzdem über VLL gebucht.</td>
+                    <td>Keine verbuchte Rechnung → keine VLL → direkt gegen das Zahlungsmittelkonto.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ 16 ============ -->
+          <section id="uebungen">
+            <h2><span class="num">16</span>Übungen mit Lösungen</h2>
+            <p class="sub">
+              15 Aufgaben von den Grundlagen bis zum Transfer. Lösen Sie jede Aufgabe
+              zuerst selbst auf Papier und klappen Sie die Lösung erst danach auf —
+              Erkennen ist beim Abschluss schwieriger als Rechnen.
+            </p>
+
+            <h3>Level 1 — Grundlagen</h3>
+
+            <div class="ue">
+              <span class="lvl l1">Level 1</span>
+              <h4>Übung 1 — Kontoarten bestimmen</h4>
+              <p>Ordnen Sie jedem Konto die richtige Kontoart zu und nennen Sie, auf welcher Seite eine Zunahme steht.</p>
+              <ol type="a">
+                <li>Aktive Rechnungsabgrenzung</li>
+                <li>Passive Rechnungsabgrenzung</li>
+                <li>WB Fahrzeuge</li>
+                <li>Rückstellungen</li>
+                <li>Abschreibungen</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Geprüftes Konzept</p>
+                  <p>Einordnung der Abschlusskonten in die Kontenarten — Grundlage für jeden Buchungssatz.</p>
+                  <div class="tw">
+                    <table>
+                      <thead><tr><th>Konto</th><th>Kontoart</th><th>Zunahme im …</th></tr></thead>
+                      <tbody>
+                        <tr><td>a) Aktive Rechnungsabgrenzung</td><td>Aktivkonto (Umlaufvermögen)</td><td>Soll</td></tr>
+                        <tr><td>b) Passive Rechnungsabgrenzung</td><td>Passivkonto (kurzfristiges Fremdkapital)</td><td>Haben</td></tr>
+                        <tr><td>c) WB Fahrzeuge</td><td>Minus-Aktivkonto — funktioniert wie ein Passivkonto, steht in der Bilanz als Minusposition beim Anlagevermögen</td><td>Haben</td></tr>
+                        <tr><td>d) Rückstellungen</td><td>Passivkonto (Fremdkapital, in der Regel langfristig)</td><td>Haben</td></tr>
+                        <tr><td>e) Abschreibungen</td><td>Aufwandskonto (Erfolgsrechnung)</td><td>Soll</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">Die WB als echtes Passivkonto zu bezeichnen. Sie <em>funktioniert</em> so, wird in der Bilanz aber auf der Aktivseite als Abzug dargestellt — darum „Minus-Aktivkonto“.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l1">Level 1</span>
+              <h4>Übung 2 — Lineare Abschreibung berechnen</h4>
+              <p>
+                Eine Produktionsmaschine kostet CHF 80'000. Dazu kommen Transport und
+                Montage von CHF 4'000. Die Nutzungsdauer beträgt 8 Jahre, am Ende soll ein
+                Restwert von CHF 4'000 stehen bleiben.
+              </p>
+              <ol type="a">
+                <li>Wie hoch sind die Anschaffungskosten?</li>
+                <li>Wie hoch ist der jährliche Abschreibungsbetrag?</li>
+                <li>Wie hoch ist der lineare Abschreibungssatz?</li>
+                <li>Wie hoch ist der Buchwert nach drei Jahren?</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>„Nutzungsdauer in Jahren“ plus „Restwert“ ist das Signal für die lineare Methode. Transport- und Montagekosten gehören zwingend zu den Anschaffungskosten.</p>
+                  <p class="step">Lösungsweg</p>
+                  <ol type="a">
+                    <li>Anschaffungskosten = 80'000 + 4'000 = <strong>84'000</strong></li>
+                    <li>Jährlicher Betrag = (84'000 − 4'000) ÷ 8 = <strong>10'000</strong></li>
+                    <li>Satz = 10'000 ÷ 80'000 × 100 = <strong>12,5 %</strong> (bezogen auf die abschreibbare Basis Anschaffungskosten − Restwert)</li>
+                    <li>Buchwert nach 3 Jahren = 84'000 − 3 × 10'000 = <strong>54'000</strong></li>
+                  </ol>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">84'000 ÷ 8 = 10'500 zu rechnen und den Restwert zu vergessen. Dann wäre die Maschine nach 8 Jahren auf null statt auf 4'000.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l1">Level 1</span>
+              <h4>Übung 3 — aRA oder pRA?</h4>
+              <p>
+                Entscheiden Sie für jeden Fall: Welches Erfolgskonto ist betroffen, ist es
+                per 31.12. zu gross oder zu klein, welches Abgrenzungskonto und welcher
+                Grund der Berichtigung?
+              </p>
+              <ol type="a">
+                <li>Die Büromiete für Januar wurde im Dezember bezahlt und als Aufwand erfasst.</li>
+                <li>Ein Kunde hat im Dezember eine Beratung erhalten; die Rechnung geht erst im Januar raus.</li>
+                <li>Die Telefonrechnung für das vierte Quartal trifft erst im Januar ein.</li>
+                <li>Ein Mieter hat die Miete für das erste Quartal des Folgejahres im Dezember überwiesen; sie wurde als Ertrag erfasst.</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Geprüftes Konzept</p>
+                  <p>Der vierschrittige Entscheidungsweg aus Abschnitt 9, angewendet auf alle vier Falltypen.</p>
+                  <div class="tw">
+                    <table>
+                      <thead><tr><th>Fall</th><th>Erfolgskonto</th><th>zu …</th><th>Buchung 31.12.</th><th>Grund</th></tr></thead>
+                      <tbody>
+                        <tr><td>a</td><td>Raumaufwand</td><td>gross</td><td>aRA / Raumaufwand</td><td>Leistungsguthaben</td></tr>
+                        <tr><td>b</td><td>Dienstleistungsertrag</td><td>klein</td><td>aRA / Dienstleistungsertrag</td><td>Geldguthaben</td></tr>
+                        <tr><td>c</td><td>Verwaltungsaufwand</td><td>klein</td><td>Verwaltungsaufwand / pRA</td><td>Geldschuld</td></tr>
+                        <tr><td>d</td><td>Liegenschaftsertrag</td><td>gross</td><td>Liegenschaftsertrag / pRA</td><td>Leistungsschuld</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">Bei b und d automatisch zu pRA zu greifen, weil es um Erträge geht. Entscheidend ist die Richtung: bei b fehlt Ertrag (zu klein → aRA), bei d ist zu viel Ertrag da (zu gross → pRA).</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l1">Level 1</span>
+              <h4>Übung 4 — Rückstellung: richtig oder falsch?</h4>
+              <p>Streichen Sie in jedem Satz den falschen Begriff und begründen Sie kurz.</p>
+              <ol type="a">
+                <li>Die Bildung einer Rückstellung ist verwandt mit einer <em>aktiven / passiven</em> Rechnungsabgrenzung.</li>
+                <li>Die Bildung <em>vergrössert / verkleinert</em> den Aufwand.</li>
+                <li>Eine Rückstellung ist eine <em>mögliche / sichere</em> künftige Verpflichtung.</li>
+                <li>Die Verwendung einer Rückstellung ist <em>erfolgswirksam / erfolgsunwirksam</em>.</li>
+                <li>Rückstellungen sind ein <em>Aktiv- / Passivkonto</em>.</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Lösung mit Begründung</p>
+                  <ol type="a">
+                    <li><strong>passiven</strong> — beide stehen für eine künftige Verpflichtung auf der Passivseite.</li>
+                    <li><strong>vergrössert</strong> — die Gegenbuchung läuft über ein Aufwandskonto, der Erfolg sinkt.</li>
+                    <li><strong>mögliche</strong> — es ist unsicher, ob sich das Risiko realisiert; zusätzlich sind Fälligkeit und Betragshöhe unsicher. Genau das unterscheidet sie von der pRA.</li>
+                    <li><strong>erfolgsunwirksam</strong> — der Aufwand wurde bereits bei der Bildung erfasst; die Verwendung ist eine reine Bilanzbuchung <code>Rückstellungen / Bank</code>.</li>
+                    <li><strong>Passivkonto</strong> — Fremdkapital, in der Regel langfristig.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <h3>Level 2 — Anwendung</h3>
+
+            <div class="ue">
+              <span class="lvl l2">Level 2</span>
+              <h4>Übung 5 — Degressive Abschreibung über drei Jahre</h4>
+              <p>
+                Eine Maschine wird am 1. Januar 2023 für CHF 60'000 gekauft. Sie wird
+                <strong>indirekt</strong> und mit 30 % <strong>degressiv</strong>
+                abgeschrieben.
+              </p>
+              <ol type="a">
+                <li>Erstellen Sie eine Tabelle mit Buchwert, Abschreibung und Buchwert am Jahresende für 2023 bis 2025.</li>
+                <li>Formulieren Sie den Buchungssatz für 2025.</li>
+                <li>Welche Salden zeigen die Konten Maschinen und WB Maschinen am 31.12.2025?</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>„Degressiv“ heisst: Der Satz wird jedes Jahr neu auf den <em>aktuellen</em> Buchwert angewendet, nicht auf die 60'000.</p>
+                  <p class="step">a) Tabelle</p>
+                  <div class="tw">
+                    <table>
+                      <thead><tr><th>Jahr</th><th class="n">Buchwert Anfang</th><th class="n">Abschreibung 30 %</th><th class="n">Buchwert Ende</th></tr></thead>
+                      <tbody>
+                        <tr><td>2023</td><td class="n">60'000</td><td class="n">18'000</td><td class="n">42'000</td></tr>
+                        <tr><td>2024</td><td class="n">42'000</td><td class="n">12'600</td><td class="n">29'400</td></tr>
+                        <tr><td>2025</td><td class="n">29'400</td><td class="n">8'820</td><td class="n">20'580</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="step">b) Buchungssatz 2025</p>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                    <tbody><tr><td class="s">Abschreibungen</td><td class="h">WB Maschinen</td><td class="n">8'820</td></tr></tbody>
+                  </table></div></div>
+                  <p class="step">c) Salden am 31.12.2025</p>
+                  <ul style="margin-bottom:0">
+                    <li>Maschinen: <strong>60'000</strong> — bei der indirekten Methode bleibt der Anschaffungswert stehen.</li>
+                    <li>WB Maschinen: 18'000 + 12'600 + 8'820 = <strong>39'420</strong></li>
+                    <li>Kontrolle: 60'000 − 39'420 = 20'580 = Buchwert aus der Tabelle. ✓</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l2">Level 2</span>
+              <h4>Übung 6 — Versicherungsprämie über die Jahresgrenze</h4>
+              <p>
+                Am 1. Juli 2025 bezahlt ein Unternehmen die Jahresprämie der
+                Betriebsversicherung von CHF 7'200 für die Periode vom 1. Juli 2025 bis zum
+                30. Juni 2026. Der Betrag wurde vollständig als Versicherungsaufwand erfasst.
+              </p>
+              <ol type="a">
+                <li>Welcher Betrag muss abgegrenzt werden?</li>
+                <li>Buchungssatz per 31.12.2025 und Grund der Berichtigung.</li>
+                <li>Buchungssatz der Rückbuchung per 01.01.2026.</li>
+                <li>Wie hoch ist der Versicherungsaufwand 2025 nach der Abgrenzung?</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Lösungsweg</p>
+                  <ol type="a">
+                    <li>Ins Jahr 2026 gehören Januar bis Juni = 6 Monate: 7'200 ÷ 12 × 6 = <strong>3'600</strong></li>
+                    <li>
+                      Der Versicherungsaufwand 2025 ist um 3'600 <strong>zu gross</strong>. Bezahlt, aber noch nicht erhalten → <strong>Leistungsguthaben</strong> → aRA.
+                      <div class="bs" style="margin-top:8px"><div class="tw"><table>
+                        <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                        <tbody><tr><td class="s">aRA</td><td class="h">Versicherungsaufwand</td><td class="n">3'600</td></tr></tbody>
+                      </table></div></div>
+                    </li>
+                    <li>
+                      Rückbuchung = gespiegelter Abschlusssatz:
+                      <div class="bs" style="margin-top:8px"><div class="tw"><table>
+                        <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                        <tbody><tr><td class="s">Versicherungsaufwand</td><td class="h">aRA</td><td class="n">3'600</td></tr></tbody>
+                      </table></div></div>
+                    </li>
+                    <li>7'200 − 3'600 = <strong>3'600</strong> — genau die sechs Monate Juli bis Dezember 2025.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l2">Level 2</span>
+              <h4>Übung 7 — Garantierückstellung bilden</h4>
+              <p>
+                Ein Elektronikhändler gewährt auf alle verkauften Geräte zwei Jahre
+                Garantie. Aufgrund der Erfahrungswerte rechnet er für die Verkäufe des
+                laufenden Jahres mit Garantiearbeiten von CHF 25'000.
+              </p>
+              <ol type="a">
+                <li>Darf bzw. muss eine Rückstellung gebildet werden? Prüfen Sie die drei Voraussetzungen.</li>
+                <li>Formulieren Sie den Buchungssatz.</li>
+                <li>Welche Auswirkung hat die Buchung auf Erfolg und Liquidität?</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">a) Voraussetzungen prüfen</p>
+                  <ol>
+                    <li><strong>Vergangenes Ereignis:</strong> ja — die Verkäufe dieses Jahres lösen die Garantieverpflichtung aus.</li>
+                    <li><strong>Wahrscheinlicher Mittelabfluss:</strong> ja — Erfahrungswerte zeigen, dass Garantiefälle eintreten.</li>
+                    <li><strong>Verlässlich schätzbar:</strong> ja — 25'000 beruht auf Erfahrungswerten.</li>
+                  </ol>
+                  <p>Alle drei erfüllt, zusätzlich nennt Art. 960e Abs. 3 OR Garantieverpflichtungen ausdrücklich. Die Rückstellung ist zu bilden.</p>
+                  <p class="step">b) Buchungssatz</p>
+                  <p>Garantien sind <strong>betrieblich bedingt</strong> → sonstiger Betriebsaufwand, nicht ausserordentlicher Aufwand.</p>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                    <tbody><tr><td class="s">Sonstiger Betriebsaufwand (Garantieaufwand)</td><td class="h">Rückstellungen</td><td class="n">25'000</td></tr></tbody>
+                  </table></div></div>
+                  <p class="step">c) Auswirkung</p>
+                  <p style="margin-bottom:0"><strong>Erfolgswirksam:</strong> Der Gewinn sinkt um 25'000. <strong>Liquiditätsunwirksam:</strong> Es fliesst noch kein Geld. Indirekt wird aber eine zu hohe Gewinnausschüttung verhindert, sodass die Mittel für die künftigen Garantiearbeiten im Unternehmen bleiben.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l2">Level 2</span>
+              <h4>Übung 8 — Sätze der ESTV anwenden</h4>
+              <p>Bestimmen Sie Satz und Abschreibungsbetrag. Nutzen Sie die Tabelle aus Abschnitt 6.</p>
+              <ol type="a">
+                <li>Fabrikgebäude, separat vom Land aktiviert, Anschaffungswert CHF 1'200'000 — Abschreibung <strong>vom Anschaffungswert</strong>.</li>
+                <li>IT-Anlagen, Buchwert CHF 36'000 — Abschreibung <strong>vom Buchwert</strong>.</li>
+                <li>Geschäftsliegenschaft, Gebäude und Land in einer einzigen Bilanzposition, Buchwert CHF 2'400'000 — Abschreibung <strong>vom Buchwert</strong>.</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>Zuerst die Lesart klären: Tabellenwert = Satz vom Buchwert. Vom Anschaffungswert immer <strong>halbieren</strong>.</p>
+                  <div class="tw">
+                    <table>
+                      <thead><tr><th>Fall</th><th>Tabellenwert</th><th>anzuwendender Satz</th><th class="n">Abschreibung</th></tr></thead>
+                      <tbody>
+                        <tr><td>a) Fabrikgebäude allein, vom Anschaffungswert</td><td>8 %</td><td>8 % ÷ 2 = 4 %</td><td class="n">48'000</td></tr>
+                        <tr><td>b) IT-Anlagen, vom Buchwert</td><td>40 %</td><td>40 %</td><td class="n">14'400</td></tr>
+                        <tr><td>c) Geschäftsliegenschaft, Gebäude und Land zusammen, vom Buchwert</td><td>3 %</td><td>3 %</td><td class="n">72'000</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="step">Typischer Irrweg</p>
+                  <p>Bei a) den vollen Satz von 8 % zu nehmen (= 96'000). Bei c) den höheren Satz für „Gebäude allein“ (4 %) zu verwenden — der ist nur zulässig, wenn Gebäude und Land <strong>getrennt</strong> aktiviert sind.</p>
+                  <p class="step">Zusatzhinweis zu c)</p>
+                  <p style="margin-bottom:0">Auf dem Wert des Landes werden grundsätzlich keine Abschreibungen gewährt. Enthält die Position Land, ist die Abschreibung nur bis auf den Landwert zulässig.</p>
+                </div>
+              </details>
+            </div>
+
+            <h3>Level 3 — Schwierige Anwendung</h3>
+
+            <div class="ue">
+              <span class="lvl l3">Level 3</span>
+              <h4>Übung 9 — Buchwert aus Soll- und Habenbeträgen ermitteln</h4>
+              <p>
+                Die Konten „Mobiliar und Einrichtungen“ und „WB Mobiliar und Einrichtungen“
+                weisen am 31.12. vor der jährlichen Abschreibung folgende Beträge auf:
+              </p>
+              <div class="tw">
+                <table>
+                  <tbody>
+                    <tr><td>Mobiliar und Einrichtungen Soll</td><td class="n">136'000</td></tr>
+                    <tr><td>Mobiliar und Einrichtungen Haben</td><td class="n">16'000</td></tr>
+                    <tr><td>WB Mobiliar und Einrichtungen Soll</td><td class="n">9'000</td></tr>
+                    <tr><td>WB Mobiliar und Einrichtungen Haben</td><td class="n">57'000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Das Mobiliar soll um 40 % degressiv abgeschrieben werden.</p>
+              <ol type="a">
+                <li>Ermitteln Sie die Salden der beiden Konten.</li>
+                <li>Berechnen Sie den Buchwert vor der Abschreibung.</li>
+                <li>Formulieren Sie den Buchungssatz.</li>
+                <li>Wie hoch ist der Buchwert nach der Abschreibung?</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>Die Aufgabe gibt bewusst <strong>Soll- und Habenbeträge</strong> statt Salden an. Wer direkt mit 136'000 rechnet, hat verloren. Erst saldieren, dann den Buchwert bilden, erst dann den Satz anwenden.</p>
+                  <p class="step">a) Salden</p>
+                  <ul>
+                    <li>Mobiliar: 136'000 − 16'000 = <strong>120'000</strong> (Sollsaldo, Aktivkonto)</li>
+                    <li>WB Mobiliar: 57'000 − 9'000 = <strong>48'000</strong> (Habensaldo, Minus-Aktivkonto)</li>
+                  </ul>
+                  <p class="step">b) Buchwert</p>
+                  <p>120'000 − 48'000 = <strong>72'000</strong></p>
+                  <p class="step">c) Buchungssatz</p>
+                  <p>72'000 × 40 % = <strong>28'800</strong>. Da ein WB-Konto existiert, wird indirekt gebucht.</p>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                    <tbody><tr><td class="s">Abschreibungen</td><td class="h">WB Mobiliar und Einrichtungen</td><td class="n">28'800</td></tr></tbody>
+                  </table></div></div>
+                  <p class="step">d) Buchwert nachher</p>
+                  <p style="margin-bottom:0">WB neu = 48'000 + 28'800 = 76'800 → Buchwert = 120'000 − 76'800 = <strong>43'200</strong>. Gegenprobe: 72'000 − 28'800 = 43'200. ✓</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l3">Level 3</span>
+              <h4>Übung 10 — Rückstellung über drei Jahre</h4>
+              <p>
+                Im Jahr 2024 wird gegen ein Unternehmen eine Schadenersatzklage eingereicht.
+                Der Anwalt schätzt das Risiko auf CHF 120'000; es handelt sich um ein
+                Prozessrisiko. Im Jahr 2026 endet der Prozess mit einem Vergleich: Das
+                Unternehmen zahlt CHF 45'000 per Bank. Der Rest der Rückstellung wird nicht
+                mehr benötigt.
+              </p>
+              <ol type="a">
+                <li>Alle Buchungssätze mit Jahresangabe.</li>
+                <li>Wie hoch ist der Saldo des Kontos Rückstellungen nach allen Buchungen?</li>
+                <li>Warum wird die Auflösung nicht über dasselbe Aufwandskonto gebucht wie die Bildung?</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">a) Buchungssätze</p>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Jahr / Schritt</th></tr></thead>
+                    <tbody>
+                      <tr><td class="s">Ausserordentlicher Aufwand</td><td class="h">Rückstellungen</td><td class="n">120'000</td><td>2024 — Bildung</td></tr>
+                      <tr><td class="s">Rückstellungen</td><td class="h">Bank</td><td class="n">45'000</td><td>2026 — Verwendung</td></tr>
+                      <tr><td class="s">Rückstellungen</td><td class="h">Ausserordentlicher Ertrag</td><td class="n">75'000</td><td>2026 — Auflösung</td></tr>
+                    </tbody>
+                  </table></div></div>
+                  <p>Prozessrisiken sind <strong>aussergewöhnlich</strong>, deshalb läuft die Bildung über den ausserordentlichen (betriebsfremden) Aufwand und nicht über den sonstigen Betriebsaufwand.</p>
+                  <p class="step">b) Saldo</p>
+                  <p>120'000 − 45'000 − 75'000 = <strong>0</strong>. Das ist die eingebaute Kontrolle: Nach Abschluss des Falls darf nichts stehen bleiben.</p>
+                  <p class="step">c) Begründung</p>
+                  <p style="margin-bottom:0">Weil die Auflösung <strong>nicht im gleichen Jahr</strong> wie die Bildung erfolgt. Das Aufwandskonto von 2024 ist längst abgeschlossen; der Ertrag hat seine Ursache in einer früheren Periode und ist damit periodenfremd. Wäre die Auflösung noch 2024 erfolgt, hätte man dasselbe Aufwandskonto verwendet.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l3">Level 3</span>
+              <h4>Übung 11 — Zwei Darlehen, zwei Richtungen</h4>
+              <p>Beide Fälle betreffen den Abschluss per 31.12.2025.</p>
+              <ol type="a">
+                <li>
+                  Das Unternehmen hat am 1. April 2025 einem Geschäftspartner ein Darlehen
+                  von CHF 150'000 <strong>gewährt</strong>. Der Zins von 4 % wird jährlich
+                  nachschüssig am 31. März bezahlt.
+                </li>
+                <li>
+                  Das Unternehmen hat am 31. Oktober 2025 ein Darlehen von CHF 240'000
+                  <strong>aufgenommen</strong>. Der Zins von 5 % wird halbjährlich
+                  nachschüssig bezahlt.
+                </li>
+              </ol>
+              <p>Verbuchen Sie je die Abgrenzung per 31.12.2025 und die Rückbuchung, und nennen Sie den Grund der Berichtigung.</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>Das eine Wort entscheidet alles: <strong>gewährt</strong> heisst Aktivdarlehen und Zins<em>ertrag</em>, <strong>aufgenommen</strong> heisst Passivdarlehen und Zins<em>aufwand</em>. Danach ist beides derselbe Rechenweg.</p>
+                  <p class="step">a) Aktivdarlehen — Zinsertrag</p>
+                  <ul>
+                    <li>Jahreszins = 150'000 × 4 % = 6'000</li>
+                    <li>Abzugrenzen: 1. April bis 31. Dezember = <strong>9 Monate</strong> → 6'000 ÷ 12 × 9 = <strong>4'500</strong></li>
+                    <li>Der Finanzertrag ist <strong>zu klein</strong> — wir haben die Leistung erbracht, aber noch kein Geld erhalten.</li>
+                    <li>Grund: <strong>Geldguthaben</strong></li>
+                  </ul>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Wann</th></tr></thead>
+                    <tbody>
+                      <tr><td class="s">aRA</td><td class="h">Finanzertrag</td><td class="n">4'500</td><td>31.12.2025</td></tr>
+                      <tr><td class="s">Finanzertrag</td><td class="h">aRA</td><td class="n">4'500</td><td>01.01.2026</td></tr>
+                    </tbody>
+                  </table></div></div>
+                  <p class="step">b) Passivdarlehen — Zinsaufwand</p>
+                  <ul>
+                    <li>Jahreszins = 240'000 × 5 % = 12'000</li>
+                    <li>Abzugrenzen: 31. Oktober bis 31. Dezember = <strong>2 Monate</strong> → 12'000 ÷ 12 × 2 = <strong>2'000</strong></li>
+                    <li>Der Finanzaufwand ist <strong>zu klein</strong> — es wurde noch nichts gebucht.</li>
+                    <li>Grund: <strong>Geldschuld</strong></li>
+                  </ul>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Wann</th></tr></thead>
+                    <tbody>
+                      <tr><td class="s">Finanzaufwand</td><td class="h">pRA</td><td class="n">2'000</td><td>31.12.2025</td></tr>
+                      <tr><td class="s">pRA</td><td class="h">Finanzaufwand</td><td class="n">2'000</td><td>01.01.2026</td></tr>
+                    </tbody>
+                  </table></div></div>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">Bei b) <code>Finanzaufwand / aRA</code> zu buchen. Der Betrag stimmt dann zwar, aber das Konto ist falsch: Wir <em>schulden</em> den Zins, also gehört er auf die Passivseite. Die Angabe „halbjährlich“ ändert am Marchzins nichts — gerechnet wird immer vom letzten Zinstermin bzw. vom Beginn bis zum 31.12.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l3">Level 3</span>
+              <h4>Übung 12 — Verkauf über Buchwert bei indirekter Abschreibung</h4>
+              <p>
+                Ein Lieferwagen wurde für CHF 56'000 angeschafft. Am 1. Januar beträgt der
+                Saldo des Kontos WB Fahrzeuge CHF 41'000. Im laufenden Jahr wird der
+                Lieferwagen zuerst noch mit 40 % degressiv abgeschrieben und danach per
+                Bank für CHF 11'000 verkauft.
+              </p>
+              <p>Erstellen Sie alle notwendigen Buchungssätze in der richtigen Reihenfolge.</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>Vier Schritte in fester Reihenfolge: abschreiben → WB auflösen → verkaufen → Differenz erfassen. Wer die Reihenfolge einhält, kann sich kaum verrechnen.</p>
+                  <p class="step">Vorbereitung</p>
+                  <ul>
+                    <li>Buchwert am 1. Januar = 56'000 − 41'000 = 15'000</li>
+                    <li>Abschreibung = 15'000 × 40 % = <strong>6'000</strong></li>
+                    <li>WB-Saldo nach der Abschreibung = 41'000 + 6'000 = <strong>47'000</strong></li>
+                    <li>Buchwert beim Verkauf = 56'000 − 47'000 = <strong>9'000</strong></li>
+                    <li>Verkaufspreis 11'000 → Gewinn von <strong>2'000</strong> über dem Buchwert</li>
+                  </ul>
+                  <p class="step">Buchungssätze</p>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Schritt</th></tr></thead>
+                    <tbody>
+                      <tr><td class="s">Abschreibungen</td><td class="h">WB Fahrzeuge</td><td class="n">6'000</td><td>1 — Abschreibung</td></tr>
+                      <tr><td class="s">WB Fahrzeuge</td><td class="h">Fahrzeuge</td><td class="n">47'000</td><td>2 — WB auflösen</td></tr>
+                      <tr><td class="s">Bank</td><td class="h">Fahrzeuge</td><td class="n">9'000</td><td>3 — Verkauf zum Buchwert</td></tr>
+                      <tr><td class="s">Bank</td><td class="h">Ausserordentlicher Ertrag</td><td class="n">2'000</td><td>4 — Gewinn</td></tr>
+                    </tbody>
+                  </table></div></div>
+                  <p class="step">Kontrolle</p>
+                  <p>Konto Fahrzeuge: 56'000 − 47'000 − 9'000 = 0 ✓ · Konto WB Fahrzeuge: 41'000 + 6'000 − 47'000 = 0 ✓ · Bank: 9'000 + 2'000 = 11'000 ✓</p>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">Schritt 2 zu vergessen und direkt <code>Bank / Fahrzeuge 11'000</code> zu buchen. Dann bleiben 47'000 Wertberichtigung zu einem Fahrzeug stehen, das gar nicht mehr existiert, und das Konto Fahrzeuge zeigt 45'000 statt null.</p>
+                </div>
+              </details>
+            </div>
+
+            <h3>Level 4 — Transfer</h3>
+
+            <div class="ue">
+              <span class="lvl l4">Level 4</span>
+              <h4>Übung 13 — Fehlersuche</h4>
+              <p>
+                Eine Mitlernende hat die folgenden vier Abschlussbuchungen gemacht. Finden
+                Sie jeweils den Fehler, korrigieren Sie ihn und begründen Sie.
+              </p>
+              <div class="tw">
+                <table>
+                  <thead><tr><th></th><th>Sachverhalt</th><th>Gebuchte Lösung</th></tr></thead>
+                  <tbody>
+                    <tr><td>a</td><td>Verkaufte Gutscheine im Wert von CHF 500 wurden bis zum 31.12. nicht eingelöst. Der volle Betrag war als Ertrag erfasst.</td><td><code>aRA / Dienstleistungsertrag 500</code></td></tr>
+                    <tr><td>b</td><td>Am 1.9. wurde ein Darlehen von CHF 100'000 zu 3 % aufgenommen, Zins nachschüssig.</td><td><code>Finanzaufwand / aRA 1'000</code></td></tr>
+                    <tr><td>c</td><td>Mobiliar: Saldo Aktivkonto CHF 200'000, Saldo WB CHF 80'000, Abschreibung 25 % degressiv.</td><td><code>Abschreibungen / WB Mobiliar 50'000</code></td></tr>
+                    <tr><td>d</td><td>Für Garantiearbeiten wurde im Vorjahr eine Rückstellung von CHF 40'000 gebildet. Dieses Jahr werden Garantiearbeiten von genau CHF 40'000 per Bank bezahlt.</td><td><code>Garantieaufwand / Bank 40'000</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">a) Falsches Abgrenzungskonto und falsche Seiten</p>
+                  <p>
+                    Das Geld ist bereits eingenommen, die Leistung aber noch geschuldet —
+                    eine <strong>Leistungsschuld</strong>, also eine Verpflichtung auf der
+                    Passivseite. Der Ertrag ist zu gross und muss im Soll vermindert werden.
+                  </p>
+                  <p>Richtig: <code>Dienstleistungsertrag / pRA 500</code></p>
+                  <p class="step">b) Richtiger Betrag, falsches Konto</p>
+                  <p>
+                    Die Rechnung stimmt: 100'000 × 3 % = 3'000 Jahreszins, September bis
+                    Dezember = 4 Monate → 3'000 ÷ 12 × 4 = 1'000. Aber das Darlehen wurde
+                    <strong>aufgenommen</strong>: Wir schulden den Zins, das ist eine
+                    <strong>Geldschuld</strong> und gehört auf die Passivseite.
+                  </p>
+                  <p>Richtig: <code>Finanzaufwand / pRA 1'000</code></p>
+                  <p class="step">c) Falsche Berechnungsbasis</p>
+                  <p>
+                    25 % wurden auf den Anschaffungswert von 200'000 angewendet. Degressiv
+                    heisst aber: vom <strong>Buchwert</strong>. Buchwert = 200'000 − 80'000 =
+                    120'000 → 120'000 × 25 % = 30'000.
+                  </p>
+                  <p>Richtig: <code>Abschreibungen / WB Mobiliar 30'000</code></p>
+                  <p class="step">d) Aufwand doppelt erfasst</p>
+                  <p>
+                    Der Aufwand wurde bereits im Vorjahr bei der <strong>Bildung</strong> der
+                    Rückstellung gebucht. Wird jetzt nochmals ein Aufwandskonto belastet,
+                    erscheint derselbe Aufwand zweimal in der Erfolgsrechnung — und die
+                    Rückstellung bliebe als Schuld in der Bilanz stehen. Die Verwendung ist
+                    <strong>erfolgsunwirksam</strong>.
+                  </p>
+                  <p style="margin-bottom:0">Richtig: <code>Rückstellungen / Bank 40'000</code></p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l4">Level 4</span>
+              <h4>Übung 14 — Welches Instrument?</h4>
+              <p>
+                Entscheiden Sie für jeden Sachverhalt per 31.12.: Abschreibung,
+                Rechnungsabgrenzung, Rückstellung, VLL oder keine Buchung? Begründen Sie
+                in einem Satz und geben Sie — wo möglich — den Buchungssatz an.
+              </p>
+              <ol type="a">
+                <li>Eine Lieferantenrechnung für Büromaterial über CHF 2'400 ist erfasst, aber noch nicht bezahlt. Zahlungsfrist 30 Tage.</li>
+                <li>Die Stromrechnung für Oktober bis Dezember trifft erst im Februar ein. Aufgrund des Zählerstands beträgt sie CHF 1'800.</li>
+                <li>Gegen das Unternehmen läuft eine Klage. Der Ausgang ist offen, der Anwalt schätzt das Risiko auf CHF 60'000.</li>
+                <li>Ein Kunde hat im Dezember CHF 5'000 für eine Lieferung im März überwiesen. Der Betrag wurde als Ertrag erfasst.</li>
+                <li>Der Lieferwagen hat dieses Jahr CHF 12'000 an Wert verloren.</li>
+                <li>Auf den 1. Februar wird eine neue Mitarbeiterin eingestellt, Monatslohn CHF 6'000.</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Geprüftes Konzept</p>
+                  <p>Der Entscheidungsweg aus Abschnitt 14. Die Schwierigkeit liegt nicht im Buchen, sondern im Erkennen — genau das prüft die Prüfung.</p>
+                  <div class="tw">
+                    <table>
+                      <thead><tr><th>Fall</th><th>Instrument</th><th>Begründung</th><th>Buchungssatz</th></tr></thead>
+                      <tbody>
+                        <tr>
+                          <td>a</td><td><strong>VLL</strong></td>
+                          <td>Rechnung liegt vor und ist bereits verbucht; Betrag und Fälligkeit sind bekannt. Keine Abgrenzung nötig.</td>
+                          <td>keine Abschlussbuchung</td>
+                        </tr>
+                        <tr>
+                          <td>b</td><td><strong>pRA</strong></td>
+                          <td>Leistung erhalten, noch keine Rechnung, Betrag aber sicher berechenbar → Geldschuld.</td>
+                          <td><code>Energieaufwand / pRA 1'800</code></td>
+                        </tr>
+                        <tr>
+                          <td>c</td><td><strong>Rückstellung</strong></td>
+                          <td>Unsicher, ob und wie viel gezahlt werden muss; Fälligkeit offen; Betrag geschätzt. Prozessrisiko → ausserordentlich.</td>
+                          <td><code>Ausserordentlicher Aufwand / Rückstellungen 60'000</code></td>
+                        </tr>
+                        <tr>
+                          <td>d</td><td><strong>pRA</strong></td>
+                          <td>Geld erhalten, Leistung noch geschuldet → Leistungsschuld; der Ertrag ist zu gross.</td>
+                          <td><code>Warenertrag / pRA 5'000</code></td>
+                        </tr>
+                        <tr>
+                          <td>e</td><td><strong>Abschreibung</strong></td>
+                          <td>Planmässiger Wertverlust eines Anlagegutes — Erfolgsregel.</td>
+                          <td><code>Abschreibungen / Fahrzeuge</code> bzw. <code>/ WB Fahrzeuge 12'000</code></td>
+                        </tr>
+                        <tr>
+                          <td>f</td><td><strong>Keine Buchung</strong></td>
+                          <td>Das Arbeitsverhältnis beginnt erst im neuen Jahr. Es gibt kein vergangenes Ereignis und keine Leistung, die ins alte Jahr gehört.</td>
+                          <td>—</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">Bei b) eine Rückstellung zu bilden, weil noch keine Rechnung da ist. Entscheidend ist nicht die Rechnung, sondern die <strong>Sicherheit</strong>: Der Betrag ist über den Zählerstand genau bestimmbar und die Schuld steht fest — also pRA. Bei f) „vorsichtshalber“ eine Rückstellung für den künftigen Lohn zu bilden: Künftige Betriebskosten sind kein vergangenes Ereignis.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l4">Level 4</span>
+              <h4>Übung 15 — Beurteilung: Abschreibung unterlassen</h4>
+              <p>
+                Ein Einzelunternehmer verzichtet beim Abschluss bewusst auf die fällige
+                Abschreibung des Geschäftsfahrzeugs von CHF 40'000, weil das Jahr ohnehin
+                schlecht gelaufen sei. Beurteilen Sie die Folgen:
+              </p>
+              <ol type="a">
+                <li>Auswirkung auf den ausgewiesenen Gewinn</li>
+                <li>Auswirkung auf die Bilanz</li>
+                <li>Auswirkung auf stille Reserven</li>
+                <li>Auswirkung auf die Liquidität — direkt und indirekt</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">a) Gewinn</p>
+                  <p>Es fehlt ein Aufwand von 40'000. Der Gewinn wird um <strong>40'000 zu hoch</strong> ausgewiesen.</p>
+                  <p class="step">b) Bilanz</p>
+                  <p>Das Fahrzeug steht mit einem Buchwert in der Bilanz, der <strong>über dem tatsächlichen Wert</strong> liegt. Das Anlagevermögen — und damit das Eigenkapital — ist überbewertet. Das widerspricht dem Vorsichtsprinzip.</p>
+                  <p class="step">c) Stille Reserven</p>
+                  <p>Es werden <strong>keine</strong> stillen Reserven gebildet. Bestanden bereits stille Reserven auf dem Fahrzeug, werden sie durch das Unterlassen teilweise <strong>aufgelöst</strong>, was den Gewinn zusätzlich aufbläht.</p>
+                  <p class="step">d) Liquidität</p>
+                  <p>
+                    <strong>Direkt:</strong> keine Auswirkung — eine Abschreibung bewegt
+                    ohnehin kein Geld, ihr Unterlassen also auch nicht.
+                  </p>
+                  <p style="margin-bottom:0">
+                    <strong>Indirekt: negativ.</strong> Der höhere ausgewiesene Gewinn führt
+                    zu einer höheren Privatentnahme bzw. Gewinnausschüttung und zu höheren
+                    Steuern. Genau die Mittel, die eigentlich für den späteren Ersatz des
+                    Fahrzeugs im Unternehmen hätten bleiben sollen, fliessen ab. Der
+                    Verzicht auf die Abschreibung verschlechtert die Liquidität also
+                    mittelfristig, statt sie zu schonen.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- ============ 17 ============ -->
+          <section id="simulation">
+            <h2><span class="num">17</span>Prüfungssimulation</h2>
+            <p class="sub">
+              Level 5 — gemischte Geschäftsfälle wie an der Prüfung. Die Aufgaben verraten
+              die Methode nicht. 20 Punkte, Richtzeit 45 Minuten. Lösen Sie alles am Stück,
+              bevor Sie eine Lösung aufklappen.
+            </p>
+
+            <div class="box warn">
+              <span class="lab">Arbeitsanweisung</span>
+              <p style="margin-bottom:0">
+                Alle Fälle betreffen den Abschluss per 31.12. desselben Geschäftsjahres.
+                Wo nichts anderes steht, verwenden Sie die Kontobezeichnungen aus dem
+                Unterricht. Geben Sie bei Abgrenzungen zusätzlich den
+                <strong>Grund der Berichtigung</strong> an.
+              </p>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l5">Aufgabe 1</span><span class="pts">3 Punkte</span>
+              <h4>Abschreibungen auf dem Anlagevermögen</h4>
+              <p>Die Alpina AG erfasst den Wertverlust auf dem Anlagevermögen wie folgt:</p>
+              <ul>
+                <li>Die Fahrzeuge werden vom Buchwert abgeschrieben.</li>
+                <li>Das Mobiliar wird vom Anschaffungswert abgeschrieben.</li>
+              </ul>
+              <p>Verwendet werden die Abschreibungssätze der Eidgenössischen Steuerverwaltung. Die Anlagekonten weisen vor der Verbuchung diese provisorischen Salden auf:</p>
+              <div class="tw">
+                <table>
+                  <thead><tr><th>Konto</th><th class="n">Provisorischer Saldo</th></tr></thead>
+                  <tbody>
+                    <tr><td>Fahrzeuge</td><td class="n">540'000</td></tr>
+                    <tr><td>WB Fahrzeuge</td><td class="n">216'000</td></tr>
+                    <tr><td>Mobiliar und Einrichtungen</td><td class="n">280'000</td></tr>
+                    <tr><td>WB Mobiliar und Einrichtungen</td><td class="n">96'000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Verbuchen Sie die Abschreibungen für das laufende Jahr.</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Fahrzeuge — vom Buchwert, also degressiv</p>
+                  <ul>
+                    <li>Motorfahrzeuge aller Art: <strong>40 % vom Buchwert</strong></li>
+                    <li>Buchwert = 540'000 − 216'000 = 324'000</li>
+                    <li>Abschreibung = 324'000 × 40 % = <strong>129'600</strong></li>
+                  </ul>
+                  <p class="step">Mobiliar — vom Anschaffungswert, also linear</p>
+                  <ul>
+                    <li>Geschäftsmobiliar: 25 % vom Buchwert → vom Anschaffungswert <strong>12,5 %</strong></li>
+                    <li>Abschreibung = 280'000 × 12,5 % = <strong>35'000</strong></li>
+                    <li>Die Wertberichtigung von 96'000 wird hier <strong>nicht</strong> abgezogen.</li>
+                  </ul>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                    <tbody>
+                      <tr><td class="s">Abschreibungen</td><td class="h">WB Fahrzeuge</td><td class="n">129'600</td></tr>
+                      <tr><td class="s">Abschreibungen</td><td class="h">WB Mobiliar und Einrichtungen</td><td class="n">35'000</td></tr>
+                    </tbody>
+                  </table></div></div>
+                  <p style="margin-bottom:0"><strong>Punkteverteilung:</strong> 1 Punkt Fahrzeuge Betrag, 1 Punkt Mobiliar Betrag, 1 Punkt beide Buchungssätze korrekt indirekt.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l5">Aufgabe 2</span><span class="pts">3 Punkte</span>
+              <h4>Ersatz eines Fahrzeugs</h4>
+              <p>
+                Vom Bankkonto werden CHF 72'000 für einen neuen Kleintransporter
+                überwiesen. Es wurde noch keine Rechnung verbucht. Der alte, nicht mehr
+                fahrtaugliche Kleintransporter wird vom Händler gratis entsorgt. Er wurde
+                vor Jahren für CHF 54'000 gekauft und bis jetzt um CHF 49'300 indirekt
+                abgeschrieben.
+              </p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>Zwei getrennte Vorgänge im selben Satz: der Kauf des neuen Fahrzeugs und das Ausbuchen des alten. Der alte wird nicht verkauft, es gibt also keinen Erlös — der ganze Restbuchwert ist abzuschreiben.</p>
+                  <p class="step">Rechnung</p>
+                  <p>Restbuchwert alt = 54'000 − 49'300 = <strong>4'700</strong></p>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Vorgang</th></tr></thead>
+                    <tbody>
+                      <tr><td class="s">Fahrzeuge</td><td class="h">Bank</td><td class="n">72'000</td><td>Kauf neu</td></tr>
+                      <tr><td class="s">WB Fahrzeuge</td><td class="h">Fahrzeuge</td><td class="n">49'300</td><td>WB auflösen</td></tr>
+                      <tr><td class="s">Abschreibungen</td><td class="h">Fahrzeuge</td><td class="n">4'700</td><td>Restbuchwert</td></tr>
+                    </tbody>
+                  </table></div></div>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">Den Kauf über „Verbindlichkeiten aus Lieferungen und Leistungen“ zu buchen. Der Hinweis „es wurde noch keine Rechnung verbucht“ sagt ausdrücklich, dass keine VLL besteht — es wird direkt gegen die Bank gebucht.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l5">Aufgabe 3</span><span class="pts">2 Punkte</span>
+              <h4>Abschreibung mit stillen Reserven</h4>
+              <p>
+                Der effektive Wertverlust einer Produktionsmaschine beträgt CHF 9'500.
+                Verbuchen Sie die Abschreibung nach der <strong>direkten</strong> Methode,
+                wenn auf der Maschine stille Reserven von CHF 2'500
+                <strong>aufgelöst</strong> werden. Begründen Sie Ihre Rechnung.
+              </p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Überlegung</p>
+                  <p>
+                    Stille Reserven <strong>auflösen</strong> bedeutet: Es wird
+                    <strong>weniger</strong> abgeschrieben als der tatsächliche Wertverlust.
+                    Der Buchwert nähert sich dem wirklichen Wert wieder an, der ausgewiesene
+                    Gewinn steigt.
+                  </p>
+                  <p>Gebuchter Betrag = 9'500 − 2'500 = <strong>7'000</strong></p>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                    <tbody><tr><td class="s">Abschreibungen</td><td class="h">Maschinen</td><td class="n">7'000</td></tr></tbody>
+                  </table></div></div>
+                  <p style="margin-bottom:0"><strong>Typischer Irrweg:</strong> 9'500 + 2'500 = 12'000 zu rechnen. Addiert wird nur bei der <em>Bildung</em> stiller Reserven.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l5">Aufgabe 4</span><span class="pts">2 Punkte</span>
+              <h4>Darlehenszins abgrenzen</h4>
+              <p>
+                Am 1. November nahm das Unternehmen ein Darlehen über CHF 180'000 auf. Das
+                Darlehen wird halbjährlich verzinst, der Zinssatz beträgt 4,5 %. Verbuchen
+                Sie die Abgrenzung des Darlehenszinses und nennen Sie den Grund der
+                Berichtigung.
+              </p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Rechnung</p>
+                  <ul>
+                    <li>Jahreszins = 180'000 × 4,5 % = 8'100</li>
+                    <li>Abzugrenzen: November und Dezember = <strong>2 Monate</strong></li>
+                    <li>8'100 ÷ 12 × 2 = <strong>1'350</strong></li>
+                  </ul>
+                  <p class="step">Einordnung</p>
+                  <p>Darlehen <strong>aufgenommen</strong> → wir zahlen Zins → Finanzaufwand. Der Zins ist entstanden, aber noch nicht bezahlt → Aufwand zu klein → <strong>Geldschuld</strong> → pRA.</p>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                    <tbody><tr><td class="s">Finanzaufwand</td><td class="h">pRA</td><td class="n">1'350</td></tr></tbody>
+                  </table></div></div>
+                  <p style="margin-bottom:0"><strong>Achtung:</strong> „Halbjährlich verzinst“ verleitet dazu, zuerst 4'050 auszurechnen und damit weiterzurechnen. Für die Abgrenzung zählt nur die Anzahl Monate seit dem 1. November — die Zahlungsfrequenz ändert daran nichts.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l5">Aufgabe 5</span><span class="pts">2 Punkte</span>
+              <h4>Untermiete im Voraus erhalten</h4>
+              <p>
+                Das Unternehmen vermietet einen Teil seiner Räume unter. Die Monatsmiete
+                beträgt CHF 1'500. Am 1. Dezember überweist der Untermieter bar CHF 4'500
+                für die Monate Dezember, Januar und Februar. Der volle Betrag wurde als
+                Liegenschaftsertrag erfasst.
+              </p>
+              <p>Verbuchen Sie die Abgrenzung per 31.12. und die Rückbuchung per 01.01. Nennen Sie den Grund der Berichtigung.</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Überlegung</p>
+                  <ul>
+                    <li>Ins laufende Jahr gehört nur der Dezember: 1'500</li>
+                    <li>Ins Folgejahr gehören Januar und Februar: 2 × 1'500 = <strong>3'000</strong></li>
+                    <li>Der Liegenschaftsertrag ist um 3'000 <strong>zu gross</strong>.</li>
+                    <li>Geld erhalten, Leistung noch geschuldet → <strong>Leistungsschuld</strong> → pRA.</li>
+                  </ul>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Wann</th></tr></thead>
+                    <tbody>
+                      <tr><td class="s">Liegenschaftsertrag</td><td class="h">pRA</td><td class="n">3'000</td><td>31.12.</td></tr>
+                      <tr><td class="s">pRA</td><td class="h">Liegenschaftsertrag</td><td class="n">3'000</td><td>01.01.</td></tr>
+                    </tbody>
+                  </table></div></div>
+                  <p style="margin-bottom:0"><strong>Kontrolle:</strong> Am 31.12. steht pRA im Haben — das stimmt mit der Regel überein. Nach der Rückbuchung ist das Konto wieder null.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l5">Aufgabe 6</span><span class="pts">3 Punkte</span>
+              <h4>Garantierückstellung abwickeln</h4>
+              <p>
+                Vor zwei Jahren bildete das Unternehmen eine Rückstellung für
+                Garantieverpflichtungen von CHF 90'000. In diesem Jahr werden
+                Garantiearbeiten im Umfang von CHF 62'000 ausgeführt und per Bank bezahlt.
+                Die restlichen Garantiefristen sind abgelaufen, die Rückstellung wird in
+                diesem Umfang nicht mehr benötigt.
+              </p>
+              <p>Verbuchen Sie die notwendigen Geschäftsfälle dieses Jahres.</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>„Nicht mehr benötigt“ ist das Signal für <strong>zwei</strong> Buchungen: Verwendung und Auflösung. Der Auflösungsbetrag ist die Differenz.</p>
+                  <ul>
+                    <li>Verwendung: <strong>62'000</strong></li>
+                    <li>Auflösung: 90'000 − 62'000 = <strong>28'000</strong></li>
+                    <li>Die Bildung war vor zwei Jahren, also <strong>nicht im gleichen Jahr</strong> → ausserordentlicher Ertrag.</li>
+                  </ul>
+                  <div class="bs"><div class="tw"><table>
+                    <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th><th>Schritt</th></tr></thead>
+                    <tbody>
+                      <tr><td class="s">Rückstellungen</td><td class="h">Bank</td><td class="n">62'000</td><td>Verwendung (erfolgsunwirksam)</td></tr>
+                      <tr><td class="s">Rückstellungen</td><td class="h">Ausserordentlicher Ertrag</td><td class="n">28'000</td><td>Auflösung (erfolgswirksam)</td></tr>
+                    </tbody>
+                  </table></div></div>
+                  <p style="margin-bottom:0"><strong>Kontrolle:</strong> 90'000 − 62'000 − 28'000 = 0. Das Rückstellungskonto ist ausgeglichen.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l5">Aufgabe 7</span><span class="pts">3 Punkte</span>
+              <h4>Theoriefrage: drei Passivpositionen</h4>
+              <p>
+                Erklären Sie in eigenen Worten die Unterscheidungsmerkmale zwischen
+                Verbindlichkeiten aus Lieferungen und Leistungen, passiven
+                Rechnungsabgrenzungen und Rückstellungen. Nennen Sie zu jeder Position ein
+                Beispiel.
+              </p>
+              <details>
+                <summary>Musterlösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Musterantwort</p>
+                  <p>
+                    Alle drei sind Verpflichtungen auf der Passivseite. Sie unterscheiden
+                    sich darin, wie <strong>sicher</strong> und wie <strong>bestimmt</strong>
+                    die Verpflichtung ist.
+                  </p>
+                  <p>
+                    Bei einer <strong>Verbindlichkeit aus Lieferungen und Leistungen</strong>
+                    ist alles bekannt: Es liegt eine Rechnung vor, Betrag und Fälligkeit
+                    stehen fest, sie ist nur noch nicht bezahlt.
+                    <em>Beispiel: eine Lieferantenrechnung für Handelswaren mit
+                    Zahlungsfrist 30 Tage.</em>
+                  </p>
+                  <p>
+                    Bei einer <strong>passiven Rechnungsabgrenzung</strong> liegt noch keine
+                    Rechnung vor, die Schuld steht aber fest und lässt sich genau berechnen.
+                    Sie dient dazu, einen Aufwand im richtigen Jahr zu zeigen.
+                    <em>Beispiel: der Darlehenszins für November und Dezember, der erst im
+                    nächsten Jahr bezahlt wird.</em>
+                  </p>
+                  <p>
+                    Bei einer <strong>Rückstellung</strong> ist nicht einmal sicher, ob
+                    überhaupt gezahlt werden muss. Sie beruht auf einem vergangenen
+                    Ereignis, führt wahrscheinlich zu einem Mittelabfluss, und Höhe und
+                    Fälligkeit sind ungewiss, aber verlässlich schätzbar.
+                    <em>Beispiel: eine Rückstellung für einen laufenden Gerichtsprozess
+                    oder für Garantieverpflichtungen.</em>
+                  </p>
+                  <p class="step">Bewertungsraster</p>
+                  <ul style="margin-bottom:0">
+                    <li>1 Punkt: VLL korrekt beschrieben, mit Beispiel</li>
+                    <li>1 Punkt: pRA korrekt abgegrenzt (keine Rechnung, Betrag aber sicher), mit Beispiel</li>
+                    <li>1 Punkt: Rückstellung korrekt abgegrenzt (unsicher in Grund, Höhe und Fälligkeit), mit Beispiel</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="ue">
+              <span class="lvl l5">Aufgabe 8</span><span class="pts">2 Punkte</span>
+              <h4>Beurteilung: Erfolg und Liquidität</h4>
+              <p>
+                Eine Mitarbeiterin behauptet: „Abschreibungen schaden unserer Liquidität,
+                weil durch sie jedes Jahr Geld abfliesst.“ Nehmen Sie begründet Stellung.
+              </p>
+              <details>
+                <summary>Musterlösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Musterantwort</p>
+                  <p>
+                    Die Aussage ist <strong>falsch</strong>. Eine Abschreibung ist
+                    <strong>erfolgswirksam</strong>, aber
+                    <strong>liquiditätsunwirksam</strong>: Sie erfasst lediglich den
+                    Wertverlust eines bereits bezahlten Vermögenswertes. Bei der Buchung
+                    fliesst kein Geld — Gegenkonto ist das Aktivkonto oder die
+                    Wertberichtigung, nicht ein Zahlungsmittelkonto.
+                  </p>
+                  <p style="margin-bottom:0">
+                    Tatsächlich ist der <strong>indirekte</strong> Effekt sogar das
+                    Gegenteil: Weil die Abschreibung den Gewinn verkleinert, fällt die
+                    Gewinnausschüttung oder Privatentnahme tiefer aus und es bleiben
+                    liquide Mittel im Unternehmen. Man sagt deshalb, die Abschreibung führe
+                    zu einer <strong>Reservierung liquider Mittel</strong> für die
+                    Neuanschaffung des Vermögens. Abschreibungen schonen die Liquidität
+                    also, statt sie zu belasten.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- ============ 18 ============ -->
+          <section id="lastminute">
+            <h2><span class="num">18</span>Last-Minute-Repetition</h2>
+            <p class="sub">
+              Die Checkliste für den Abend davor. Ersetzt die Zusammenfassung nicht —
+              prüft nur, ob etwas fehlt.
+            </p>
+
+            <h3>Das muss ohne Nachschlagen sitzen</h3>
+            <div class="grid2">
+              <div class="card">
+                <h4 style="margin-top:0">Buchungssätze</h4>
+                <div class="tw">
+                  <table>
+                    <tbody>
+                      <tr><td>Abschreibung direkt</td><td><code>Abschreibungen / Aktivkonto</code></td></tr>
+                      <tr><td>Abschreibung indirekt</td><td><code>Abschreibungen / WB Aktivkonto</code></td></tr>
+                      <tr><td>WB auflösen bei Verkauf</td><td><code>WB Aktivkonto / Aktivkonto</code></td></tr>
+                      <tr><td>Aufwand zu gross</td><td><code>aRA / Aufwandskonto</code></td></tr>
+                      <tr><td>Ertrag zu klein</td><td><code>aRA / Ertragskonto</code></td></tr>
+                      <tr><td>Ertrag zu gross</td><td><code>Ertragskonto / pRA</code></td></tr>
+                      <tr><td>Aufwand zu klein</td><td><code>Aufwandskonto / pRA</code></td></tr>
+                      <tr><td>Rückstellung bilden (betrieblich)</td><td><code>Sonstiger Betriebsaufwand / Rückstellungen</code></td></tr>
+                      <tr><td>Rückstellung bilden (Prozess)</td><td><code>Ausserordentlicher Aufwand / Rückstellungen</code></td></tr>
+                      <tr><td>Rückstellung verwenden</td><td><code>Rückstellungen / Bank</code></td></tr>
+                      <tr><td>Rückstellung auflösen, gleiches Jahr</td><td><code>Rückstellungen / Aufwandskonto gemäss Bildung</code></td></tr>
+                      <tr><td>Rückstellung auflösen, späteres Jahr</td><td><code>Rückstellungen / Ausserordentlicher Ertrag</code></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <h4 style="margin-top:0">Formeln und Regeln</h4>
+                <ul>
+                  <li>Buchwert indirekt = Aktivkonto − Wertberichtigung</li>
+                  <li>Linear jährlich = (Anschaffungskosten − Restwert) ÷ Nutzungsdauer</li>
+                  <li>Linearer Satz = Betrag ÷ (Anschaffungskosten − Restwert) × 100</li>
+                  <li>Degressiv = Buchwert am Jahresanfang × Satz</li>
+                  <li>Degressiver Satz ≈ doppelter linearer Satz</li>
+                  <li>ESTV-Tabellenwert = Satz vom Buchwert; vom Anschaffungswert <strong>÷ 2</strong></li>
+                  <li>Marchzins = Kapital × Satz × Monate ÷ 12</li>
+                  <li>aRA am 31.12. im Soll, am 01.01. im Haben</li>
+                  <li>pRA am 31.12. im Haben, am 01.01. im Soll</li>
+                  <li>Rückbuchung = Abschlusssatz gespiegelt, gleicher Betrag</li>
+                  <li>Stille Reserven auflösen = weniger abschreiben (minus)</li>
+                  <li>Stille Reserven bilden = mehr abschreiben (plus)</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3>Die vier Gründe der Berichtigung</h3>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Grund</th><th>Merksatz</th><th>Konto</th></tr></thead>
+                <tbody>
+                  <tr><td>Leistungsguthaben</td><td>Wir haben bezahlt, aber noch nichts bekommen.</td><td><span class="chip a">aRA</span></td></tr>
+                  <tr><td>Geldguthaben</td><td>Wir haben geleistet, aber noch kein Geld bekommen.</td><td><span class="chip a">aRA</span></td></tr>
+                  <tr><td>Leistungsschuld</td><td>Wir haben Geld bekommen, aber noch nicht geleistet.</td><td><span class="chip p">pRA</span></td></tr>
+                  <tr><td>Geldschuld</td><td>Wir haben etwas bekommen, aber noch nicht bezahlt.</td><td><span class="chip p">pRA</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Selbsttest — können Sie das ohne Hilfe?</h3>
+            <ul class="check">
+              <li>Ich kann erklären, warum eine Abschreibung ein Aufwand ist, obwohl kein Geld fliesst.</li>
+              <li>Ich erkenne an einer Aufgabe sofort, ob direkt oder indirekt gebucht wird.</li>
+              <li>Ich kann linear und degressiv rechnen und weiss, welche Basis jeweils gilt.</li>
+              <li>Ich weiss, wann ein ESTV-Satz halbiert werden muss.</li>
+              <li>Ich kann einen Anlageverkauf in der richtigen Reihenfolge verbuchen, inklusive Auflösung der Wertberichtigung.</li>
+              <li>Ich kann begründen, warum eine Abschreibung die Liquidität indirekt schont.</li>
+              <li>Ich weiss, in welche Richtung stille Reserven den Abschreibungsbetrag verändern.</li>
+              <li>Ich wende den vierschrittigen Entscheidungsweg an, statt „Aufwand = aRA“ zu raten.</li>
+              <li>Ich kann die vier Gründe der Berichtigung benennen und einem Fall zuordnen.</li>
+              <li>Ich zähle Marchzins-Monate korrekt ab dem letzten Zinstermin.</li>
+              <li>Ich kann jede Abgrenzung spiegeln und die Rückbuchung aufschreiben.</li>
+              <li>Ich kenne die drei Voraussetzungen für eine Rückstellung.</li>
+              <li>Ich weiss, wann sonstiger Betriebsaufwand und wann ausserordentlicher Aufwand gilt.</li>
+              <li>Ich kann Bildung, Verwendung und Auflösung unterscheiden und sagen, welche erfolgswirksam ist.</li>
+              <li>Ich weiss, wann die Auflösung über das ursprüngliche Aufwandskonto läuft.</li>
+              <li>Ich kann VLL, pRA und Rückstellung in eigenen Worten unterscheiden — mit Beispielen.</li>
+              <li>Ich erkenne, wann „keine Buchung“ die richtige Antwort ist.</li>
+            </ul>
+
+            <div class="box tip">
+              <span class="lab">Am Prüfungstag</span>
+              <ol style="margin-bottom:0">
+                <li>Erst den <strong>ganzen</strong> Fall lesen, dann entscheiden, welches Instrument gefragt ist.</li>
+                <li>Bei Abgrenzungen: Erfolgskonto benennen → zu gross oder zu klein → aRA oder pRA.</li>
+                <li>Bei Abschreibungen: zuerst die Basis klären (Buchwert oder Anschaffungswert), dann rechnen.</li>
+                <li>Zwischenschritte hinschreiben — Teilpunkte gibt es auch bei falschem Endergebnis.</li>
+                <li>Bei Rückstellungen am Schluss prüfen, ob das Konto auf null geht.</li>
+                <li>Angaben, die Sie nicht gebraucht haben, nochmals ansehen: Entweder sind sie eine Falle oder Sie haben etwas übersehen.</li>
+              </ol>
+            </div>
+          </section>
+        </main>
+
+        <footer class="wrap">
+          <p>
+            Zusammenfassung FRW · BFSU — erstellt aus den Unterrichtsunterlagen zu
+            Abschreibungen, Rückstellungen und Rechnungsabgrenzungen sowie dem Merkblatt
+            A/1995 der Eidgenössischen Steuerverwaltung und Aufgaben aus früheren
+            Abschlussprüfungen.
+          </p>
+          <p style="margin-bottom:0"><a href="../../index.html">← zurück zum LernHub</a></p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
