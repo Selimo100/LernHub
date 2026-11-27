@@ -32,10 +32,23 @@ summaries/<fach>/   Eigenständige HTML-Zusammenfassungen
 
 Kein Framework, keine Abhängigkeiten, kein Build. Reines HTML/CSS/JS.
 
-Die Startseite besteht aus einer festen Seitenleiste (Schullogo, Wortmarke,
-Fachregister) und einer Hauptspalte mit Suchfeld und einem Abschnitt pro Fach.
-Auf schmalen Bildschirmen wird die Leiste zur Kopfzeile mit horizontal
-scrollbarer Fachreihe.
+Die Startseite ist lila (Begrüssung, Suchfeld) und zeigt pro Fach eine Karte in
+der Farbe des Fachs. Jede Zusammenfassung übernimmt die Farbe ihres Fachs
+(Akzente, Kopfbereich, Hervorhebungen); Warn-/Fehler-/OK-Farben bleiben fest.
+
+| Fach | Farbe | Hauptton | Hell | Dunkel |
+|---|---|---|---|---|
+| Deutsch | Pink | `#db2777` | `#fce7f3` | `#9d174d` |
+| Französisch | Cyan | `#0891b2` | `#cffafe` | `#155e75` |
+| English | Rot | `#dc2626` | `#fee2e2` | `#991b1b` |
+| W&R | Türkis | `#0d9488` | `#ccfbf1` | `#115e59` |
+| FRW | Blau | `#2563eb` | `#dbeafe` | `#1e40af` |
+| Mathe | Orange | `#ea580c` | `#ffedd5` | `#9a3412` |
+| G&P | Gelb | `#ca8a04` | `#fef9c3` | `#854d0e` |
+| TdA | Limette | `#65a30d` | `#ecfccb` | `#3f6212` |
+
+Neue Seiten: die Lila-Variablen (`--bright`, `--deep`, `--lavender`, `--paper`,
+`--dusk`, `--rule`) im `:root` durch die Töne des Fachs ersetzen.
 
 ## Neue Zusammenfassung hinzufügen
 
