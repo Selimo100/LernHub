@@ -70,31 +70,34 @@
         font-size: 16.5px;
         line-height: 1.62;
         -webkit-font-smoothing: antialiased;
+        overflow-wrap: break-word;
       }
 
-      .layout {
-        display: grid;
-        grid-template-columns: var(--rail-w) minmax(0, 1fr);
-        min-height: 100vh;
-      }
+      /* Mobile first: Basis = Handy (Kopfzeile + scrollbare Navigationsleiste),
+         ab 981 px folgt die feste Seitenleiste. */
+      .layout { min-height: 100vh; }
 
       /* ---------- Sidebar ---------- */
       aside.sidebar {
         position: sticky;
         top: 0;
-        height: 100vh;
-        overflow: auto;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 64px;
+        padding: 10px clamp(14px, 4vw, 24px);
         background: var(--dusk);
         color: var(--lavender);
-        padding: 22px 18px 28px;
-        border-right: 1px solid rgba(181, 253, 239, 0.18);
+        border-bottom: 1px solid rgba(181, 253, 239, 0.18);
       }
 
       .logo {
         display: flex;
         gap: 12px;
         align-items: center;
-        margin-bottom: 20px;
+        min-width: 0;
       }
 
       .logo .mark {
@@ -124,29 +127,74 @@
         background: #fff;
         border-radius: 10px;
         padding: 8px 10px;
-        margin-bottom: 20px;
+        display: none;
       }
       .school img { display: block; width: 100%; height: auto; }
 
-      nav.toc ul { list-style: none; margin: 0; padding: 0; }
-
-      nav.toc > ul > li > a {
+      /* Hamburger-Menü (Handy): Taste in der Kopfzeile, Register als Vollbild-Menü */
+      .menu-btn {
+        position: relative;
+        z-index: 2;
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        cursor: pointer;
+      }
+      .menu-btn:focus-visible { outline: 3px solid var(--orchid); outline-offset: 2px; }
+      .bars, .bars::before, .bars::after {
         display: block;
-        padding: 7px 10px;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .bars { position: relative; }
+      .bars::before, .bars::after { content: ""; position: absolute; left: 0; }
+      .bars::before { top: -6px; }
+      .bars::after { top: 6px; }
+      .menu-btn[aria-expanded="true"] .bars { background: transparent; }
+      .menu-btn[aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+      nav.toc {
+        position: fixed;
+        z-index: 1;
+        inset: 0;
+        display: none;
+        padding: 76px clamp(14px, 4vw, 24px) 32px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--dusk);
+      }
+      nav.toc.open { display: block; }
+      html.menu-open { overflow: hidden; }
+      nav.toc ul { list-style: none; margin: 0; padding: 0; }
+      nav.toc > ul > li > a {
+        display: flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 9px 12px;
         margin-bottom: 2px;
-        border-radius: 8px;
+        border-radius: 10px;
+        border-left: 2px solid transparent;
         color: rgba(227, 255, 249, 0.86);
         text-decoration: none;
-        font-size: 0.875rem;
-        line-height: 1.35;
-        border-left: 2px solid transparent;
+        font-size: 1rem;
+        line-height: 1.3;
       }
 
       nav.toc > ul > li > a:hover,
       nav.toc > ul > li > a:focus-visible {
         background: rgba(39, 197, 165, 0.26);
         color: #fff;
-        border-left-color: var(--orchid);
         outline: none;
       }
 
@@ -160,6 +208,7 @@
       }
 
       .sidebar-note {
+        display: none;
         margin-top: 22px;
         padding: 11px 12px;
         border-radius: 10px;
@@ -237,7 +286,7 @@
       }
 
       section {
-        scroll-margin-top: 18px;
+        scroll-margin-top: 80px;
         margin-bottom: clamp(38px, 5vw, 58px);
       }
 
@@ -440,7 +489,7 @@
       details[open] { padding-bottom: 12px; }
       summary {
         cursor: pointer;
-        padding: 10px 0;
+        padding: 12px 0;
         font-weight: 600;
         color: var(--good);
         font-size: 0.9rem;
@@ -499,23 +548,32 @@
       }
       footer a { font-weight: 600; }
 
-      @media (max-width: 980px) {
-        .layout { display: block; }
+      /* Ab Tablet quer / Desktop: feste Seitenleiste mit vertikalem Register */
+      @media (min-width: 981px) {
+        .layout { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
         aside.sidebar {
+          display: block;
+          height: 100vh;
+          overflow: auto;
+          padding: 22px 18px 28px;
+          border-bottom: 0;
+          border-right: 1px solid rgba(181, 253, 239, 0.18);
+        }
+        .menu-btn { display: none; }
+        .school { display: block; margin-bottom: 20px; }
+        .logo { margin-bottom: 20px; }
+        nav.toc, nav.toc.open {
           position: static;
-          height: auto;
-          border-right: none;
-          border-bottom: 1px solid rgba(181, 253, 239, 0.2);
+          display: block;
+          padding: 0;
+          overflow: visible;
+          background: none;
         }
-        nav.toc > ul {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-        }
-        nav.toc > ul > li > a { padding: 6px 11px; border-left: none; background: rgba(39, 197, 165, 0.22); }
-        nav.toc .grp { width: 100%; margin: 10px 0 2px 2px; }
-        .school { max-width: 220px; }
-        section { scroll-margin-top: 10px; }
+        nav.toc > ul > li > a { display: block; min-height: 0; padding: 7px 10px; font-size: 0.875rem; }
+        nav.toc > ul > li > a:hover,
+        nav.toc > ul > li > a:focus-visible { border-left-color: var(--orchid); }
+        .sidebar-note { display: block; }
+        section { scroll-margin-top: 18px; }
       }
 
       @media print {
@@ -526,6 +584,7 @@
         details[open] summary { display: none; }
         .card, .box, .ex, .tw { box-shadow: none; }
       }
+          img { max-width: 100%; height: auto; }
     </style>
   </head>
   <body>
@@ -538,8 +597,11 @@
             <span>W&amp;R · Kapitel 11 · Band 3</span>
           </div>
         </div>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="toc" aria-label="Menü öffnen">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
         <div class="school"><img src="../../logo-bfsu.jpg" alt="Berufsfachschule Uster" /></div>
-        <nav class="toc" aria-label="Seitennavigation">
+        <nav class="toc" id="toc" aria-label="Seitennavigation">
           <p class="grp">Orientierung</p>
           <ul>
             <li><a href="#ueberblick">Schnellüberblick</a></li>
@@ -3528,5 +3590,22 @@
         </footer>
       </div>
     </div>
+    <script>
+      (function () {
+        var btn = document.getElementById("menu-btn");
+        var nav = document.getElementById("toc");
+        var desktop = window.matchMedia("(min-width: 981px)");
+        function set(open) {
+          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open);
+          btn.setAttribute("aria-label", open ? "Menü schliessen" : "Menü öffnen");
+          document.documentElement.classList.toggle("menu-open", open);
+        }
+        btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+        nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); btn.focus(); } });
+        desktop.addEventListener("change", function () { set(false); });
+      })();
+    </script>
   </body>
 </html>

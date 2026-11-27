@@ -46,12 +46,52 @@
       }
       a { color: inherit; }
       :focus-visible { outline: 3px solid var(--bright); outline-offset: 2px; border-radius: 8px; }
-      .wrap { max-width: 1080px; margin: 0 auto; padding: 22px clamp(16px, 4vw, 36px) 64px; }
+      .wrap { --pad: clamp(16px, 4vw, 36px); max-width: 1080px; margin: 0 auto; padding: 0 var(--pad) 64px; }
 
-      .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-      .logo { display: block; width: 128px; padding: 8px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--rule); }
+      .top {
+        position: sticky; top: 0; z-index: 60;
+        display: flex; align-items: center; gap: 14px;
+        margin: 0 calc(-1 * var(--pad)); padding: 10px var(--pad);
+        background: rgba(248, 246, 253, 0.92);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      }
+      .logo { display: block; width: 104px; padding: 8px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--rule); }
       .logo img { display: block; width: 100%; height: auto; }
-      .brand { font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--deep); }
+      .brand { margin-right: auto; font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--deep); }
+
+      /* Hamburger-Menü (Handy): Fächer-Sprungliste */
+      .menu-btn {
+        position: relative; z-index: 2; flex: none; display: grid; place-items: center;
+        width: 44px; height: 44px; padding: 0; cursor: pointer; color: var(--deep);
+        border: 1px solid var(--rule); border-radius: 12px; background: #fff;
+      }
+      .bars, .bars::before, .bars::after {
+        display: block; width: 20px; height: 2px; border-radius: 2px;
+        background: currentColor; transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .bars { position: relative; }
+      .bars::before, .bars::after { content: ""; position: absolute; left: 0; }
+      .bars::before { top: -6px; }
+      .bars::after { top: 6px; }
+      .menu-btn[aria-expanded="true"] .bars { background: transparent; }
+      .menu-btn[aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
+      .menu {
+        position: fixed; z-index: 1; inset: 0; display: none;
+        padding: 76px var(--pad) 32px; overflow-y: auto; overscroll-behavior: contain;
+        background: var(--paper);
+      }
+      .menu.open { display: block; }
+      html.menu-open { overflow: hidden; }
+      .menu-title { margin: 6px 0 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+      .menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .menu a {
+        display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px;
+        border-radius: 12px; background: #fff; border: 1px solid var(--rule);
+        font-weight: 600; text-decoration: none; color: var(--ink);
+      }
+      .menu a i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+      .menu a small { margin-left: auto; padding: 1px 9px; border-radius: 999px; background: var(--soft); color: var(--dark); font-weight: 700; font-size: 0.78rem; }
 
       .hero { padding: clamp(36px, 7vw, 68px) 0 8px; }
       .hero h1 {
@@ -71,7 +111,7 @@
       .find svg { position: absolute; left: 20px; width: 21px; height: 21px; color: var(--bright); pointer-events: none; }
       #q {
         width: 100%;
-        padding: 17px 80px 17px 52px;
+        padding: 17px 20px 17px 52px;
         border: 2px solid transparent;
         border-radius: 14px;
         background: #fff;
@@ -85,17 +125,17 @@
       #q::placeholder { color: var(--ink-soft); }
       #q:focus { border-color: var(--bright); box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14); }
       .key {
-        position: absolute; right: 20px; padding: 2px 9px;
+        position: absolute; right: 20px; display: none; padding: 2px 9px;
         border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 7px;
         background: var(--paper); color: var(--ink-soft); font-size: 0.8rem; font-weight: 600; pointer-events: none;
       }
-      .find:focus-within .key, .find.used .key { display: none; }
-      .status { margin: 14px 0 0; color: var(--ink-soft); font-size: 0.93rem; min-height: 1.4em; }
+            .status { margin: 14px 0 0; color: var(--ink-soft); font-size: 0.93rem; min-height: 1.4em; }
       .status b { color: var(--ink); font-weight: 600; }
 
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; margin-top: 30px; }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
 
       .fach {
+        scroll-margin-top: 80px;
         --c: #7c3aed; --soft: #ede9fe; --dark: #4c1d95;
         display: flex; flex-direction: column; gap: 16px;
         padding: 20px;
@@ -132,12 +172,15 @@
       .hidden { display: none; }
       .foot { margin: 44px 0 0; color: var(--ink-soft); font-size: 0.86rem; }
 
-      @media (max-width: 520px) {
-        .brand { font-size: 1.05rem; }
-        .logo { width: 104px; }
-        .grid { grid-template-columns: 1fr; }
-        .key { display: none; }
-        #q { padding-right: 20px; }
+      /* Mobile first: alles oben gilt für das Handy, ab 521 px wird es grosszügiger */
+      @media (min-width: 521px) {
+        .brand { font-size: 1.25rem; }
+        .menu-btn, .menu { display: none !important; }
+        .logo { width: 128px; }
+        .grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; margin-top: 30px; }
+        #q { padding-right: 80px; }
+        .key { display: block; }
+        .find:focus-within .key, .find.used .key { display: none; }
       }
     </style>
   </head>
@@ -146,7 +189,15 @@
       <header class="top">
         <span class="logo"><img src="./logo-bfsu.jpg" alt="BFSU" /></span>
         <span class="brand">LernHub</span>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
       </header>
+
+      <nav class="menu" id="menu" aria-label="Fächer">
+        <p class="menu-title">Fächer</p>
+        <ul id="menu-list"></ul>
+      </nav>
 
       <section class="hero">
         <h1>Deine Zusammen&shy;fassungen, <em>an einem Ort.</em></h1>
@@ -187,6 +238,14 @@
           <ul class="eintraege"></ul>
         </section>
 
+         <section class="fach" id="mathe" style="--c: #ea580c; --soft: #ffedd5; --dark: #9a3412">
+          <div class="fach-head">
+            <span class="ico" aria-hidden="true">MA</span>
+            <h2>Mathe</h2>
+          </div>
+          <ul class="eintraege"></ul>
+        </section>
+
         <section class="fach" id="wirtschaft-recht" style="--c: #0d9488; --soft: #ccfbf1; --dark: #115e59">
           <div class="fach-head">
             <span class="ico" aria-hidden="true">W&amp;R</span>
@@ -205,20 +264,14 @@
             <li><a href="./summaries/frw/abschreibungen_rueckstellungen_abgrenzungen.html" target="_blank" rel="noopener">Abschreibungen, Rückstellungen und Rechnungsabgrenzungen</a></li></ul>
         </section>
 
-        <section class="fach" id="mathe" style="--c: #ea580c; --soft: #ffedd5; --dark: #9a3412">
-          <div class="fach-head">
-            <span class="ico" aria-hidden="true">MA</span>
-            <h2>Mathe</h2>
-          </div>
-          <ul class="eintraege"></ul>
-        </section>
-
         <section class="fach" id="geschichte-politik" style="--c: #ca8a04; --soft: #fef9c3; --dark: #854d0e">
           <div class="fach-head">
             <span class="ico" aria-hidden="true">G&amp;P</span>
             <h2>G&amp;P<span class="lang">Geschichte und Politik</span></h2>
           </div>
-          <ul class="eintraege"></ul>
+          <ul class="eintraege">
+            <li><a href="./summaries/geschichte-politik/liberalismus_moderne_schweiz.html" target="_blank" rel="noopener">Liberalismus und der Weg zur modernen Schweiz</a></li>
+          </ul>
         </section>
 
         <section class="fach" id="tda" style="--c: #65a30d; --soft: #ecfccb; --dark: #3f6212">
@@ -241,6 +294,37 @@
         const find = document.getElementById("find");
         const status = document.getElementById("status");
         const grid = document.getElementById("grid");
+
+        // --- Hamburger-Menü: Sprungliste der Fächer ---------------------------
+        const btn = document.getElementById("menu-btn");
+        const menu = document.getElementById("menu");
+        const liste = document.getElementById("menu-list");
+        faecher.forEach((f) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = "#" + f.id;
+          a.style.cssText = f.getAttribute("style");
+          const dot = document.createElement("i");
+          a.append(dot, f.querySelector("h2").firstChild.textContent.trim());
+          const n = f.querySelectorAll(".eintraege a").length;
+          if (n) {
+            const s = document.createElement("small");
+            s.textContent = n;
+            a.append(s);
+          }
+          li.appendChild(a);
+          liste.appendChild(li);
+        });
+        function menuSetzen(offen) {
+          menu.classList.toggle("open", offen);
+          btn.setAttribute("aria-expanded", offen);
+          btn.setAttribute("aria-label", offen ? "Menü schliessen" : "Menü öffnen");
+          document.documentElement.classList.toggle("menu-open", offen);
+        }
+        btn.addEventListener("click", () => menuSetzen(btn.getAttribute("aria-expanded") !== "true"));
+        menu.addEventListener("click", (e) => { if (e.target.closest("a")) menuSetzen(false); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") { menuSetzen(false); btn.focus(); } });
+        window.matchMedia("(min-width: 521px)").addEventListener("change", () => menuSetzen(false));
 
         // --- Zähler und Leerhinweis je Fach ---------------------------------
         faecher.forEach((f) => {

@@ -22,7 +22,7 @@ abgespeckt: keine PDF-Verwaltung, kein Upload, kein Build-Schritt.
 ## Projektstruktur
 
 ```
-index.html          Startseite: Seitenleiste mit Fachregister + Suche
+index.html          Startseite: Fächerkarten + Suche
 404.html            Fehlerseite
 favicon.svg         Wortmarke
 logo-bfsu.jpg       Schullogo (zugeschnitten, 640 px)
@@ -50,6 +50,29 @@ der Farbe des Fachs. Jede Zusammenfassung übernimmt die Farbe ihres Fachs
 Neue Seiten: die Lila-Variablen (`--bright`, `--deep`, `--lavender`, `--paper`,
 `--dusk`, `--rule`) im `:root` durch die Töne des Fachs ersetzen.
 
+## Mobile first (Pflicht für alle Seiten)
+
+Alle Seiten werden **zuerst fürs Handy** gebaut und erst danach für grosse
+Bildschirme erweitert. Das gilt für die Startseite und jede Zusammenfassung.
+
+- Die Basis-CSS gilt für das Handy (ab 320 px). Anpassungen für grössere Bildschirme
+  kommen ausschliesslich über `@media (min-width: …)`, **nie** über `max-width`.
+- **Hamburger-Menü auf dem Handy, überall.** Jede Seite hat oben eine feste
+  Kopfzeile mit einer 44-px-Menütaste (`#menu-btn`, `aria-expanded`,
+  `aria-controls`). Sie öffnet die Navigation als Vollbild-Menü. Das Menü schliesst
+  per Tippen auf einen Link, per Escape und beim Wechsel auf Desktop; solange es
+  offen ist, scrollt die Seite dahinter nicht. Zusammenfassungen: Menü = Seitenverzeichnis,
+  ab 981 px stattdessen die feste Seitenleiste. Startseite: Menü = Sprungliste der Fächer,
+  ab 521 px stattdessen das Kartenraster ohne Menütaste.
+- Anker-Ziele brauchen `scroll-margin-top` (≈ 80 px), damit die feste Kopfzeile sie
+  nicht verdeckt.
+- Keine festen Breiten, die auf 320 px überlaufen. Breite Tabellen stehen in einem
+  `.tw`-Wrapper mit `overflow-x: auto`. Raster mit `auto-fit/minmax`.
+- Tippflächen mindestens ca. 40 px hoch (Navigations-Chips, `summary`, Links).
+- Eingabefelder mindestens 16 px Schrift (sonst zoomt iOS hinein).
+- Vor dem Abschluss prüfen: kein horizontales Scrollen der Seite bei 320 px und
+  390 px, Navigation bedienbar, Tabellen scrollen nur innerhalb ihres Rahmens.
+
 ## Neue Zusammenfassung hinzufügen
 
 Die Seiten entstehen mit dem Claude-Code-Skill `/studyhub-summary`, aufgerufen im
@@ -63,10 +86,10 @@ Von Hand ist es genau eine Zeile in der `<ul class="eintraege">` des passenden
 <li><a href="./summaries/frw/buchungssaetze.html" target="_blank" rel="noopener">Buchungssätze</a></li>
 ```
 
-Mehr nicht. Das Skript der Startseite baut beim Laden das Fachregister in der
-Seitenleiste, zählt die Einträge je Fach, setzt und entfernt den Hinweis
-„Noch nichts hier." und versorgt die Suche. Zähler und Registereinträge
-deshalb nie von Hand ins HTML schreiben – sie werden beim Laden überschrieben.
+Mehr nicht. Das Skript der Startseite zählt die Einträge je Fach, setzt und
+entfernt den Hinweis „Noch keine Zusammenfassungen." und versorgt die Suche.
+Zähler deshalb nie von Hand ins HTML schreiben – sie werden beim Laden gesetzt.
+Neue Seiten müssen die Regeln zu „Mobile first" oben erfüllen.
 
 Dateinamen: Kleinbuchstaben, `snake_case`, ASCII (Umlaute umschreiben –
 `pruefung`, `loesung`), Endung `.html`.
@@ -77,11 +100,11 @@ Farbpalette (Dopely Palette 04):
 
 | Token | Hex | Verwendung |
 |---|---|---|
-| Dusk Purple | `#120A2A` | Fuss des Leisten-Verlaufs, Theme-Color |
+| Dusk Purple | `#120A2A` | Dunkle Flächen |
 | Deep Violet | `#4C1D95` | Fachüberschriften und ihre Trennlinie |
-| Bright Purple | `#7C3AED` | Fokus, Hover-Marker |
-| Lavender Glow | `#C4B5FD` | Text und Zähler in der Seitenleiste |
-| Violet White | `#F5F3FF` | Seitenhintergrund |
+| Bright Purple | `#7C3AED` | Akzent, Fokus, Theme-Color |
+| Lavender Glow | `#C4B5FD` | Helle Akzentflächen |
+| Violet White | `#F8F6FD` | Seitenhintergrund |
 
 Schrift: **Bricolage Grotesque** für Überschriften, **Public Sans** für den
 Rest, beide über Google Fonts.

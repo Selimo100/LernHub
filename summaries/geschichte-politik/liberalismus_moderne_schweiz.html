@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liberalismus und moderne Schweiz – G&amp;P · Prüfungsvorbereitung</title>
+    <meta
+      name="description"
+      content="Prüfungsvorbereitung Geschichte und Politik: Liberalismus (Smith, Rousseau, Locke) und der Weg der Schweiz zum Bundesstaat bis zum Sonderbundskrieg."
+    />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <meta name="theme-color" content="#2a1e0a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --dusk: #2a1e0a;
+        --deep: #7c591b;
+        --bright: #e1981a;
+        --orchid: #f0a72b;
+        --lavender: #fde3b5;
+        --paper: #fffbf5;
+
+        --ink: #302614;
+        --ink-soft: #6d604a;
+        --rule: #f8eedc;
+        --surface: #ffffff;
+        --surface-2: #fffcf8;
+
+        --law: #312e81;
+        --law-bg: #eef2ff;
+        --law-rule: #c7d2fe;
+
+        --good: #15803d;
+        --good-bg: #ecfdf3;
+        --good-rule: #bbf7d0;
+
+        --warn: #b45309;
+        --warn-bg: #fffaeb;
+        --warn-rule: #fde68a;
+
+        --bad: #be123c;
+        --bad-bg: #fff1f4;
+        --bad-rule: #fecdd3;
+
+        --rail-w: 292px;
+        --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+        --text: "Public Sans", "Segoe UI", system-ui, sans-serif;
+        --radius: 14px;
+        --shadow: 0 1px 2px rgba(42, 30, 10, 0.05), 0 8px 24px -16px rgba(42, 30, 10, 0.35);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition-duration: 0.01ms !important; }
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--text);
+        font-size: 16.5px;
+        line-height: 1.62;
+        -webkit-font-smoothing: antialiased;
+        overflow-wrap: break-word;
+      }
+
+      /* Mobile first: Basis = Handy (Kopfzeile + scrollbare Navigationsleiste),
+         ab 981 px folgt die feste Seitenleiste. */
+      .layout { min-height: 100vh; }
+
+      /* ---------- Sidebar ---------- */
+      aside.sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 64px;
+        padding: 10px clamp(14px, 4vw, 24px);
+        background: var(--dusk);
+        color: var(--lavender);
+        border-bottom: 1px solid rgba(253, 227, 181, 0.18);
+      }
+
+      .logo {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .logo .mark {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        border-radius: 11px;
+        background: linear-gradient(140deg, var(--bright), var(--orchid));
+        box-shadow: 0 6px 18px -8px var(--orchid);
+      }
+
+      .logo strong {
+        display: block;
+        font-family: var(--display);
+        font-size: 1.02rem;
+        color: #fff;
+        line-height: 1.2;
+      }
+
+      .logo span {
+        display: block;
+        font-size: 0.78rem;
+        color: rgba(253, 227, 181, 0.8);
+      }
+
+      .school {
+        background: #fff;
+        border-radius: 10px;
+        padding: 8px 10px;
+        display: none;
+      }
+      .school img { display: block; width: 100%; height: auto; }
+
+      /* Hamburger-Menü (Handy): Taste in der Kopfzeile, Register als Vollbild-Menü */
+      .menu-btn {
+        position: relative;
+        z-index: 2;
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        cursor: pointer;
+      }
+      .menu-btn:focus-visible { outline: 3px solid var(--orchid); outline-offset: 2px; }
+      .bars, .bars::before, .bars::after {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .bars { position: relative; }
+      .bars::before, .bars::after { content: ""; position: absolute; left: 0; }
+      .bars::before { top: -6px; }
+      .bars::after { top: 6px; }
+      .menu-btn[aria-expanded="true"] .bars { background: transparent; }
+      .menu-btn[aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+      nav.toc {
+        position: fixed;
+        z-index: 1;
+        inset: 0;
+        display: none;
+        padding: 76px clamp(14px, 4vw, 24px) 32px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--dusk);
+      }
+      nav.toc.open { display: block; }
+      html.menu-open { overflow: hidden; }
+      nav.toc ul { list-style: none; margin: 0; padding: 0; }
+      nav.toc > ul > li > a {
+        display: flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 9px 12px;
+        margin-bottom: 2px;
+        border-radius: 10px;
+        border-left: 2px solid transparent;
+        color: rgba(255, 245, 227, 0.86);
+        text-decoration: none;
+        font-size: 1rem;
+        line-height: 1.3;
+      }
+
+      nav.toc > ul > li > a:hover,
+      nav.toc > ul > li > a:focus-visible {
+        background: rgba(225, 152, 26, 0.26);
+        color: #fff;
+        outline: none;
+      }
+
+      nav.toc .grp {
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(253, 227, 181, 0.55);
+        margin: 16px 0 6px 10px;
+        font-weight: 600;
+      }
+
+      .sidebar-note {
+        display: none;
+        margin-top: 22px;
+        padding: 11px 12px;
+        border-radius: 10px;
+        background: rgba(225, 152, 26, 0.2);
+        border: 1px solid rgba(253, 227, 181, 0.22);
+        font-size: 0.78rem;
+        line-height: 1.5;
+        color: rgba(255, 245, 227, 0.9);
+      }
+
+      /* ---------- Content ---------- */
+      .content { min-width: 0; }
+
+      header.hero {
+        background: linear-gradient(150deg, var(--dusk) 0%, var(--deep) 58%, #986b1f 100%);
+        color: #fff;
+        padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 56px) clamp(36px, 5vw, 54px);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--lavender);
+        border: 1px solid rgba(253, 227, 181, 0.4);
+        border-radius: 999px;
+        padding: 4px 12px;
+        margin-bottom: 16px;
+      }
+
+      header.hero h1 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(1.9rem, 4.2vw, 3rem);
+        line-height: 1.07;
+        margin: 0 0 14px;
+        letter-spacing: -0.02em;
+      }
+
+      header.hero p.lead {
+        margin: 0;
+        max-width: 62ch;
+        font-size: clamp(1rem, 1.5vw, 1.12rem);
+        color: rgba(254, 246, 233, 0.92);
+      }
+
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 26px;
+      }
+
+      .facts div {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(253, 227, 181, 0.28);
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-size: 0.84rem;
+      }
+      .facts div b {
+        display: block;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--lavender);
+        font-weight: 700;
+      }
+
+      main {
+        padding: clamp(24px, 3.5vw, 44px) clamp(20px, 4vw, 56px) 20px;
+        max-width: 1120px;
+      }
+
+      section {
+        scroll-margin-top: 80px;
+        margin-bottom: clamp(38px, 5vw, 58px);
+      }
+
+      h2 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        margin: 0 0 6px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--rule);
+      }
+
+      h2 .num {
+        color: var(--bright);
+        font-size: 0.72em;
+        margin-right: 8px;
+      }
+
+      h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(1.1rem, 1.9vw, 1.33rem);
+        margin: 30px 0 8px;
+        color: var(--deep);
+      }
+
+      h4 {
+        font-family: var(--display);
+        font-size: 1.02rem;
+        margin: 20px 0 6px;
+        color: var(--ink);
+      }
+
+      p { margin: 0 0 13px; }
+      ul, ol { margin: 0 0 13px; padding-left: 1.25em; }
+      li { margin-bottom: 5px; }
+      strong { font-weight: 700; }
+
+      a { color: var(--deep); }
+
+      .sub {
+        color: var(--ink-soft);
+        font-size: 0.93rem;
+        margin: -2px 0 18px;
+      }
+
+      /* Gesetzesartikel */
+      .art {
+        display: inline-block;
+        font-weight: 600;
+        font-size: 0.86em;
+        background: var(--law-bg);
+        color: var(--law);
+        border: 1px solid var(--law-rule);
+        border-radius: 6px;
+        padding: 0 6px;
+        white-space: nowrap;
+      }
+
+      /* Karten und Boxen */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+        margin-bottom: 16px;
+      }
+
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+        gap: 14px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+        gap: 14px;
+      }
+
+      .box {
+        border-radius: var(--radius);
+        padding: 15px 18px;
+        margin: 16px 0;
+        border: 1px solid var(--rule);
+        background: var(--surface-2);
+      }
+      .box > :last-child { margin-bottom: 0; }
+      .box .tag {
+        display: block;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .box.law { background: var(--law-bg); border-color: var(--law-rule); }
+      .box.law .tag { color: var(--law); }
+
+      .box.tip { background: var(--good-bg); border-color: var(--good-rule); }
+      .box.tip .tag { color: var(--good); }
+
+      .box.warn { background: var(--warn-bg); border-color: var(--warn-rule); }
+      .box.warn .tag { color: var(--warn); }
+
+      .box.trap { background: var(--bad-bg); border-color: var(--bad-rule); }
+      .box.trap .tag { color: var(--bad); }
+
+      .box.case {
+        background: #fff;
+        border-left: 4px solid var(--bright);
+        box-shadow: var(--shadow);
+      }
+      .box.case .tag { color: var(--bright); }
+
+      /* Tabellen */
+      .tw {
+        overflow-x: auto;
+        margin: 16px 0;
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 520px;
+        font-size: 0.92rem;
+      }
+      caption {
+        caption-side: top;
+        text-align: left;
+        padding: 12px 16px 2px;
+        font-weight: 700;
+        font-family: var(--display);
+        color: var(--deep);
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+      }
+      thead th {
+        background: var(--deep);
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.82rem;
+        letter-spacing: 0.03em;
+        border-bottom: none;
+      }
+      tbody tr:last-child td { border-bottom: none; }
+      tbody tr:nth-child(even) { background: var(--surface-2); }
+      td.c, th.c { text-align: center; }
+      td.warn { color: var(--warn); font-weight: 700; }
+
+      .yes { color: var(--good); font-weight: 700; }
+      .no { color: var(--bad); font-weight: 700; }
+
+      /* Übungen */
+      .ex {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow);
+      }
+      .ex > h4 { margin-top: 0; }
+      .lvl {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 999px;
+        padding: 3px 10px;
+        margin-bottom: 8px;
+        background: var(--law-bg);
+        color: var(--law);
+        border: 1px solid var(--law-rule);
+      }
+      .lvl.l1 { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+      .lvl.l2 { background: #fff7e8; color: #8c641f; border-color: #fff0d5; }
+      .lvl.l3 { background: #fdf2f8; color: #9d174d; border-color: #fbcfe8; }
+      .lvl.l4 { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+      .lvl.l5 { background: var(--dusk); color: #fff; border-color: var(--dusk); }
+
+      details {
+        margin-top: 12px;
+        border: 1px solid var(--good-rule);
+        border-radius: 10px;
+        background: var(--good-bg);
+        padding: 0 14px;
+      }
+      details[open] { padding-bottom: 12px; }
+      summary {
+        cursor: pointer;
+        padding: 12px 0;
+        font-weight: 600;
+        color: var(--good);
+        font-size: 0.9rem;
+        list-style: none;
+      }
+      summary::-webkit-details-marker { display: none; }
+      summary::before { content: "▸ "; }
+      details[open] summary::before { content: "▾ "; }
+      summary:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+      details > :not(summary) { font-size: 0.94rem; }
+      details .step {
+        border-left: 3px solid var(--good-rule);
+        padding-left: 12px;
+        margin: 10px 0;
+      }
+      details .step b { color: var(--good); }
+
+      /* Checkliste */
+      .check { list-style: none; padding-left: 0; }
+      .check li {
+        padding-left: 28px;
+        position: relative;
+        margin-bottom: 8px;
+      }
+      .check li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 5px;
+        width: 15px;
+        height: 15px;
+        border: 2px solid var(--lavender);
+        border-radius: 4px;
+      }
+
+      /* Entscheidungsbaum */
+      .tree { margin: 18px 0; }
+      .tree .node {
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        background: var(--surface);
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow);
+      }
+      .tree .node b { color: var(--deep); font-family: var(--display); }
+      .tree .node.r1 { margin-left: 0; }
+      .tree .node.r2 { margin-left: clamp(0px, 3vw, 34px); border-left: 3px solid var(--lavender); }
+      .tree .node.r3 { margin-left: clamp(0px, 6vw, 68px); border-left: 3px solid var(--bright); }
+
+      footer {
+        padding: 26px clamp(20px, 4vw, 56px) 44px;
+        border-top: 1px solid var(--rule);
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+      }
+      footer a { font-weight: 600; }
+
+      /* Ab Tablet quer / Desktop: feste Seitenleiste mit vertikalem Register */
+      @media (min-width: 981px) {
+        .layout { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
+        aside.sidebar {
+          display: block;
+          height: 100vh;
+          overflow: auto;
+          padding: 22px 18px 28px;
+          border-bottom: 0;
+          border-right: 1px solid rgba(253, 227, 181, 0.18);
+        }
+        .menu-btn { display: none; }
+        .school { display: block; margin-bottom: 20px; }
+        .logo { margin-bottom: 20px; }
+        nav.toc, nav.toc.open {
+          position: static;
+          display: block;
+          padding: 0;
+          overflow: visible;
+          background: none;
+        }
+        nav.toc > ul > li > a { display: block; min-height: 0; padding: 7px 10px; font-size: 0.875rem; }
+        nav.toc > ul > li > a:hover,
+        nav.toc > ul > li > a:focus-visible { border-left-color: var(--orchid); }
+        .sidebar-note { display: block; }
+        section { scroll-margin-top: 18px; }
+      }
+
+      @media print {
+        aside.sidebar { display: none; }
+        .layout { display: block; }
+        body { background: #fff; font-size: 11pt; }
+        details { page-break-inside: avoid; }
+        details[open] summary { display: none; }
+        .card, .box, .ex, .tw { box-shadow: none; }
+      }
+          img { max-width: 100%; height: auto; }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="mark"></div>
+          <div>
+            <strong>Liberalismus &amp; moderne Schweiz</strong>
+            <span>G&amp;P · 2. Prüfungstermin</span>
+          </div>
+        </div>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="toc" aria-label="Menü öffnen">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+        <div class="school"><img src="../../logo-bfsu.jpg" alt="Berufsfachschule Uster" /></div>
+        <nav class="toc" id="toc" aria-label="Seitennavigation">
+          <p class="grp">Orientierung</p>
+          <ul>
+            <li><a href="#ueberblick">Schnellüberblick</a></li>
+            <li><a href="#lernziele">Lernziele und Abdeckung</a></li>
+            <li><a href="#fokus">Prüfungsfokus</a></li>
+          </ul>
+          <p class="grp">Liberalismus</p>
+          <ul>
+            <li><a href="#smith">1 · Adam Smith</a></li>
+            <li><a href="#rousseau">2 · Jean-Jacques Rousseau</a></li>
+            <li><a href="#locke">3 · John Locke</a></li>
+            <li><a href="#vergleich">4 · Die drei im Vergleich</a></li>
+          </ul>
+          <p class="grp">Weg zur modernen Schweiz</p>
+          <ul>
+            <li><a href="#weg">5 · Helvetik, Mediation, Restauration</a></li>
+            <li><a href="#lager">6 · Liberale und Konservative</a></li>
+            <li><a href="#sonderbund">7 · Sonderbundskrieg: Quellen</a></li>
+            <li><a href="#dufour">8 · General Dufour und der Frieden</a></li>
+          </ul>
+          <p class="grp">Trainieren</p>
+          <ul>
+            <li><a href="#methode">9 · Quellen bearbeiten</a></li>
+            <li><a href="#fehler">10 · Typische Fehler und Fallen</a></li>
+            <li><a href="#uebungen">11 · Übungen mit Lösungen</a></li>
+            <li><a href="#simulation">12 · Prüfungssimulation</a></li>
+            <li><a href="#lastminute">13 · Last-Minute-Repetition</a></li>
+          </ul>
+        </nav>
+        <p class="sidebar-note">
+          Tipp: In dieser Prüfung zählt nicht das Auswendiglernen von Zitaten, sondern das
+          <em>Argumentieren</em>: Was sagt jemand, womit begründet er es, wo ist die Schwäche?
+        </p>
+      </aside>
+
+      <div class="content">
+        <header class="hero">
+          <span class="eyebrow">BFSU · Geschichte und Politik</span>
+          <h1>Liberalismus und der Weg zur modernen Schweiz</h1>
+          <p class="lead">
+            Smith, Rousseau und Locke: drei Antworten auf die Frage, wie viel Freiheit der
+            Einzelne braucht und wie viel Staat es verträgt. Dazu der Weg der Schweiz von der
+            alten Eidgenossenschaft über Helvetik und Restauration bis zum Sonderbundskrieg und
+            zum Bundesstaat. Mit Quellenarbeit, Übungen und Prüfungssimulation.
+          </p>
+          <div class="facts">
+            <div><b>Prüfung</b>26. November 2026</div>
+            <div><b>Themen</b>Liberalismus · Schweiz</div>
+            <div><b>Lernziele</b>8 abgedeckt, 1 offen</div>
+            <div><b>Übungen</b>12 inkl. Lösungen</div>
+            <div><b>Lehrmittel</b>Anno, S. 159–163</div>
+          </div>
+        </header>
+
+        <main>
+          <!-- ============ SCHNELLÜBERBLICK ============ -->
+          <section id="ueberblick">
+            <h2><span class="num">00</span>Schnellüberblick</h2>
+            <p class="sub">Die Landkarte des Stoffs auf einen Blick.</p>
+
+            <p>
+              Der Stoff hat zwei Hälften, die zusammenhängen: Zuerst die <strong>Ideen</strong>
+              (Liberalismus), dann ihre <strong>Wirkung in der Schweiz</strong>. Die Liberalen
+              des 19. Jahrhunderts wollten genau das, was Smith, Rousseau und Locke gedacht
+              hatten, und stiessen dabei auf die Konservativen.
+            </p>
+
+            <div class="grid3">
+              <div class="card">
+                <h4 style="margin-top: 0">Adam Smith</h4>
+                <p style="margin-bottom: 6px"><span class="art">Reichtum der Nationen, 1776</span></p>
+                <p style="margin-bottom: 0">
+                  <strong>Wirtschaftsfreiheit.</strong> Wer sein Eigeninteresse verfolgt, nützt
+                  über freie Märkte automatisch allen. Der Staat soll sich heraushalten.
+                </p>
+              </div>
+              <div class="card">
+                <h4 style="margin-top: 0">Jean-Jacques Rousseau</h4>
+                <p style="margin-bottom: 6px"><span class="art">Gesellschaftsvertrag, 1762</span></p>
+                <p style="margin-bottom: 0">
+                  <strong>Volkssouveränität.</strong> Das Volk bestimmt gemeinsam über die Regeln
+                  (allgemeiner Wille). Die Regierung führt nur aus.
+                </p>
+              </div>
+              <div class="card">
+                <h4 style="margin-top: 0">John Locke</h4>
+                <p style="margin-bottom: 6px"><span class="art">Über die Staatsgewalten, 1690</span></p>
+                <p style="margin-bottom: 0">
+                  <strong>Gewaltenteilung.</strong> Gesetze machen und Gesetze ausführen gehören
+                  in verschiedene Hände. Das Volk kontrolliert beide.
+                </p>
+              </div>
+            </div>
+
+            <div class="box tip">
+              <span class="tag">Das Raster für jede Quelle</span>
+              <p style="margin-bottom: 0">
+                Zu jedem der drei Autoren hast du im Unterricht dieselben drei Fragen
+                beantwortet: <strong>1. Grundaussage? 2. Wie argumentiert er? 3. Wie lässt sich
+                die Aussage kritisieren?</strong> Genau dieses Raster kommt an der Prüfung.
+                Lerne die drei Autoren entlang dieser drei Fragen.
+              </p>
+            </div>
+
+            <h3>Der Weg der Schweiz in einer Übersicht</h3>
+            <div class="tree">
+              <div class="node r1">
+                <b>Alte Eidgenossenschaft</b> — lose verbundene, souveräne Kantone
+              </div>
+              <div class="node r2">
+                <b>Helvetische Republik</b> — Frankreich zwingt der Schweiz eine neue Ordnung auf.
+                Scheitert.
+              </div>
+              <div class="node r2">
+                <b>Mediationszeit</b> — Napoleon nimmt vieles zurück; die neuen Kantone bleiben,
+                die Schweiz wird ein lockerer Staatenbund.
+              </div>
+              <div class="node r2">
+                <b>Restauration (ab 1815)</b> — Wiener Kongress: Neutralität. Staatenbund mit
+                starken Kantonen. Die liberalen Ideen leben trotzdem weiter.
+              </div>
+              <div class="node r3">
+                <b>Liberale gegen Konservative</b> — Bundesstaat oder Staatenbund? Der Streit
+                eskaliert im <b>Sonderbundskrieg</b>.
+              </div>
+              <div class="node r3">
+                <b>Frieden unter General Dufour</b> — kurzer Krieg, wenige Tote, respektvoller
+                Umgang mit den Verlierern: Der Weg zum Bundesstaat ist frei.
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ LERNZIELE ============ -->
+          <section id="lernziele">
+            <h2><span class="num">00</span>Lernziele und Abdeckung</h2>
+            <p class="sub">
+              Die Lernziele stammen aus der Ankündigung zum 2. Prüfungstermin. Die Unterteilung
+              L1–L9 ist die Gliederung dieser Seite.
+            </p>
+
+            <div class="box case">
+              <span class="tag">Originalwortlaut der Lernziele</span>
+              <ul style="margin-bottom: 0">
+                <li>Liberalismus (Quellentexte und Besprechung)</li>
+                <li>Weg der Schweiz zum modernen Bundesstaat (Anno: S. 159–163 / Quellen und
+                  Besprechung / Film: Henri Dufour und Besprechung)</li>
+                <li>Marxismus (Geschichtsgesetz, vgl. Moodle)</li>
+              </ul>
+            </div>
+
+            <div class="tw">
+              <table>
+                <caption>Lernziel-Abdeckung</caption>
+                <thead>
+                  <tr>
+                    <th style="width: 44px">Nr.</th>
+                    <th>Du kannst …</th>
+                    <th style="width: 150px">Theorie</th>
+                    <th style="width: 120px">Übung</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>L1</td><td>Grundaussage, Argumentation und Kritik von Adam Smith erklären</td><td><a href="#smith">Abschnitt 1</a></td><td><a href="#uebungen">Ü1, Ü5</a></td></tr>
+                  <tr><td>L2</td><td>Grundaussage, Argumentation und Kritik von Rousseau erklären</td><td><a href="#rousseau">Abschnitt 2</a></td><td><a href="#uebungen">Ü2, Ü7</a></td></tr>
+                  <tr><td>L3</td><td>Grundaussage, Argumentation und Kritik von Locke erklären</td><td><a href="#locke">Abschnitt 3</a></td><td><a href="#uebungen">Ü1, Ü6</a></td></tr>
+                  <tr><td>L4</td><td>die drei Autoren vergleichen und auf heutige Verhältnisse beziehen</td><td><a href="#vergleich">Abschnitt 4</a></td><td><a href="#uebungen">Ü10, Ü11</a></td></tr>
+                  <tr><td>L5</td><td>Helvetik, Mediation und Restauration beschreiben und ihre Gründe nennen</td><td><a href="#weg">Abschnitt 5</a></td><td><a href="#uebungen">Ü3, Ü4</a></td></tr>
+                  <tr><td>L6</td><td>die Situation vor dem Sonderbundskrieg sowie die Positionen von Liberalen und Konservativen darlegen</td><td><a href="#lager">Abschnitt 6</a></td><td><a href="#uebungen">Ü8</a></td></tr>
+                  <tr><td>L7</td><td>die Quellen zum Sonderbundskrieg auswerten</td><td><a href="#sonderbund">Abschnitt 7</a></td><td><a href="#uebungen">Ü9</a></td></tr>
+                  <tr><td>L8</td><td>erklären, warum Dufour beliebt war und das friedliche Zusammenleben danach gelang</td><td><a href="#dufour">Abschnitt 8</a></td><td><a href="#uebungen">Ü12</a></td></tr>
+                  <tr><td>L9</td><td>Marxismus: Geschichtsgesetz</td><td colspan="2"><strong>offen</strong> (siehe unten)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box warn">
+              <span class="tag">Lücke: Marxismus</span>
+              <p style="margin-bottom: 0">
+                Zum Marxismus liegt kein Material vor (die Ankündigung verweist auf Moodle). Ich
+                habe hier bewusst nichts dazu erfunden. Sobald du die Unterlagen hast, lässt sich
+                ein Abschnitt in derselben Form ergänzen: Grundaussage, Begründung, Kritik.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ PRÜFUNGSFOKUS ============ -->
+          <section id="fokus">
+            <h2><span class="num">00</span>Prüfungsfokus</h2>
+            <p class="sub">Was sitzen muss und wo die Punkte verloren gehen.</p>
+
+            <div class="grid2">
+              <div class="box tip">
+                <span class="tag">Unbedingt können</span>
+                <ul style="margin-bottom: 0">
+                  <li>pro Autor: <strong>ein Satz Grundaussage</strong>, zwei Argumente, ein
+                    Kritikpunkt</li>
+                  <li>Rousseau: allgemeiner Wille ≠ Wille aller</li>
+                  <li>Locke: Legislative ≠ Exekutive, und wer sie kontrolliert</li>
+                  <li>die Reihenfolge Helvetik → Mediation → Restauration → Sonderbundskrieg</li>
+                  <li>Liberale und Konservative in je drei Sätzen</li>
+                </ul>
+              </div>
+              <div class="box warn">
+                <span class="tag">Häufige Punktverluste</span>
+                <ul style="margin-bottom: 0">
+                  <li>Aussage nur nacherzählt, aber nicht <em>begründet</em></li>
+                  <li>Kritik fehlt oder bleibt vage («ist nicht gut»)</li>
+                  <li>Smith, Rousseau und Locke verwechselt</li>
+                  <li>Helvetik und Mediation durcheinander</li>
+                  <li>Sonderbundskrieg als Religionskrieg verkürzt</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 1 SMITH ============ -->
+          <section id="smith">
+            <h2><span class="num">01</span>Adam Smith: der freie Markt</h2>
+            <p class="sub">Frage: Wie entsteht Wohlstand, ohne dass jemand ihn plant?</p>
+
+            <div class="box law">
+              <span class="tag">1 · Grundaussage</span>
+              <p style="margin-bottom: 0">
+                Der Mensch verfolgt sein <strong>Eigeninteresse</strong>. Wenn jeder frei
+                wirtschaften darf, fördert das <strong>automatisch</strong> auch den Wohlstand
+                der ganzen Gesellschaft.
+              </p>
+            </div>
+
+            <h3>2 · Wie argumentiert Smith?</h3>
+            <ol>
+              <li><strong>Der Mensch braucht andere, aber ihr Wohlwollen genügt nicht.</strong>
+                Wir bekommen unser Essen nicht von der Menschenliebe des Fleischers, Brauers oder
+                Bäckers, sondern weil es in <em>ihrem</em> Interesse liegt, uns zu beliefern.
+                Man spricht nicht von dem, was man selbst braucht, sondern von dem, was der
+                andere davon hat («Gib mir, was ich brauche, und du sollst haben, was du
+                brauchst»).</li>
+              <li><strong>Eigennutz führt ungewollt zum Gemeinwohl.</strong> Jeder sucht die für
+                ihn beste Anlage seines Kapitals und hat dabei nur den eigenen Vorteil im Auge.
+                Gerade das führt dazu, dass das Kapital dort eingesetzt wird, wo es der ganzen
+                Volkswirtschaft am meisten bringt.</li>
+              <li><strong>Freier Wettbewerb sorgt für Effizienz.</strong> Güter werden dort
+                produziert, wo es am günstigsten geht. Das gilt auch zwischen Ländern: Jedes
+                Land konzentriert sich auf das, worin es Kostenvorteile hat, und kauft den
+                Rest.</li>
+              <li><strong>Staatliche Eingriffe stören.</strong> Jede künstliche
+                wirtschaftspolitische Massnahme lenkt Arbeit und Kapital in die falsche
+                Richtung. Räumt man alle Begünstigungen und Beschränkungen weg, stellt sich das
+                «System der natürlichen Freiheit» von selbst her.</li>
+            </ol>
+
+            <div class="box tip">
+              <span class="tag">Die eine Grenze</span>
+              <p style="margin-bottom: 0">
+                Die Freiheit gilt nur, <strong>«solange er nicht die Gesetze der Gerechtigkeit
+                verletzt»</strong>. Smith will keinen rechtsfreien Raum, sondern freie Märkte
+                innerhalb des Rechts. Das ist ein guter Satz gegen die Verkürzung «Smith will
+                keinen Staat».
+              </p>
+            </div>
+
+            <h3>3 · Wie lässt sich Smith kritisieren?</h3>
+            <ul>
+              <li><strong>Der Markt regelt nicht alles von selbst.</strong> Es können
+                <strong>soziale Ungleichheit</strong> und <strong>Ausbeutung</strong>
+                entstehen.</li>
+              <li><strong>Monopole</strong> schalten den Wettbewerb aus, auf den Smith setzt.</li>
+              <li><strong>Umweltprobleme:</strong> Wer nur auf den eigenen Vorteil schaut,
+                bezahlt nicht für Schäden, die andere tragen.</li>
+              <li>Nicht alle profitieren gleich: Wer wenig Kapital hat, hat im Markt auch wenig
+                Gewicht.</li>
+            </ul>
+
+            <div class="box case">
+              <span class="tag">Begriffe</span>
+              <p style="margin-bottom: 0">
+                <strong>Eigeninteresse</strong> = Streben nach dem eigenen Vorteil ·
+                <strong>freier Wettbewerb</strong> = Anbieter konkurrieren ohne staatliche
+                Vorgaben · <strong>Kostenvorteil</strong> = ein Land stellt etwas billiger her als
+                andere · <strong>natürliche Freiheit</strong> = Zustand ohne Begünstigungen und
+                Beschränkungen durch den Staat.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 2 ROUSSEAU ============ -->
+          <section id="rousseau">
+            <h2><span class="num">02</span>Rousseau: der Gesellschaftsvertrag</h2>
+            <p class="sub">Frage: Wie bleibt der Mensch in einer Gesellschaft frei?</p>
+
+            <div class="box law">
+              <span class="tag">1 · Grundaussage</span>
+              <p style="margin-bottom: 0">
+                Der Mensch wird <strong>frei und gleich</strong> geboren, aber in der
+                Gesellschaft geht beides verloren («überall ist er in Ketten»). Deshalb sollen
+                alle frei sein und ihren Willen äussern dürfen
+                (<strong>Meinungsäusserungsfreiheit</strong>). Aus den Einzelwillen entsteht
+                durch Debatte und Abstimmung ein gemeinsamer Wille: der
+                <strong>Gesellschaftsvertrag</strong>.
+              </p>
+            </div>
+
+            <h3>2 · Wie argumentiert Rousseau?</h3>
+            <ol>
+              <li><strong>Die Hauptfrage:</strong> Wie findet man eine Gesellschaftsform, die
+                jeden schützt und in der jeder, obwohl er sich mit allen vereint, nur sich selbst
+                gehorcht und so frei bleibt wie vorher? Die Antwort ist der
+                Gesellschaftsvertrag.</li>
+              <li><strong>Das Volk ist der Souverän.</strong> Alle stellen ihre Kraft unter die
+                Leitung des <strong>allgemeinen Willens</strong>. Gemeinsam bilden sie das Volk,
+                einzeln sind sie Staatsbürger.</li>
+              <li><strong>Allgemeiner Wille ≠ Wille aller.</strong> Der <em>Wille aller</em> ist
+                nur die Summe der Privatinteressen. Der <em>allgemeine Wille</em> zielt auf das
+                gemeinsame Beste. Nicht die Zahl der Stimmen entscheidet, sondern das
+                allgemeine Interesse.</li>
+              <li><strong>Freiheit und Gleichheit</strong> sind das höchste Ziel. Gleichheit
+                heisst nicht gleicher Reichtum, sondern: Kein Bürger soll so reich sein, dass er
+                sich einen anderen kaufen kann, und keiner so arm, dass er sich verkaufen
+                muss.</li>
+              <li><strong>Die Regierung ist nur ein Auftrag.</strong> Sie übt die Macht im Namen
+                des Volkes aus, das sie jederzeit einschränken, ändern oder zurücknehmen
+                kann.</li>
+            </ol>
+            <p>
+              Im Unterricht hast du es so zusammengefasst: Das Volk bestimmt gemeinsam über die
+              Regeln des Zusammenlebens, weil durch das grosse Miteinander die besten Lösungen
+              entstehen (<strong>Schwarmintelligenz</strong>).
+            </p>
+
+            <h3>3 · Wie lässt sich Rousseau kritisieren?</h3>
+            <ul>
+              <li><strong>Diktatur der Mehrheit:</strong> Minderheiten können unterdrückt werden,
+                weil sie nicht die Mehrheit haben.</li>
+              <li><strong>Frauen</strong> wurden damals nicht mitgedacht; «das Volk» war
+                kleiner als alle Menschen.</li>
+              <li>Wer legt fest, was der «allgemeine Wille» ist, wenn er nicht die
+                Mehrheitsmeinung ist? Die Gefahr: Wer ihn zu kennen glaubt, kann Gegner
+                übergehen. Das Zitat «man werde ihn zwingen, frei zu sein» zeigt diese
+                Spannung.</li>
+            </ul>
+          </section>
+
+          <!-- ============ 3 LOCKE ============ -->
+          <section id="locke">
+            <h2><span class="num">03</span>Locke: Gewaltenteilung</h2>
+            <p class="sub">Frage: Wie verhindert man, dass die Mächtigen die Macht missbrauchen?</p>
+
+            <p>
+              <span class="art">Hintergrund</span> Locke schrieb 1690 und verteidigte damit die
+              soeben vollzogene englische Revolution zugunsten Wilhelms von Oranien. Sein Text
+              rechtfertigt zugleich die englische Verfassung.
+            </p>
+
+            <div class="box law">
+              <span class="tag">1 · Grundaussage</span>
+              <p style="margin-bottom: 0">
+                Die Parlamentarier (<em>Lawmaker</em>) machen die Gesetze und können vom Volk
+                <strong>gewählt und abgewählt</strong> werden.
+              </p>
+            </div>
+
+            <h3>2 · Wie argumentiert Locke?</h3>
+            <ol>
+              <li><strong>Gesetze machen und ausführen trennen.</strong> Wer Gesetze erlässt, ist
+                versucht, sich selbst vom Gehorsam zu befreien und nur den eigenen Vorteil zu
+                verfolgen, wenn er auch die Vollzugsgewalt hat. Darum liegen
+                <strong>Legislative und Exekutive</strong> in verschiedenen Händen.</li>
+              <li><strong>Unterschiedlicher Rhythmus.</strong> Gesetze sind schnell gemacht, das
+                Parlament muss nicht dauernd tagen. Die Exekutive muss dagegen
+                <strong>ununterbrochen</strong> arbeiten, weil geltende Gesetze immer
+                ausgeführt werden müssen.</li>
+              <li><strong>Gesetzgeber unterstehen den eigenen Gesetzen.</strong> Sobald sie
+                auseinandergegangen sind, müssen sie selbst gehorchen. Das ist ein Anreiz, nur
+                das Allgemeinwohl im Auge zu behalten.</li>
+              <li><strong>Das Volk kontrolliert.</strong> Wer beurteilt, ob Regierung oder
+                Parlament ihre Grenzen überschreiten? Das <strong>Volk</strong>, denn der
+                Auftraggeber kann am besten beurteilen, ob sein Auftrag richtig ausgeführt
+                wurde. Läuft die Amtszeit ab oder wird die Macht missbraucht, fällt die höchste
+                Gewalt ans Volk zurück.</li>
+            </ol>
+
+            <div class="box tip">
+              <span class="tag">Merksatz</span>
+              <p style="margin-bottom: 0">
+                Locke trennt <strong>zwei</strong> Gewalten (Legislative, Exekutive). Die
+                <strong>Judikative</strong>, die dritte Gewalt, kommt in diesem Text nicht vor.
+                Das ist ein Kritikpunkt und ein beliebter Prüfungstrick.
+              </p>
+            </div>
+
+            <h3>3 · Wie lässt sich Locke kritisieren?</h3>
+            <ul>
+              <li><strong>Kein Initiativ- und Referendumsrecht</strong> im Text. Das Volk kann
+                einzelne Gesetze nicht verhindern, sondern muss warten, bis das Parlament neu
+                gewählt wird.</li>
+              <li>Die <strong>Judikative</strong> wird nicht erwähnt.</li>
+              <li><strong>Frauen</strong> waren damals nicht berücksichtigt.</li>
+            </ul>
+          </section>
+
+          <!-- ============ 4 VERGLEICH ============ -->
+          <section id="vergleich">
+            <h2><span class="num">04</span>Die drei im Vergleich</h2>
+            <p class="sub">Eine Tabelle, die du aus dem Kopf zeichnen können solltest.</p>
+
+            <div class="tw">
+              <table>
+                <caption>Smith, Rousseau und Locke</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Smith</th>
+                    <th scope="col">Rousseau</th>
+                    <th scope="col">Locke</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Bereich</th><td>Wirtschaft</td><td>Gesellschaft und Politik</td><td>Staatsaufbau</td></tr>
+                  <tr><th scope="row">Kernidee</th><td>Eigennutz + freier Markt = Wohlstand</td><td>Volk bestimmt gemeinsam (allgemeiner Wille)</td><td>Gewalten trennen, Volk kontrolliert</td></tr>
+                  <tr><th scope="row">Rolle des Staates</th><td>zurückhaltend, setzt nur den Rechtsrahmen</td><td>Staat ist das Volk; Regierung führt aus</td><td>Parlament macht Gesetze, Regierung führt aus</td></tr>
+                  <tr><th scope="row">Wer hat das letzte Wort?</th><td>der Markt</td><td>das Volk (Souverän)</td><td>das Volk (wählt/wählt ab)</td></tr>
+                  <tr><th scope="row">Kritik</th><td>Ungleichheit, Monopole, Umwelt</td><td>Diktatur der Mehrheit; Frauen</td><td>kein Referendum; Judikative fehlt; Frauen</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid2">
+              <div class="box case">
+                <span class="tag">Was alle drei verbindet</span>
+                <p style="margin-bottom: 0">
+                  Freiheit des Einzelnen, Begrenzung der Macht des Staates und die Überzeugung,
+                  dass Ordnung nicht von oben verordnet, sondern von unten begründet sein muss.
+                  Das ist der Kern des <strong>Liberalismus</strong>.
+                </p>
+              </div>
+              <div class="box trap">
+                <span class="tag">Gemeinsame Schwäche</span>
+                <p style="margin-bottom: 0">
+                  Alle drei dachten nicht an <strong>Frauen</strong> als gleichberechtigte
+                  Bürgerinnen. In einer Kritikfrage ist dieser Punkt immer ein sicherer Treffer,
+                  aber nie der einzige.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 5 WEG ============ -->
+          <section id="weg">
+            <h2><span class="num">05</span>Helvetik, Mediation, Restauration</h2>
+            <p class="sub">Drei Ordnungen in kurzer Zeit und was sie bewirkt haben.</p>
+
+            <div class="tw">
+              <table>
+                <caption>Die drei Etappen im Überblick</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Etappe</th>
+                    <th scope="col">Was geschah?</th>
+                    <th scope="col">Staatsform</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Helvetische Republik</th><td>Frankreich zwingt die Schweiz zu einer neuen Ordnung nach französischem Vorbild</td><td>zentral organisierte Republik</td></tr>
+                  <tr><th scope="row">Mediationszeit</th><td>Napoleon nimmt die meisten Neuerungen zurück; die neuen Kantone bleiben</td><td>lockerer Staatenbund</td></tr>
+                  <tr><th scope="row">Restauration</th><td>Wiener Kongress 1815: Neutralität; Bundesvertrag</td><td>Staatenbund, starke Kantone</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Wie ist die Helvetische Republik entstanden?</h3>
+            <p>
+              Frankreich zwang die alte Eidgenossenschaft, sich nach französischem Vorbild neu zu
+              organisieren.
+            </p>
+            <ul>
+              <li>Es entstanden <strong>neue Kantone</strong>.</li>
+              <li>Die Grundsätze der Französischen Revolution wurden übernommen: Freiheit,
+                gleiche Rechte, <strong>Trennung von Staat und Kirche</strong> (im Unterricht
+                notiert als «Code Civil»).</li>
+              <li>Aber auch: Schweizer mussten in die <strong>französische Armee</strong> und es
+                wurden <strong>neue Steuern</strong> erhoben.</li>
+            </ul>
+
+            <h3>Weshalb ging die Helvetische Republik unter?</h3>
+            <ul>
+              <li><strong>Katholische Gebiete</strong> akzeptierten die Trennung von Kirche und
+                Staat nicht, und damit auch nicht die Einziehung von Kircheneigentum.</li>
+              <li><strong>Privilegierte</strong> wollten ihre alten Vorrechte nicht aufgeben.</li>
+              <li>Die <strong>finanzielle Lage</strong> der Bevölkerung wurde nicht besser; es
+                gab weiterhin Steuern.</li>
+              <li>Letztlich wurde die <strong>aufgezwungene Ordnung</strong> nicht
+                befürwortet.</li>
+            </ul>
+
+            <h3>Was geschah in der Mediationszeit?</h3>
+            <ul>
+              <li>Napoleon musste anerkennen, dass sich das französische System nicht einfach auf
+                die Eidgenossenschaft übertragen lässt.</li>
+              <li>Die meisten Neuerungen wurden zurückgenommen, aber die
+                <strong>neuen Kantone blieben</strong> bestehen.</li>
+              <li>Es bildete sich ein <strong>lockerer Staatenbund</strong>.</li>
+            </ul>
+
+            <h3>Wie und warum erhielt die Schweiz die Neutralität?</h3>
+            <ul>
+              <li>Am <strong>Wiener Kongress 1815</strong> wurde vereinbart, dass die Schweiz
+                neutral sein soll: ein <strong>Pufferstaat</strong> zwischen den Grossmächten
+                (GB, F, Ö-U, Pr, Ru).</li>
+              <li>Das lag im Sinne der Grossmächte, aber auch der Eidgenossenschaft, die ihre
+                <strong>Eigenständigkeit</strong> bewahren wollte.</li>
+              <li>Der <strong>restaurative Bundesvertrag</strong> machte die Schweiz zum
+                Staatenbund: Die Kantone blieben eigenständig, nur Aussenpolitik und Militär
+                wurden von der Tagsatzung beaufsichtigt.</li>
+            </ul>
+
+            <div class="box tip">
+              <span class="tag">Aber: Die Ideen blieben</span>
+              <p style="margin-bottom: 0">
+                Die Gruppe der <strong>Liberalen</strong> wollte weiterhin Fortschritt und eine
+                Einheit der Schweiz, also einen <strong>Bundesstaat statt eines Staatenbunds</strong>.
+                Das führte zu grossen Spannungen mit den Konservativen, die ihre Ansichten
+                verteidigen wollten.
+              </p>
+            </div>
+
+            <div class="box case">
+              <span class="tag">Zusatzwissen, nicht aus deinen Unterlagen</span>
+              <p style="margin-bottom: 0">
+                Zeitrahmen: Helvetische Republik 1798–1803, Mediationszeit 1803–1813 (Napoleons
+                <em>Mediationsakte</em>), Restauration ab 1815. Prüfe, ob Daten im Anno-Buch
+                (S. 159–163) stehen und ob die Lehrperson sie verlangt.
+              </p>
+            </div>
+
+            <div class="box trap">
+              <span class="tag">Falle</span>
+              <p style="margin-bottom: 0">
+                Die Helvetik wurde von <strong>aussen aufgezwungen</strong> und scheiterte auch
+                daran. Die liberalen Ideen sind aber nicht mit ihr untergegangen. Antworte nie
+                «die Ideen waren falsch», sondern «die Umsetzung von aussen wurde abgelehnt».
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 6 LAGER ============ -->
+          <section id="lager">
+            <h2><span class="num">06</span>Liberale und Konservative</h2>
+            <p class="sub">Warum es zum Konflikt kam: Lage, Wünsche, Ängste, Positionen.</p>
+
+            <h3>Die Situation vor dem Sonderbundskrieg</h3>
+            <ul>
+              <li><strong>Tiefe Spaltung</strong> der Gesellschaft, politisch und religiös.</li>
+              <li>Unterschiedliche <strong>Währungen, Masse und Einheiten</strong>, weil die
+                Kantone souverän waren.</li>
+            </ul>
+
+            <div class="grid2">
+              <div class="card">
+                <h4 style="margin-top: 0">Was die Menschen wollten</h4>
+                <ul style="margin-bottom: 0">
+                  <li><strong>Einheitliche Gesetze</strong> und stärkere Zusammenarbeit der
+                    Kantone (Harmonisierung)</li>
+                  <li>Fortschrittliche <strong>Bildung durch den Staat</strong>, nicht mehr durch
+                    die Kirche</li>
+                  <li>Mehr <strong>Freiheit</strong> (z. B. Niederlassungsfreiheit) und
+                    <strong>Demokratie</strong> (Mitsprache)</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4 style="margin-top: 0">Welche Ängste bremsten</h4>
+                <ul style="margin-bottom: 0">
+                  <li><strong>Tradition und religiöse Werte</strong> könnten verloren gehen</li>
+                  <li>Die <strong>Unabhängigkeit der Kantone</strong> (Souveränität) könnte
+                    verloren gehen</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tw">
+              <table>
+                <caption>Positionen im Vergleich</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Thema</th>
+                    <th scope="col">Liberale</th>
+                    <th scope="col">Konservative</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Staatsform</th><td>Bundesstaat</td><td>Staatenbund beibehalten</td></tr>
+                  <tr><th scope="row">Kantone</th><td>gleiche Gesetze für alle Kantone</td><td>selbständig und souverän bleiben</td></tr>
+                  <tr><th scope="row">Kirche und Staat</th><td>sollen getrennt werden</td><td>Katholizismus schützen</td></tr>
+                  <tr><th scope="row">Politik</th><td>mehr Demokratie</td><td>Tradition bewahren</td></tr>
+                  <tr><th scope="row">Wirtschaft</th><td>Wirtschaftsliberalismus (Smith!)</td><td>nicht im Zentrum</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="box tip">
+              <span class="tag">Der Faden zu Abschnitt 1–4</span>
+              <p style="margin-bottom: 0">
+                Die Liberalen setzen um, was Smith (Wirtschaftsfreiheit), Rousseau (Mitsprache des
+                Volkes) und Locke (kontrollierte Staatsgewalt) gedacht haben. Wenn eine Aufgabe
+                «Liberalismus» und «Schweiz» verbindet, ist das die Brücke.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 7 SONDERBUND ============ -->
+          <section id="sonderbund">
+            <h2><span class="num">07</span>Sonderbundskrieg: die Quellen</h2>
+            <p class="sub">Drei Stimmen aus dem Streit. Auf der Prüfung musst du solche Texte lesen und einordnen.</p>
+
+            <div class="tw">
+              <table>
+                <caption>Die drei Quellen im Überblick</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Quelle</th>
+                    <th scope="col">Wer?</th>
+                    <th scope="col">Lager</th>
+                    <th scope="col">Kernaussage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Q1 (1846)</th><td>Konstantin Siegwart-Müller, Luzerner Politiker</td><td>konservativ</td><td>Eine Partei will die Kantonssouveränität und das Christentum zerstören. Der Katholizismus hängt an der Souveränität der Kantone.</td></tr>
+                  <tr><th scope="row">Q2 (1847)</th><td>Bernhard Meyer, Luzerner Tagsatzungsgesandter</td><td>konservativ</td><td>Der Bund der sieben Kantone ist ein Schutzbündnis gegen revolutionäre Pläne (Freischarenzüge) und gegen Beschlüsse, die von oben aufgezwungen werden.</td></tr>
+                  <tr><th scope="row">Q3 (1841)</th><td>Augustin Keller, Aargau</td><td>radikal-liberal</td><td>Die Klöster haben sich überlebt. Wer das Volk sittlich heben will, muss sie aufheben.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Die fünf Fragen zu den Quellen</h3>
+
+            <div class="box law">
+              <span class="tag">1 · Wie rechtfertigen die Konservativen die Gründung des Sonderbundes? (Q1)</span>
+              <p style="margin-bottom: 0">
+                Mit dem <strong>Schutz der kantonalen Selbständigkeit und des katholischen
+                Glaubens</strong>. Sie sehen <strong>Freiheit und Existenz</strong> bedroht.
+              </p>
+            </div>
+            <div class="box law">
+              <span class="tag">2 · Wie sehen sie das Verhältnis zwischen Kantonen und Eidgenossenschaft?</span>
+              <p style="margin-bottom: 0">
+                Die Kantone sollen <strong>selbständig bleiben</strong> und ihre Rechte behalten.
+                Die Eidgenossenschaft soll sie respektieren und schützen statt Entscheidungen
+                aufzuzwingen. Gewisse Absprachen sind möglich.
+              </p>
+            </div>
+            <div class="box law">
+              <span class="tag">3 · Welche Rolle spielt die katholische Konfession?</span>
+              <p style="margin-bottom: 0">
+                Sie ist <strong>zentral</strong>. Der Katholizismus kann nur bestehen bleiben,
+                wenn die <strong>kantonale Souveränität</strong> bestehen bleibt: Religion und
+                Selbständigkeit sind für die Konservativen untrennbar.
+              </p>
+            </div>
+            <div class="box law">
+              <span class="tag">4 · Wie beurteilen sie die liberal-radikale Gegenseite?</span>
+              <p style="margin-bottom: 0">
+                Als <strong>Gefahr</strong>: Sie wolle die Kantonssouveränität abschaffen, das
+                Christentum zerstören und den Unglauben verbreiten. Ausserdem wirft man ihr
+                revolutionäre Absichten und Missachtung der Kantonsrechte vor.
+              </p>
+            </div>
+            <div class="box law">
+              <span class="tag">5 · Wie beurteilt die liberal-radikale Seite die Klöster? (Q3)</span>
+              <p style="margin-bottom: 0">
+                Kritisch. Keller meint, die Klöster behindern den <strong>Fortschritt</strong> in
+                Schule, Religion, Recht und Gesetzgebung. Sie müssen
+                <strong>abgeschafft</strong> werden, damit das Volk sittlich besser wird und der
+                Fortschritt ausgebaut werden kann.
+              </p>
+            </div>
+
+            <div class="box case">
+              <span class="tag">Zusatzwissen, nicht aus deinen Unterlagen</span>
+              <p style="margin-bottom: 0">
+                Der Sonderbund war ein Zusammenschluss der <strong>katholisch-konservativen
+                Kantone</strong> (1845). Der Krieg dauerte im November 1847 nur wenige Wochen.
+                1848 folgte die Bundesverfassung. Frag nach, ob für die Prüfung Daten und
+                Kantonsnamen verlangt sind.
+              </p>
+            </div>
+
+            <div class="box trap">
+              <span class="tag">Falle</span>
+              <p style="margin-bottom: 0">
+                Der Konflikt ist <strong>nicht nur ein Religionskrieg</strong>. Es ging
+                gleichzeitig um die Frage <em>Staatenbund oder Bundesstaat</em>, also um die
+                Macht der Kantone. Beide Seiten argumentieren mit Religion <em>und</em>
+                Souveränität.
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 8 DUFOUR ============ -->
+          <section id="dufour">
+            <h2><span class="num">08</span>General Dufour und der Frieden</h2>
+            <p class="sub">Antworten zum Film «Die Schweizer: Guillaume-Henri Dufour» (SRF School).</p>
+
+            <h3>1 · Welche Stationen machten ihn zum guten, beliebten General?</h3>
+            <ul>
+              <li>Militärschule und <strong>Offizier in der französischen Armee</strong></li>
+              <li><strong>Kartograph:</strong> erste Schweizer Landkarte</li>
+              <li><strong>Leiter der Militärschule</strong></li>
+              <li><strong>Ingenieur</strong></li>
+            </ul>
+
+            <h3>2 · Warum wollte er möglichst niemanden töten?</h3>
+            <p>
+              Er wusste, dass er gegen <strong>Landsleute</strong> kämpfen musste. Er wollte
+              nicht, dass der Krieg das Land dauerhaft spaltet.
+            </p>
+
+            <h3>3 · Strategie und Taktik</h3>
+            <ul>
+              <li><strong>Verbot von Explosivgeschossen</strong></li>
+              <li>Zuerst gegen <strong>Freiburg</strong>, dann gegen <strong>Luzern</strong>. Er
+                ging so vor, dass Freiburg <strong>kapitulieren</strong> musste.</li>
+            </ul>
+
+            <h3>4 · Von wem erhofften sich die Konservativen Unterstützung?</h3>
+            <p>
+              Von <strong>Österreich und Frankreich</strong>, den beiden monarchistischen
+              Mächten. Die Unterstützung <strong>kam nicht</strong>, weil die Monarchen eigene
+              innere Probleme hatten.
+            </p>
+
+            <h3>5 · Warum war schnell ein friedliches Zusammenleben möglich?</h3>
+            <ul>
+              <li>Der Krieg dauerte <strong>nicht lange</strong>, es gab <strong>wenige
+                Todesopfer</strong>.</li>
+              <li>Die Sieger waren <strong>respektvoll</strong> gegenüber den Verlierern.</li>
+              <li>Es wurde ein <strong>Bundesstaat</strong> gegründet und eine
+                <strong>Bundesverfassung</strong> geschrieben, auch mit Hilfe der Verlierer. Die
+                Konservativen wurden <strong>nicht ausgeschlossen</strong>.</li>
+            </ul>
+
+            <div class="box tip">
+              <span class="tag">Die Pointe</span>
+              <p style="margin-bottom: 0">
+                Dufours Kriegsführung war schon <strong>Friedenspolitik</strong>: Wer die
+                Verlierer schont und einbindet, muss nach dem Krieg keine Gräben mehr zuschütten.
+                Das ist die Brücke zu Rousseau: Eine Mehrheit, die die Minderheit
+                <em>nicht</em> unterdrückt, vermeidet die «Diktatur der Mehrheit».
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ 9 METHODE ============ -->
+          <section id="methode">
+            <h2><span class="num">09</span>Quellen bearbeiten</h2>
+            <p class="sub">Ein Vorgehen, das bei jedem Quellentext funktioniert.</p>
+
+            <ol class="check">
+              <li><strong>Wer spricht, wann, für wen?</strong> Autor, Jahr, Lager (liberal oder
+                konservativ).</li>
+              <li><strong>Kernaussage in einem Satz</strong> (Grundaussage).</li>
+              <li><strong>Begründung:</strong> Mit welchen Argumenten stützt der Autor das? Mit
+                Interessen, Religion, Freiheit, Ordnung?</li>
+              <li><strong>Schlüsselbegriffe</strong> im Text finden und in eigenen Worten
+                erklären (z. B. «Souveränität», «allgemeiner Wille»).</li>
+              <li><strong>Kritik:</strong> Was blendet der Text aus? Wer ist nicht
+                berücksichtigt? Welche Folge könnte problematisch sein?</li>
+              <li><strong>Einordnen:</strong> Zu welcher Position gehört das (Smith, Rousseau,
+                Locke, Liberale, Konservative)?</li>
+            </ol>
+
+            <div class="box tip">
+              <span class="tag">Formulierungshilfen</span>
+              <ul style="margin-bottom: 0">
+                <li><em>Grundaussage:</em> «Der Autor vertritt die These, dass …»</li>
+                <li><em>Begründung:</em> «Er argumentiert, indem er … / Er begründet dies mit …»</li>
+                <li><em>Kritik:</em> «Kritisch ist, dass … / Dabei bleibt unberücksichtigt, dass …»</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ============ 10 FEHLER ============ -->
+          <section id="fehler">
+            <h2><span class="num">10</span>Typische Fehler und Fallen</h2>
+            <p class="sub">Damit verlierst du Punkte, obwohl du den Stoff kannst.</p>
+
+            <div class="grid2">
+              <div class="box trap">
+                <span class="tag">Smith</span>
+                <p style="margin-bottom: 0">
+                  «Smith will keinen Staat.» Falsch: Die Freiheit gilt innerhalb der
+                  <strong>Gesetze der Gerechtigkeit</strong>. Er lehnt nur wirtschaftliche
+                  Eingriffe und Begünstigungen ab.
+                </p>
+              </div>
+              <div class="box trap">
+                <span class="tag">Rousseau</span>
+                <p style="margin-bottom: 0">
+                  <strong>Allgemeiner Wille ≠ Wille aller.</strong> Der allgemeine Wille zielt
+                  auf das gemeinsame Beste, nicht auf die Summe der Einzelinteressen.
+                </p>
+              </div>
+              <div class="box trap">
+                <span class="tag">Locke</span>
+                <p style="margin-bottom: 0">
+                  Nicht von «Gewaltenteilung in drei Gewalten» sprechen. Im Text sind es
+                  <strong>Legislative und Exekutive</strong>. Die Judikative fehlt.
+                </p>
+              </div>
+              <div class="box trap">
+                <span class="tag">Helvetik und Mediation</span>
+                <p style="margin-bottom: 0">
+                  Helvetik = aufgezwungene französische Ordnung. Mediation = Rücknahme der meisten
+                  Neuerungen, aber <strong>die neuen Kantone bleiben</strong>.
+                </p>
+              </div>
+              <div class="box trap">
+                <span class="tag">Sonderbundskrieg</span>
+                <p style="margin-bottom: 0">
+                  Nicht nur Religion. Es ging auch um <strong>Staatenbund oder Bundesstaat</strong>
+                  und um die Souveränität der Kantone.
+                </p>
+              </div>
+              <div class="box trap">
+                <span class="tag">Kritikfragen</span>
+                <p style="margin-bottom: 0">
+                  Nicht bei «Frauen fehlen» stehen bleiben. Bringe pro Autor mindestens einen
+                  <strong>inhaltlichen</strong> Kritikpunkt (Monopole, Mehrheitsdiktatur,
+                  fehlendes Referendum).
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 11 ÜBUNGEN ============ -->
+          <section id="uebungen">
+            <h2><span class="num">11</span>Übungen mit Lösungen</h2>
+            <p class="sub">
+              12 Aufgaben auf drei Niveaus. Schreibe zuerst deine Antwort auf, klappe erst
+              danach die Lösung auf.
+            </p>
+
+            <h3>Level 1: Grundlagen</h3>
+
+            <div class="ex">
+              <span class="lvl l1">Level 1</span>
+              <h4>Ü1 · Wer sagt das?</h4>
+              <p>Ordne jede Aussage Smith, Rousseau oder Locke zu.</p>
+              <ol type="a">
+                <li>«Wir erwarten unser Essen nicht von der Güte des Bäckers, sondern von seinem
+                  Eigeninteresse.»</li>
+                <li>«Wer die Gesetze macht, soll sie nicht selbst vollziehen.»</li>
+                <li>«Der Mensch wird frei geboren, und überall ist er in Ketten.»</li>
+                <li>«Läuft die Amtszeit ab, fällt die höchste Gewalt an das Volk zurück.»</li>
+                <li>«Jede künstliche Massnahme des Staates lenkt Kapital in die falsche
+                  Richtung.»</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="step"><b>a) Smith.</b> Eigeninteresse statt Wohlwollen.</div>
+                <div class="step"><b>b) Locke.</b> Legislative und Exekutive trennen.</div>
+                <div class="step"><b>c) Rousseau.</b> Der erste Satz des Gesellschaftsvertrags.</div>
+                <div class="step"><b>d) Locke.</b> Das Volk kontrolliert und kann die Gewalt zurückholen.</div>
+                <div class="step"><b>e) Smith.</b> Staatliche Eingriffe stören den natürlichen Gang.</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l1">Level 1</span>
+              <h4>Ü2 · Zwei Willen</h4>
+              <p>Erkläre den Unterschied zwischen dem <em>allgemeinen Willen</em> und dem
+                <em>Willen aller</em> in zwei Sätzen.</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="step">Der <b>Wille aller</b> ist die blosse Summe der privaten
+                  Einzelinteressen. Der <b>allgemeine Wille</b> richtet sich auf das gemeinsame
+                  Beste.</div>
+                <p style="margin-bottom: 0"><strong>Merke:</strong> Nicht die Zahl der Stimmen
+                  macht den allgemeinen Willen aus, sondern das allgemeine Interesse.</p>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l1">Level 1</span>
+              <h4>Ü3 · Warum scheiterte die Helvetik?</h4>
+              <p>Nenne mindestens drei Gründe, warum die Helvetische Republik unterging.</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="step">Katholische Gebiete lehnten die <b>Trennung von Kirche und
+                  Staat</b> und die Einziehung von Kircheneigentum ab.</div>
+                <div class="step"><b>Privilegierte</b> wollten ihre Vorrechte nicht aufgeben.</div>
+                <div class="step">Die <b>finanzielle Lage</b> besserte sich nicht, es gab weiter
+                  Steuern.</div>
+                <div class="step">Die Ordnung war <b>von aussen aufgezwungen</b> und fand keine
+                  Zustimmung.</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l1">Level 1</span>
+              <h4>Ü4 · Reihenfolge</h4>
+              <p>Bringe in die richtige Reihenfolge: Restauration · Sonderbundskrieg ·
+                Helvetische Republik · Mediationszeit · Bundesstaat.</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="step"><b>Helvetische Republik → Mediationszeit → Restauration →
+                  Sonderbundskrieg → Bundesstaat.</b></div>
+                <p style="margin-bottom: 0">Eselsbrücke: erst von aussen aufgezwungen, dann
+                  gelockert, dann zurückgedreht, dann Streit, dann Einigung.</p>
+              </details>
+            </div>
+
+            <h3>Level 2: Prüfungsniveau</h3>
+
+            <div class="ex">
+              <span class="lvl l2">Level 2</span>
+              <h4>Ü5 · Smith und der Zoll</h4>
+              <p>Der Staat führt auf importierte Schuhe einen hohen Zoll ein, um die einheimische
+                Schuhproduktion zu schützen. Wie würde Smith argumentieren? Wie könnte man ihm
+                entgegnen?</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="step"><b>Smith:</b> Ein Zoll ist eine künstliche Massnahme, die Arbeit
+                  und Kapital in die falsche Richtung lenkt. Jedes Land soll sich auf das
+                  spezialisieren, worin es Kostenvorteile hat, und den Rest einkaufen. Der Zoll
+                  verteuert die Schuhe und schützt eine ineffiziente Produktion.</div>
+                <div class="step"><b>Gegenargument:</b> Ohne Schutz könnten einheimische Betriebe
+                  eingehen und Arbeitsplätze verloren gehen. Nicht alle profitieren gleich vom
+                  freien Markt.</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l2">Level 2</span>
+              <h4>Ü6 · Locke anwenden</h4>
+              <p>Das Parlament beschliesst ein Gesetz, die Regierung ignoriert es. Wer
+                beurteilt nach Locke, ob die Regierung ihre Grenzen überschritten hat, und welche
+                Folge kann das haben?</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="step"><b>Wer beurteilt?</b> Das <b>Volk</b>, denn der Auftraggeber
+                  beurteilt am besten, ob sein Auftrag richtig ausgeführt wurde.</div>
+                <div class="step"><b>Folge:</b> Das Parlament (und nach Locke letztlich das Volk)
+                  kann die Vollzugsgewalt entziehen und die schlecht regierende Person bestrafen.
+                  Bei Machtmissbrauch fällt die höchste Gewalt ans Volk zurück.</div>
+                <p style="margin-bottom: 0"><strong>Kritik:</strong> Ein Referendum oder
+                  eine Judikative ist im Text nicht vorgesehen.</p>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l2">Level 2</span>
+              <h4>Ü7 · 55 zu 45</h4>
+              <p>Ein Volk stimmt über ein Gesetz ab: 55 % Ja, 45 % Nein. Rousseau würde sagen, es
+                gelte der allgemeine Wille. Welche Kritik ist naheliegend?</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="step"><b>Diktatur der Mehrheit:</b> Die 45 % haben das Nachsehen und
+                  können unterdrückt werden, nur weil sie nicht die Mehrheit sind.</div>
+                <div class="step"><b>Fragwürdig:</b> Ist das Ergebnis wirklich der
+                  <em>allgemeine Wille</em> oder nur der Wille der Mehrheit?</div>
+                <div class="step"><b>Wer zählt?</b> Zu Rousseaus Zeit hatten Frauen keine
+                  Stimme; «das Volk» war nur ein Teil der Bevölkerung.</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l2">Level 2</span>
+              <h4>Ü8 · Liberal oder konservativ?</h4>
+              <p>Ordne zu: (a) «Die Kantone sollen souverän bleiben.» (b) «Die Klöster müssen
+                aufgehoben werden.» (c) «Es braucht einheitliche Gesetze und Masse.» (d) «Das
+                Christentum ist in Gefahr.» (e) «Bildung ist Sache des Staates, nicht der
+                Kirche.»</p>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="step"><b>a) konservativ</b>, <b>b) liberal-radikal</b> (Keller),
+                  <b>c) liberal</b>, <b>d) konservativ</b> (Siegwart-Müller), <b>e) liberal</b>.</div>
+                <p style="margin-bottom: 0"><strong>Muster:</strong> Liberal = Einheit, Fortschritt,
+                  Staat vor Kirche. Konservativ = Souveränität der Kantone, Tradition, Glaube.</p>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l2">Level 2</span>
+              <h4>Ü9 · Quelle Q1 analysieren</h4>
+              <p>Lies in deinen Unterlagen noch einmal die Quelle Q1 (Siegwart-Müller, 1846).
+                Beantworte mit dem Raster aus Abschnitt 9: Grundaussage, zwei Argumente, ein
+                Kritikpunkt.</p>
+              <details>
+                <summary>Musterlösung anzeigen</summary>
+                <div class="step"><b>Grundaussage:</b> Die Gründung des Sonderbundes ist
+                  gerechtfertigt, weil Kantonssouveränität und katholischer Glaube bedroht sind.</div>
+                <div class="step"><b>Argument 1:</b> Eine liberal-radikale Partei strebe nach
+                  Alleinherrschaft und wolle die Kantonssouveränität zerstören.</div>
+                <div class="step"><b>Argument 2:</b> Fällt die Souveränität, verliert auch der
+                  Katholizismus seinen Schutz: Souveränität und Religion hängen zusammen.</div>
+                <div class="step"><b>Kritik:</b> Der Text unterstellt der Gegenseite
+                  Absichten (Unglauben), ohne sie zu belegen. Er ist die Sicht <em>einer</em>
+                  Partei, nicht neutral. Und er blendet aus, dass die Liberalen mehr Mitsprache
+                  für das Volk wollten.</div>
+              </details>
+            </div>
+
+            <h3>Level 3: Transfer</h3>
+
+            <div class="ex">
+              <span class="lvl l3">Level 3</span>
+              <h4>Ü10 · Locke gegen Rousseau</h4>
+              <p>Beide wollen, dass das Volk das letzte Wort hat. Worin unterscheiden sich ihre
+                Ansätze?</p>
+              <details>
+                <summary>Musterlösung anzeigen</summary>
+                <div class="step"><b>Rousseau:</b> Das Volk <em>selbst</em> bestimmt die Regeln
+                  (Debatte und Abstimmung). Die Regierung ist nur ausführender Auftrag. Fokus:
+                  <b>Wer bestimmt?</b></div>
+                <div class="step"><b>Locke:</b> Gewählte Parlamentarier machen die Gesetze, das
+                  Volk wählt, wählt ab und kontrolliert. Fokus: <b>Wie wird Macht
+                  begrenzt?</b> Gewalten werden getrennt.</div>
+                <div class="step"><b>Gemeinsam:</b> Die Macht kommt vom Volk. Rousseau ist
+                  direkter, Locke repräsentativer.</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l3">Level 3</span>
+              <h4>Ü11 · Liberalismus heute</h4>
+              <p>Nenne je ein Beispiel aus der heutigen Schweiz, in dem du Smith, Rousseau und
+                Locke wiedererkennst, und je einen Punkt, wo das System über sie hinausgeht.</p>
+              <details>
+                <summary>Musterlösung anzeigen</summary>
+                <div class="step"><b>Smith:</b> Wirtschaftsfreiheit, Wettbewerb. <i>Darüber
+                  hinaus:</i> Kartellrecht, Sozialversicherungen, Umweltauflagen.</div>
+                <div class="step"><b>Rousseau:</b> Volksabstimmungen. <i>Darüber hinaus:</i>
+                  Grundrechte schützen Minderheiten vor der Mehrheit; Frauen haben das Stimmrecht.</div>
+                <div class="step"><b>Locke:</b> Gewaltenteilung zwischen Parlament, Regierung und
+                  Gerichten; Wahlen. <i>Darüber hinaus:</i> Initiative und Referendum, die Lockes
+                  Text nicht kennt, und eine eigene Judikative.</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l3">Level 3</span>
+              <h4>Ü12 · Warum hielt der Frieden?</h4>
+              <p>Begründe in einem zusammenhängenden Text (5–6 Sätze), warum nach dem
+                Sonderbundskrieg schnell ein friedliches Zusammenleben möglich war. Verbinde
+                mindestens einen Punkt mit dem Liberalismus.</p>
+              <details>
+                <summary>Musterlösung anzeigen</summary>
+                <p style="margin-bottom: 0">
+                  Der Krieg dauerte nur kurz und forderte wenige Todesopfer, weil General Dufour
+                  bewusst schonend vorging: Er verbot Explosivgeschosse und zwang Freiburg zur
+                  Kapitulation, statt es zu zerstören. Die erhoffte Unterstützung durch Österreich
+                  und Frankreich blieb aus, weil die Monarchen eigene Probleme hatten. Die Sieger
+                  behandelten die Verlierer respektvoll. Beim Aufbau des Bundesstaates schrieb man
+                  die Bundesverfassung auch mit Hilfe der Konservativen und schloss sie nicht aus.
+                  Damit wurde das, was Rousseau als Gefahr sieht, die Unterdrückung der
+                  Minderheit, vermieden. Zugleich setzte sich der liberale Gedanke des
+                  Bundesstaates durch, ohne dass das Land dauerhaft gespalten blieb.
+                </p>
+              </details>
+            </div>
+
+            <h3>Konzeptcheck</h3>
+            <div class="box case">
+              <span class="tag">Richtig oder falsch? Dann Antwort öffnen.</span>
+              <ol style="margin-bottom: 0">
+                <li>Smith will, dass der Staat die Preise festlegt.
+                  <details><summary>Antwort</summary>
+                    <p>Falsch. Smith setzt auf freien Wettbewerb. Staatliche Eingriffe stören aus
+                    seiner Sicht den natürlichen Prozess.</p></details></li>
+                <li>Rousseau meint mit «allgemeinem Willen» die Summe aller Einzelwillen.
+                  <details><summary>Antwort</summary>
+                    <p>Falsch. Das ist der «Wille aller». Der allgemeine Wille zielt auf das
+                    gemeinsame Beste.</p></details></li>
+                <li>Bei Locke gehören Gesetzgebung und Vollzug in dieselben Hände.
+                  <details><summary>Antwort</summary>
+                    <p>Falsch. Er trennt sie, damit keine Machtkonzentration entsteht.</p></details></li>
+                <li>Die Mediationszeit nahm alle Neuerungen der Helvetik zurück.
+                  <details><summary>Antwort</summary>
+                    <p>Falsch. Die meisten, aber nicht alle: Die neuen Kantone blieben.</p></details></li>
+                <li>Die Konservativen wollten einen Bundesstaat.
+                  <details><summary>Antwort</summary>
+                    <p>Falsch. Sie wollten den Staatenbund beibehalten und die Kantone souverän
+                    lassen.</p></details></li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- ============ 12 SIMULATION ============ -->
+          <section id="simulation">
+            <h2><span class="num">12</span>Prüfungssimulation</h2>
+            <p class="sub">30 Punkte, 40 Minuten. Ohne Unterlagen, schriftlich beantworten.</p>
+
+            <div class="ex">
+              <span class="lvl l5">Aufgabe 1 · 6 Punkte</span>
+              <h4>Smith</h4>
+              <p>Erkläre die Grundaussage von Adam Smith und begründe sie mit zwei Argumenten.
+                Nenne danach einen Kritikpunkt.</p>
+              <details>
+                <summary>Musterlösung und Punkte</summary>
+                <div class="step"><b>Grundaussage (2):</b> Eigeninteresse + freie Wirtschaft
+                  fördern automatisch den Wohlstand aller.</div>
+                <div class="step"><b>Zwei Argumente (2):</b> z. B. Eigennutz führt zu
+                  Kapitalanlage, die der Volkswirtschaft nützt; Wettbewerb produziert effizient;
+                  Eingriffe stören.</div>
+                <div class="step"><b>Kritik (2):</b> Ungleichheit, Ausbeutung, Monopole oder
+                  Umweltprobleme.</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l5">Aufgabe 2 · 6 Punkte</span>
+              <h4>Rousseau und Locke</h4>
+              <p>Beschreibe die zentrale Forderung von Rousseau und die von Locke. Nenne je eine
+                Kritik.</p>
+              <details>
+                <summary>Musterlösung und Punkte</summary>
+                <div class="step"><b>Rousseau (2):</b> Volk bestimmt gemeinsam, allgemeiner Wille,
+                  Gesellschaftsvertrag.</div>
+                <div class="step"><b>Locke (2):</b> Gewalten trennen; Volk wählt und kontrolliert.</div>
+                <div class="step"><b>Kritik (2):</b> Rousseau: Diktatur der Mehrheit. Locke:
+                  kein Referendum, Judikative fehlt (je 1 Punkt).</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l5">Aufgabe 3 · 6 Punkte</span>
+              <h4>Von der Helvetik zur Restauration</h4>
+              <p>Beschreibe, wie die Helvetische Republik entstand, warum sie unterging und wie
+                es danach weiterging.</p>
+              <details>
+                <summary>Musterlösung und Punkte</summary>
+                <div class="step"><b>Entstehung (2):</b> Frankreich zwang der Eidgenossenschaft
+                  eine neue Ordnung auf (neue Kantone, gleiche Rechte, Staat und Kirche getrennt,
+                  aber auch Armee und Steuern).</div>
+                <div class="step"><b>Untergang (2):</b> Widerstand der Katholiken und
+                  Privilegierten, keine finanzielle Besserung, aufgezwungene Ordnung.</div>
+                <div class="step"><b>Danach (2):</b> Mediation: viele Neuerungen zurück, Kantone
+                  bleiben, Staatenbund. 1815 Neutralität und Bundesvertrag.</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l5">Aufgabe 4 · 6 Punkte</span>
+              <h4>Quelle Q3 (Keller)</h4>
+              <p>Beurteile die Aussage von Augustin Keller zu den Klöstern aus der Sicht der
+                Liberalen und aus der Sicht der Konservativen.</p>
+              <details>
+                <summary>Musterlösung und Punkte</summary>
+                <div class="step"><b>Aussage (2):</b> Klöster haben sich überlebt und behindern den
+                  Fortschritt in Schule, Religion, Recht; sie müssen abgeschafft werden.</div>
+                <div class="step"><b>Liberal (2):</b> Passt zur Trennung von Staat und Kirche und
+                  zur staatlichen Bildung.</div>
+                <div class="step"><b>Konservativ (2):</b> Angriff auf den katholischen Glauben und
+                  die Eigenständigkeit der Kantone, vgl. Siegwart-Müller (Q1).</div>
+              </details>
+            </div>
+
+            <div class="ex">
+              <span class="lvl l5">Aufgabe 5 · 6 Punkte</span>
+              <h4>Dufour</h4>
+              <p>Erkläre, wie General Dufour dazu beitrug, dass die Schweiz nach dem Krieg
+                zusammenfand.</p>
+              <details>
+                <summary>Musterlösung und Punkte</summary>
+                <div class="step"><b>Persönliche Voraussetzungen (2):</b> Offizier, Kartograph,
+                  Leiter der Militärschule, Ingenieur.</div>
+                <div class="step"><b>Vorgehen (2):</b> Wollte Landsleute schonen, verbot
+                  Explosivgeschosse, ging gezielt gegen Freiburg und dann Luzern vor.</div>
+                <div class="step"><b>Wirkung (2):</b> Kurzer Krieg, wenige Tote, respektvolle
+                  Sieger, Verlierer wurden eingebunden.</div>
+              </details>
+            </div>
+
+            <h3>Selbstkontrolle</h3>
+            <ul>
+              <li>Zu jeder Aufgabe mindestens <strong>einen Begriff aus dem Text</strong> benutzt?</li>
+              <li>Immer <strong>begründet</strong> statt nur behauptet?</li>
+              <li>Bei Kritik einen <strong>inhaltlichen</strong> Punkt genannt?</li>
+            </ul>
+          </section>
+
+          <!-- ============ 13 LAST MINUTE ============ -->
+          <section id="lastminute">
+            <h2><span class="num">13</span>Last-Minute-Repetition</h2>
+            <p class="sub">Wenn du das ohne Blick auf die Seite kannst, bist du bereit.</p>
+
+            <ul class="check">
+              <li>Smith in einem Satz, zwei Argumente, ein Kritikpunkt</li>
+              <li>Rousseau: frei geboren, Gesellschaftsvertrag, allgemeiner Wille ≠ Wille
+                aller, Kritik Mehrheitsdiktatur</li>
+              <li>Locke: Legislative und Exekutive getrennt, Volk kontrolliert, Kritik
+                (Referendum, Judikative)</li>
+              <li>Gemeinsame Schwäche aller drei: Frauen</li>
+              <li>Helvetik: aufgezwungen, vier Gründe fürs Scheitern</li>
+              <li>Mediation: vieles zurück, Kantone bleiben, Staatenbund</li>
+              <li>1815: Neutralität als Pufferstaat, restaurativer Bundesvertrag</li>
+              <li>Liberale: Bundesstaat, Trennung Kirche/Staat, Demokratie, Wirtschaftsfreiheit</li>
+              <li>Konservative: Staatenbund, souveräne Kantone, katholischer Glaube</li>
+              <li>Q1, Q2, Q3: Autor, Lager, Kernaussage</li>
+              <li>Dufour: Stationen, Taktik, Frieden danach, Bundesstaat</li>
+              <li>Marxismus: Material von Moodle nachholen</li>
+            </ul>
+
+            <div class="box tip">
+              <span class="tag">In der Prüfung selbst</span>
+              <ol style="margin-bottom: 0">
+                <li>Aufgaben überfliegen, Zeit nach Punkten einteilen.</li>
+                <li>Bei jeder Quelle: <strong>Wer? Kernaussage? Begründung? Kritik?</strong></li>
+                <li>Immer <strong>begründen</strong>: «weil», «dadurch», «das führt dazu».</li>
+                <li>Bei Kritikfragen mindestens einen inhaltlichen Punkt.</li>
+              </ol>
+            </div>
+          </section>
+        </main>
+
+        <footer>
+          <p>
+            Zusammenfassung zum 2. Prüfungstermin in Geschichte und Politik, erstellt auf Grundlage
+            der Unterrichtsnotizen, der Quellentexte (Smith, Rousseau, Locke; Quellen zum
+            Sonderbundskrieg) und der Aufgaben zum Film über Henri Dufour. Mit «Zusatzwissen»
+            markierte Passagen stammen nicht aus diesen Unterlagen.
+          </p>
+          <p style="margin-bottom: 0"><a href="../../index.html">← zurück zu LernHub</a></p>
+        </footer>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var btn = document.getElementById("menu-btn");
+        var nav = document.getElementById("toc");
+        var desktop = window.matchMedia("(min-width: 981px)");
+        function set(open) {
+          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open);
+          btn.setAttribute("aria-label", open ? "Menü schliessen" : "Menü öffnen");
+          document.documentElement.classList.toggle("menu-open", open);
+        }
+        btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+        nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); btn.focus(); } });
+        desktop.addEventListener("change", function () { set(false); });
+      })();
+    </script>
+  </body>
+</html>

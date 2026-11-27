@@ -56,23 +56,24 @@
         font-size: 16px;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
+        overflow-wrap: break-word;
       }
 
       /* ---------- Layout ---------- */
-      .layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+      /* Mobile first: Basis = Handy (Kopfzeile + scrollbare Navigationsleiste),
+         ab 981 px folgt die feste Seitenleiste. */
+      .layout { min-height: 100vh; }
 
       .sidebar {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        overflow: auto;
+        position: sticky; top: 0; z-index: 60;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        min-height: 64px; padding: 10px clamp(14px, 4vw, 24px);
         background: var(--dusk);
         color: var(--lavender);
-        padding: 22px 18px 28px;
-        border-right: 1px solid #122440;
+        border-bottom: 1px solid #122440;
       }
 
-      .logo { display: flex; gap: 12px; align-items: center; margin-bottom: 22px; }
+      .logo { display: flex; gap: 12px; align-items: center; min-width: 0; }
       .logo .mark {
         width: 40px; height: 40px; flex: none; border-radius: 11px;
         background: linear-gradient(135deg, var(--bright), var(--lavender));
@@ -83,10 +84,37 @@
       }
       .logo span { display: block; font-size: 11.5px; color: #8fa5c9; margin-top: 2px; }
 
+      /* Hamburger-Menü (Handy): Taste in der Kopfzeile, Register als Vollbild-Menü */
+      .menu-btn {
+        position: relative; z-index: 2; flex: none; display: grid; place-items: center;
+        width: 44px; height: 44px; padding: 0; cursor: pointer; color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .menu-btn:focus-visible { outline: 3px solid var(--lavender); outline-offset: 2px; }
+      .bars, .bars::before, .bars::after {
+        display: block; width: 20px; height: 2px; border-radius: 2px;
+        background: currentColor; transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .bars { position: relative; }
+      .bars::before, .bars::after { content: ""; position: absolute; left: 0; }
+      .bars::before { top: -6px; }
+      .bars::after { top: 6px; }
+      .menu-btn[aria-expanded="true"] .bars { background: transparent; }
+      .menu-btn[aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+      .toc {
+        position: fixed; z-index: 1; inset: 0; display: none;
+        padding: 76px clamp(14px, 4vw, 24px) 32px;
+        overflow-y: auto; overscroll-behavior: contain; background: var(--dusk);
+      }
+      .toc.open { display: block; }
+      html.menu-open { overflow: hidden; }
       .toc ul { list-style: none; margin: 0; padding: 0; }
       .toc > ul > li > a {
-        display: block; padding: 7px 10px; border-radius: 8px;
-        color: #bdd1f2; text-decoration: none; font-size: 13.5px; line-height: 1.35;
+        display: flex; align-items: center; min-height: 46px; padding: 9px 12px;
+        border-radius: 10px; color: #bdd1f2; text-decoration: none; font-size: 15.5px; line-height: 1.3;
       }
       .toc a:hover, .toc a:focus-visible { background: #132747; color: #fff; }
       .toc .grp {
@@ -95,6 +123,7 @@
         padding: 16px 10px 5px;
       }
       .sidebar-note {
+        display: none;
         margin: 22px 0 0; padding: 12px; border-radius: 10px;
         background: #101f38; border: 1px solid #1a3155;
         font-size: 12.5px; line-height: 1.5; color: #a7bee4;
@@ -133,7 +162,7 @@
 
       /* ---------- Sections ---------- */
       main { padding: clamp(28px, 4vw, 48px) 0 60px; }
-      section { scroll-margin-top: 16px; margin: 0 0 clamp(34px, 5vw, 56px); }
+      section { scroll-margin-top: 80px; margin: 0 0 clamp(34px, 5vw, 56px); }
 
       h2 {
         font-family: var(--display); font-weight: 700;
@@ -309,13 +338,19 @@
       footer a:hover { text-decoration: underline; }
 
       /* ---------- Responsive ---------- */
-      @media (max-width: 980px) {
-        .layout { display: block; }
-        .sidebar { position: static; height: auto; border-right: 0; padding: 18px 16px 20px; }
-        .toc > ul { display: flex; flex-wrap: wrap; gap: 5px; }
-        .toc > ul > li > a { padding: 5px 10px; background: #132645; border-radius: 999px; font-size: 12.5px; }
-        .toc .grp { width: 100%; padding: 10px 2px 3px; }
-        .sidebar-note { display: none; }
+      /* Ab Tablet quer / Desktop: feste Seitenleiste mit vertikalem Register */
+      @media (min-width: 981px) {
+        .layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+        .sidebar {
+          display: block; height: 100vh; overflow: auto;
+          padding: 22px 18px 28px; border-bottom: 0; border-right: 1px solid #122440;
+        }
+        .menu-btn { display: none; }
+        .logo { margin-bottom: 22px; }
+        .toc, .toc.open { position: static; display: block; padding: 0; overflow: visible; background: none; }
+        .toc > ul > li > a { display: block; min-height: 0; padding: 7px 10px; font-size: 13.5px; }
+        .sidebar-note { display: block; }
+        section { scroll-margin-top: 16px; }
       }
       @media print {
         .sidebar { display: none; }
@@ -324,6 +359,45 @@
         details[open] { background: #fff; }
         body { background: #fff; font-size: 11pt; }
       }
+      /* ---------- Interaktives Training ---------- */
+      .trainer { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: clamp(15px, 2.2vw, 22px); margin: 0 0 18px; }
+      .trainer h4 { margin-top: 0; }
+      .trainer .tbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .trainer .score { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+      .trainer .task { font-size: 15.5px; margin: 0 0 12px; }
+      .trainer .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .trainer select, .trainer input[type="text"] {
+        font: inherit; font-size: 15px; padding: 8px 10px; border: 1.5px solid var(--lavender);
+        border-radius: 8px; background: #fff; color: var(--ink); min-width: 180px; max-width: 100%;
+      }
+      .trainer select:focus-visible, .trainer input:focus-visible, .btn:focus-visible, .opt:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+      .trainer label { font-size: 13px; font-weight: 700; color: var(--ink-soft); display: block; margin-bottom: 3px; }
+      .btn {
+        font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+        border: 0; border-radius: 8px; padding: 9px 16px; background: var(--bright); color: #fff;
+      }
+      .btn:hover { background: var(--deep); }
+      .btn.ghost { background: #e9f1fe; color: var(--deep); }
+      .btn.ghost:hover { background: #d3e2fb; }
+      .opts { display: grid; gap: 8px; margin-bottom: 10px; }
+      .opt {
+        font: inherit; font-size: 14.5px; text-align: left; cursor: pointer; padding: 10px 13px;
+        border: 1.5px solid var(--rule); border-radius: 9px; background: #fff; color: var(--ink);
+      }
+      .opt:hover:not([disabled]) { border-color: var(--bright); background: var(--tint); }
+      .opt.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+      .opt.bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+      .opt[disabled] { cursor: default; }
+      .fb { margin-top: 10px; padding: 11px 14px; border-radius: 10px; font-size: 14.5px; }
+      .fb:empty { display: none; }
+      .fb.ok { background: var(--ok-bg); border: 1px solid #c7e9d4; }
+      .fb.bad { background: var(--bad-bg); border: 1px solid #fecaca; }
+      .fb p { margin: 0 0 6px; }
+      .fb p:last-child { margin-bottom: 0; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+      .tabs .btn { padding: 6px 12px; font-size: 13px; }
+      .tabs .btn[aria-pressed="true"] { background: var(--dusk); color: #fff; }
+          img { max-width: 100%; height: auto; }
     </style>
   </head>
   <body>
@@ -336,7 +410,10 @@
             <span>FRW · Abschreibungen, Rückstellungen, Abgrenzungen</span>
           </div>
         </div>
-        <nav class="toc" aria-label="Seitennavigation">
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="toc" aria-label="Menü öffnen">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+        <nav class="toc" id="toc" aria-label="Seitennavigation">
           <ul>
             <li class="grp">Orientierung</li>
             <li><a href="#ueberblick">1 · Der rote Faden</a></li>
@@ -345,10 +422,10 @@
             <li class="grp">Abschreibungen</li>
             <li><a href="#abschr-basis">3 · Grundidee und Erfolgsregel</a></li>
             <li><a href="#abschr-methode">4 · Direkt oder indirekt</a></li>
-            <li><a href="#abschr-verfahren">5 · Linear oder degressiv</a></li>
-            <li><a href="#abschr-saetze">6 · Sätze der Steuerverwaltung</a></li>
-            <li><a href="#abschr-verkauf">7 · Verkauf von Anlagevermögen</a></li>
-            <li><a href="#abschr-wirkung">8 · Erfolg, Liquidität, stille Reserven</a></li>
+            <li><a href="#abschr-verfahren">5 · Beträge, Liquidationserlös, Methodenwechsel</a></li>
+            <li><a href="#abschr-saetze">6 · Sätze der Steuerverwaltung (angrenzend)</a></li>
+            <li><a href="#abschr-verkauf">7 · Veräusserung: Verkauf und Entsorgung</a></li>
+            <li><a href="#abschr-wirkung">8 · Erfolg, Liquidität, stille Reserven (angrenzend)</a></li>
 
             <li class="grp">Rechnungsabgrenzungen</li>
             <li><a href="#ra-basis">9 · Die Jahresgrenze</a></li>
@@ -362,9 +439,10 @@
             <li class="grp">Zusammenführen</li>
             <li><a href="#abgrenzung">14 · VLL, pRA oder Rückstellung?</a></li>
             <li><a href="#fehler">15 · Typische Fehler</a></li>
-            <li><a href="#uebungen">16 · Übungen mit Lösungen</a></li>
-            <li><a href="#simulation">17 · Prüfungssimulation</a></li>
-            <li><a href="#lastminute">18 · Last-Minute-Repetition</a></li>
+            <li><a href="#training">16 · Interaktives Training</a></li>
+            <li><a href="#uebungen">17 · Übungen mit Lösungen</a></li>
+            <li><a href="#simulation">18 · Prüfungssimulation</a></li>
+            <li><a href="#lastminute">19 · Last-Minute-Repetition</a></li>
           </ul>
         </nav>
         <p class="sidebar-note">
@@ -382,12 +460,13 @@
             <p class="lede">
               Die drei Themen des Rechnungsabschlusses in einer Prüfung. Diese Seite
               führt sie von der Grundidee bis zur Prüfungsaufgabe durch: vollständige
-              Theorie, durchgerechnete Beispiele, die typischen Fallen der Lehrperson
-              und 23 Aufgaben mit ausführlichen Lösungen.
+              Theorie, durchgerechnete Beispiele, die typischen Fallen der Lehrperson,
+              25 Aufgaben mit ausführlichen Lösungen und einem interaktiven Trainer.
             </p>
             <div class="facts">
               <span class="fact"><b>13</b> Lernziele</span>
-              <span class="fact"><b>23</b> Aufgaben mit Lösung</span>
+              <span class="fact"><b>25</b> Aufgaben mit Lösung</span>
+              <span class="fact"><b>Interaktiv</b> Rechnen, Buchen, Erkennen</span>
               <span class="fact"><b>Level 1–5</b> inkl. Prüfungssimulation</span>
               <span class="fact">Quellen: <b>Handouts, Merkblatt ESTV, QV-Aufgaben</b></span>
             </div>
@@ -465,32 +544,45 @@
 
             <h3>Die Lernziele dieser Prüfung</h3>
             <p>
-              Die Handouts nennen für Rechnungsabgrenzungen und Rückstellungen eigene
-              Lernziele; für die Abschreibungen ergeben sie sich aus dem Theorie-Handout
-              und den QV-Aufgaben. Zusammengefasst:
+              Grundlage ist das Lernziel-Blatt der Lehrperson zur 2. FRW-Prüfung
+              (4. Dezember 2026): Abschreibungen (Kapitel 10) sowie
+              Rechnungsabgrenzungen inkl. Rückstellungen (Kapitel 11). Die Tabelle
+              zeigt, wo jedes Lernziel auf dieser Seite behandelt wird.
             </p>
             <div class="tw">
               <table>
-                <caption>Lernziele L1–L13 und wo sie auf dieser Seite behandelt werden</caption>
+                <caption>Lernziele L1–L13 (Wortlaut des Lernziel-Blatts) und ihr Abschnitt</caption>
                 <thead>
                   <tr><th style="width:52px">Nr.</th><th>Sie können …</th><th style="width:128px">Abschnitt</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>L1</td><td>die Abschreibung als Anwendung der Erfolgsregel erklären und den Buchwert bestimmen</td><td>3</td></tr>
-                  <tr><td>L2</td><td>eine Abschreibung direkt und indirekt verbuchen und den Unterschied erklären</td><td>4</td></tr>
-                  <tr><td>L3</td><td>den Abschreibungsbetrag linear und degressiv ermitteln, inkl. Abschreibungssatz und Restwert</td><td>5</td></tr>
-                  <tr><td>L4</td><td>die Sätze der Eidgenössischen Steuerverwaltung richtig anwenden (Buchwert vs. Anschaffungswert)</td><td>6</td></tr>
-                  <tr><td>L5</td><td>den Verkauf von Anlagevermögen zum, über und unter Buchwert verbuchen</td><td>7</td></tr>
-                  <tr><td>L6</td><td>die Auswirkung von Abschreibungen auf Erfolg, Liquidität und stille Reserven beurteilen</td><td>8</td></tr>
-                  <tr><td>L7</td><td>aktive Rechnungsabgrenzungen korrekt verbuchen</td><td>9, 10</td></tr>
-                  <tr><td>L8</td><td>passive Rechnungsabgrenzungen korrekt verbuchen</td><td>9, 10</td></tr>
-                  <tr><td>L9</td><td>die Rückbuchungen am 01.01. korrekt tätigen</td><td>11</td></tr>
-                  <tr><td>L10</td><td>den Grund der Berichtigung bezeichnen: Leistungsguthaben, Geldguthaben, Leistungsschuld, Geldschuld</td><td>10</td></tr>
-                  <tr><td>L11</td><td>die Bildung von Rückstellungen korrekt verbuchen</td><td>13</td></tr>
-                  <tr><td>L12</td><td>die Verwendung und die Auflösung von Rückstellungen korrekt verbuchen</td><td>13</td></tr>
-                  <tr><td>L13</td><td>VLL, passive Rechnungsabgrenzungen und Rückstellungen in eigenen Worten unterscheiden</td><td>14</td></tr>
+                  <tr><td colspan="3"><strong>Abschreibungen (Kapitel 10)</strong></td></tr>
+                  <tr><td>L1</td><td>bei der Verbuchung der Abschreibungen die <strong>direkte und indirekte</strong> (WB-Konto) Abschreibungsmethode <strong>anwenden</strong></td><td>3, 4</td></tr>
+                  <tr><td>L2</td><td>die Abschreibungsbeträge und die Buchwerte <strong>linear und degressiv berechnen</strong></td><td>5</td></tr>
+                  <tr><td>L3</td><td><strong>den Wechsel der Abschreibungsmethoden</strong> buchhalterisch <strong>korrekt vornehmen</strong></td><td>5</td></tr>
+                  <tr><td>L4</td><td>den Abschreibungsbetrag berechnen, wenn ein <strong>Liquidationserlös</strong> gegeben ist</td><td>5</td></tr>
+                  <tr><td>L5</td><td>einen <strong>Veräusserungsgewinn oder -verlust</strong> verbuchen (beim Verkauf oder bei der Entsorgung)</td><td>7</td></tr>
+                  <tr><td colspan="3"><strong>Rechnungsabgrenzungen (Kapitel 11)</strong></td></tr>
+                  <tr><td>L6</td><td><strong>Aktive Rechnungsabgrenzungen</strong> korrekt verbuchen</td><td>9, 10</td></tr>
+                  <tr><td>L7</td><td><strong>Passive Rechnungsabgrenzungen</strong> korrekt verbuchen</td><td>9, 10</td></tr>
+                  <tr><td>L8</td><td>Die <strong>Rückbuchungen</strong> korrekt tätigen</td><td>11</td></tr>
+                  <tr><td>L9</td><td>den richtigen Grund der Berichtigung (Leistungsguthaben, Geldguthaben, Leistungsschuld, Geldschuld) bezeichnen</td><td>10</td></tr>
+                  <tr><td colspan="3"><strong>Rückstellungen (Kapitel 11)</strong></td></tr>
+                  <tr><td>L10</td><td>die <strong>Bildung</strong> der Rückstellungen korrekt verbuchen</td><td>12, 13</td></tr>
+                  <tr><td>L11</td><td>die <strong>Auflösung</strong> der Rückstellungen, im gleichen und nicht im gleichen Jahr wie die Bildung, korrekt verbuchen</td><td>13</td></tr>
+                  <tr><td>L12</td><td>die <strong>Verwendung</strong> der Rückstellungen korrekt verbuchen</td><td>13</td></tr>
+                  <tr><td>L13</td><td>die Unterscheidungsmerkmale zwischen VLL, passiven Rechnungsabgrenzungen und Rückstellungen in eigenen Worten wiedergeben</td><td>14</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="box tip">
+              <span class="lab">Angrenzend, nicht im Lernziel-Blatt</span>
+              <p>
+                Die Abschnitte 6 (Sätze der Steuerverwaltung) und 8 (Erfolg, Liquidität,
+                stille Reserven) stehen <strong>nicht</strong> auf dem Lernziel-Blatt.
+                Sie bleiben als Hintergrund und für QV-Aufgaben erhalten; für diese
+                Prüfung haben die Abschnitte 3 bis 5 und 7 Vorrang.
+              </p>
             </div>
           </section>
 
@@ -510,6 +602,9 @@
                   <li>Buchwert indirekt = Aktivkonto − Wertberichtigung</li>
                   <li>Linear rechnet vom <strong>Anschaffungswert</strong>, degressiv vom <strong>Buchwert</strong>.</li>
                   <li>Rückstellung bilden: <code>Aufwand / Rückstellungen</code></li>
+                  <li>Linear mit Liquidationserlös: <strong>(AK − Liquidationserlös) ÷ Nutzungsdauer</strong></li>
+                  <li>Methodenwechsel: neu rechnen ab dem <strong>Buchwert</strong> über die <strong>Restnutzungsdauer</strong>, nichts rückwirkend.</li>
+                  <li>Verkauf über Buchwert = Veräusserungsgewinn, unter Buchwert = Veräusserungsverlust.</li>
                 </ul>
               </div>
               <div class="card">
@@ -526,7 +621,7 @@
 
             <div class="grid2">
               <div class="box tip">
-                <span class="lab">Dürfen Sie nachschlagen</span>
+                <span class="lab">Dürfen Sie nachschlagen (angrenzend)</span>
                 <p>
                   Die Prozentsätze der Eidgenössischen Steuerverwaltung werden in QV-Aufgaben
                   als Auszug mitgeliefert. Lernen Sie <strong>nicht</strong> die Tabelle
@@ -541,6 +636,7 @@
                   <li>Degressiv vom Anschaffungswert statt vom Buchwert gerechnet.</li>
                   <li>Beim Verkauf die Auflösung der Wertberichtigung vergessen.</li>
                   <li>Auflösung einer Rückstellung über den a. o. Ertrag gebucht, obwohl sie im gleichen Jahr erfolgte.</li>
+                  <li>Beim Methodenwechsel mit dem Anschaffungswert oder der Gesamtnutzungsdauer weitergerechnet.</li>
                   <li>Die Anzahl Monate beim Marchzins falsch abgezählt.</li>
                 </ol>
               </div>
@@ -550,7 +646,7 @@
           <!-- ============ 3 ============ -->
           <section id="abschr-basis">
             <h2><span class="num">03</span>Abschreibungen: Grundidee und Erfolgsregel</h2>
-            <p class="sub">Lernziel L1 — warum eine Abschreibung überhaupt ein Aufwand ist.</p>
+            <p class="sub">Grundlage für L1 — warum eine Abschreibung überhaupt ein Aufwand ist.</p>
 
             <p>
               Ein Unternehmen kauft ein Fahrzeug für CHF 40'000. Im Moment des Kaufs ist
@@ -616,7 +712,7 @@
           <!-- ============ 4 ============ -->
           <section id="abschr-methode">
             <h2><span class="num">04</span>Direkt oder indirekt verbuchen</h2>
-            <p class="sub">Lernziel L2 — zwei Darstellungen, ein Ergebnis.</p>
+            <p class="sub">Lernziel L1 — zwei Darstellungen, ein Ergebnis.</p>
 
             <h3>Die direkte Abschreibung</h3>
             <p>
@@ -729,8 +825,8 @@
 
           <!-- ============ 5 ============ -->
           <section id="abschr-verfahren">
-            <h2><span class="num">05</span>Linear oder degressiv: den Betrag ermitteln</h2>
-            <p class="sub">Lernziel L3 — die Rechnung hinter der Abschreibung.</p>
+            <h2><span class="num">05</span>Beträge berechnen, Liquidationserlös, Methodenwechsel</h2>
+            <p class="sub">Lernziele L2, L3 und L4 — Beträge, Liquidationserlös und Methodenwechsel.</p>
 
             <h3>Lineare Abschreibung</h3>
             <p>
@@ -821,12 +917,98 @@
                 <strong>Buchwert = Saldo Aktivkonto − Saldo Wertberichtigung</strong>
               </p>
             </div>
+            <h3>Mit Liquidationserlös rechnen</h3>
+            <p>
+              Der <strong>Liquidationserlös</strong> ist der Betrag, den man am Ende der
+              Nutzungsdauer beim Verkauf oder bei der Verwertung der Anlage noch erwartet.
+              Er ist derselbe Gedanke wie der oben genannte Restwert: Nur der Teil der
+              Anschaffungskosten, der <em>verbraucht</em> wird, darf abgeschrieben werden.
+              Der Liquidationserlös bleibt als Buchwert am Ende der Nutzungsdauer stehen.
+            </p>
+            <div class="formel">
+              <b>Linear mit Liquidationserlös</b>
+              <span class="f">jährlicher Abschreibungsbetrag = (Anschaffungskosten − Liquidationserlös) ÷ Nutzungsdauer</span>
+              <b>Buchwert am Ende der Nutzungsdauer</b>
+              <span class="f">= Liquidationserlös</span>
+            </div>
+            <h4>Beispiel: Lieferwagen 60'000, Nutzungsdauer 5 Jahre, Liquidationserlös 5'000</h4>
+            <p>(60'000 − 5'000) ÷ 5 = <strong>11'000 pro Jahr</strong>. Nach 5 Jahren steht der Buchwert bei 60'000 − 5 × 11'000 = <strong>5'000</strong>.</p>
+            <div class="box tip">
+              <span class="lab">Degressiv mit Liquidationserlös</span>
+              <p>
+                Der Satz wird weiterhin auf den <strong>Buchwert</strong> gerechnet. Der
+                Liquidationserlös setzt die Untergrenze: Im letzten Nutzungsjahr wird nur
+                noch bis zu diesem Betrag abgeschrieben, also
+                <strong>Buchwert − Liquidationserlös</strong>.
+              </p>
+            </div>
+            <div class="box merke">
+              <span class="lab">Signalwörter</span>
+              <p>
+                „Liquidationserlös“, „Restwert“, „Verwertungserlös“ oder „am Ende noch
+                CHF … wert“ heissen alle: <strong>zuerst abziehen, dann verteilen</strong>.
+                Der Liquidationserlös ist ausserdem die Vergleichsgrösse für Lernziel L5:
+                Wird die Anlage später für mehr verkauft, entsteht ein Veräusserungsgewinn,
+                für weniger ein Veräusserungsverlust.
+              </p>
+            </div>
+
+            <h3>Die Abschreibungsmethode wechseln</h3>
+            <p>
+              Ein Unternehmen darf die Methode während der Nutzung ändern, zum Beispiel
+              von degressiv auf linear, wenn die hohen Anfangsabschreibungen genug
+              Wertverlust erfasst haben. Der <strong>Buchungssatz bleibt gleich</strong>
+              (<code>Abschreibungen / Aktivkonto</code> bzw. <code>/ WB Aktivkonto</code>).
+              Nur der <strong>Betrag</strong> wird ab dem Wechsel anders berechnet.
+            </p>
+            <div class="card">
+              <ol style="margin-bottom:0">
+                <li><strong>Nichts rückwirkend ändern.</strong> Die bisherigen Abschreibungen bleiben unverändert verbucht.</li>
+                <li><strong>Buchwert zum Wechselzeitpunkt bestimmen</strong> (bei indirekter Methode: Aktivkonto − WB).</li>
+                <li><strong>Restnutzungsdauer</strong> bestimmen: Gesamtnutzungsdauer − bereits abgeschriebene Jahre.</li>
+                <li><strong>Neu rechnen:</strong>
+                  <ul>
+                    <li>auf linear: (Buchwert − Liquidationserlös) ÷ Restnutzungsdauer</li>
+                    <li>auf degressiv: neuer Satz × aktueller Buchwert</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+            <h4>Beispiel: Maschine 80'000, degressiv 25 %, nach 2 Jahren Wechsel auf linear</h4>
+            <p>
+              Gesamtnutzungsdauer 6 Jahre, Liquidationserlös 5'000, indirekte Methode.
+            </p>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Jahr</th><th>Methode</th><th class="n">Buchwert Anfang</th><th class="n">Abschreibung</th><th class="n">Buchwert Ende</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>degressiv 25 %</td><td class="n">80'000</td><td class="n">20'000</td><td class="n">60'000</td></tr>
+                  <tr><td>2</td><td>degressiv 25 %</td><td class="n">60'000</td><td class="n">15'000</td><td class="n">45'000</td></tr>
+                  <tr><td>3</td><td>linear (Wechsel)</td><td class="n">45'000</td><td class="n">10'000</td><td class="n">35'000</td></tr>
+                  <tr><td>4–6</td><td>linear</td><td class="n">35'000 …</td><td class="n">je 10'000</td><td class="n">5'000 am Ende von Jahr 6</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Restnutzungsdauer = 6 − 2 = 4 Jahre; (45'000 − 5'000) ÷ 4 = <strong>10'000 pro Jahr</strong>.
+              Buchungssatz in Jahr 3: <code>Abschreibungen / WB Maschinen 10'000</code>.
+              Ende Jahr 3 steht das Aktivkonto bei 80'000, die WB bei 45'000, der Buchwert bei 35'000.
+            </p>
+            <div class="box warn">
+              <span class="lab">Typische Fehler beim Wechsel</span>
+              <ul style="margin-bottom:0">
+                <li>Linear weiter vom <strong>Anschaffungswert</strong> gerechnet, statt vom Buchwert zum Wechselzeitpunkt.</li>
+                <li>Durch die <strong>Gesamt</strong>nutzungsdauer geteilt statt durch die Restnutzungsdauer.</li>
+                <li>Bisherige Abschreibungen rückwirkend korrigiert (es gibt keine Korrekturbuchung).</li>
+                <li>Den Liquidationserlös vergessen abzuziehen.</li>
+              </ul>
+            </div>
           </section>
 
           <!-- ============ 6 ============ -->
           <section id="abschr-saetze">
             <h2><span class="num">06</span>Die Sätze der Eidgenössischen Steuerverwaltung</h2>
-            <p class="sub">Lernziel L4 — das Merkblatt A/1995 richtig lesen.</p>
+            <p class="sub">Angrenzend (nicht im Lernziel-Blatt) — das Merkblatt A/1995 richtig lesen.</p>
 
             <p>
               Für die direkte Bundessteuer gibt die Eidgenössische Steuerverwaltung
@@ -946,8 +1128,8 @@
 
           <!-- ============ 7 ============ -->
           <section id="abschr-verkauf">
-            <h2><span class="num">07</span>Verkauf von Anlagevermögen</h2>
-            <p class="sub">Lernziel L5 — zum, über und unter Buchwert.</p>
+            <h2><span class="num">07</span>Veräusserung von Anlagevermögen: Gewinn und Verlust</h2>
+            <p class="sub">Lernziel L5 — Veräusserungsgewinn und -verlust beim Verkauf und bei der Entsorgung.</p>
 
             <p>
               Beim Verkauf einer Anlage arbeiten Sie immer die gleiche Reihenfolge ab.
@@ -974,6 +1156,18 @@
                 bliebe in der Bilanz eine Minusposition zu einem Vermögen stehen, das es
                 gar nicht mehr gibt. Bei der <strong>direkten</strong> Methode entfällt
                 dieser Schritt, weil es kein WB-Konto gibt.
+              </p>
+            </div>
+
+            <div class="box merke">
+              <span class="lab">Veräusserungsgewinn und Veräusserungsverlust</span>
+              <p>
+                Der Vergleich <strong>Verkaufspreis ↔ Buchwert</strong> entscheidet:
+                Verkaufspreis <strong>über</strong> Buchwert = <strong>Veräusserungsgewinn</strong>
+                (Ertrag, Haben), Verkaufspreis <strong>unter</strong> Buchwert =
+                <strong>Veräusserungsverlust</strong> (Aufwand, Soll). Bei der
+                <strong>Entsorgung</strong> ist der Erlös 0, der ganze Buchwert ist
+                der Verlust (siehe Sonderfall unten).
               </p>
             </div>
 
@@ -1075,7 +1269,7 @@
           <!-- ============ 8 ============ -->
           <section id="abschr-wirkung">
             <h2><span class="num">08</span>Erfolg, Liquidität und stille Reserven</h2>
-            <p class="sub">Lernziel L6 — die Beurteilungsfragen der Prüfung.</p>
+            <p class="sub">Angrenzend (nicht im Lernziel-Blatt) — die Beurteilungsfragen der QV-Aufgaben.</p>
 
             <h3>Erfolgswirksam oder liquiditätswirksam?</h3>
             <div class="box merke">
@@ -1172,7 +1366,7 @@
           <!-- ============ 9 ============ -->
           <section id="ra-basis">
             <h2><span class="num">09</span>Rechnungsabgrenzungen: die Jahresgrenze</h2>
-            <p class="sub">Lernziele L7 und L8 — der Entscheidungsweg, der nie versagt.</p>
+            <p class="sub">Lernziele L6 und L7 — der Entscheidungsweg, der nie versagt.</p>
 
             <p>
               Eine Rechnungsabgrenzung ist nötig, wenn <strong>Zahlung und wirtschaftliche
@@ -1255,7 +1449,7 @@
           <!-- ============ 10 ============ -->
           <section id="ra-faelle">
             <h2><span class="num">10</span>Die vier Falltypen</h2>
-            <p class="sub">Lernziel L10 — Leistungsguthaben, Leistungsschuld, Geldguthaben, Geldschuld.</p>
+            <p class="sub">Lernziele L6, L7 und L9 — Leistungsguthaben, Leistungsschuld, Geldguthaben, Geldschuld.</p>
 
             <p>
               Es gibt genau vier Konstellationen. Zwei entstehen, weil <strong>zu früh
@@ -1490,7 +1684,7 @@
           <!-- ============ 11 ============ -->
           <section id="ra-rueckbuchung">
             <h2><span class="num">11</span>Die Rückbuchung am 01.01.</h2>
-            <p class="sub">Lernziel L9 — warum das Abgrenzungskonto wieder verschwindet.</p>
+            <p class="sub">Lernziel L8 — warum das Abgrenzungskonto wieder verschwindet.</p>
 
             <p>
               Die Abgrenzungskonten sind <strong>Hilfskonten</strong>. Sie sollen den Erfolg
@@ -1558,7 +1752,7 @@
           <!-- ============ 12 ============ -->
           <section id="rst-basis">
             <h2><span class="num">12</span>Rückstellungen: Begriff und Voraussetzungen</h2>
-            <p class="sub">Grundlage für die Lernziele L11 bis L13.</p>
+            <p class="sub">Grundlage für die Lernziele L10 bis L13.</p>
 
             <p>
               Eine Rückstellung ist eine <strong>Verpflichtung, die wahrscheinlich ist, deren
@@ -1658,7 +1852,7 @@
           <!-- ============ 13 ============ -->
           <section id="rst-buchungen">
             <h2><span class="num">13</span>Bildung, Verwendung, Auflösung</h2>
-            <p class="sub">Lernziele L11 und L12 — die drei Schritte und ihre Buchungssätze.</p>
+            <p class="sub">Lernziele L10, L11 und L12 — die drei Schritte und ihre Buchungssätze.</p>
 
             <p>
               Der Lebenszyklus einer Rückstellung hat drei Schritte. Schritt 2 teilt sich in
@@ -1970,10 +2164,253 @@
           </section>
 
           <!-- ============ 16 ============ -->
-          <section id="uebungen">
-            <h2><span class="num">16</span>Übungen mit Lösungen</h2>
+          <section id="training">
+            <h2><span class="num">16</span>Interaktives Training</h2>
             <p class="sub">
-              15 Aufgaben von den Grundlagen bis zum Transfer. Lösen Sie jede Aufgabe
+              Direkt hier üben, mit sofortiger Rückmeldung. Die Rechenaufgaben bekommen
+              bei jedem Klick neue Zahlen, so können Sie dasselbe Muster beliebig oft
+              trainieren. Die Fortschrittsanzeige zählt nur in dieser Sitzung.
+            </p>
+
+            <div class="trainer" id="tr-rechnen">
+              <span class="lvl l2">Rechnen</span>
+              <h4>Rechentrainer — Lernziele L2, L3, L4, L5, L11</h4>
+              <div class="tabs" role="group" aria-label="Aufgabentyp">
+                <button class="btn ghost" type="button" data-typ="alle" aria-pressed="true">Gemischt</button>
+                <button class="btn ghost" type="button" data-typ="lin" aria-pressed="false">Linear mit Liquidationserlös</button>
+                <button class="btn ghost" type="button" data-typ="deg" aria-pressed="false">Degressiv</button>
+                <button class="btn ghost" type="button" data-typ="wechsel" aria-pressed="false">Methodenwechsel</button>
+                <button class="btn ghost" type="button" data-typ="verk" aria-pressed="false">Gewinn / Verlust</button>
+                <button class="btn ghost" type="button" data-typ="rst" aria-pressed="false">Rückstellung</button>
+              </div>
+              <p class="score" aria-live="polite">Richtig: 0 von 0</p>
+              <p class="task"></p>
+              <form class="row">
+                <div>
+                  <label for="tr-rechnen-in">Ihre Antwort in CHF</label>
+                  <input type="text" id="tr-rechnen-in" inputmode="decimal" autocomplete="off" />
+                </div>
+                <button class="btn" type="submit">Prüfen</button>
+                <button class="btn ghost" type="button" data-act="neu">Neue Aufgabe</button>
+              </form>
+              <div class="fb" aria-live="polite"></div>
+            </div>
+
+            <div class="trainer" id="tr-buchen">
+              <span class="lvl l1">Buchen</span>
+              <h4>Buchungssatz-Trainer — Lernziele L1, L5, L6 bis L8, L10 bis L12</h4>
+              <p class="score" aria-live="polite">Richtig: 0 von 0</p>
+              <p class="task"></p>
+              <form class="row">
+                <div>
+                  <label for="tr-buchen-s">Soll</label>
+                  <select id="tr-buchen-s"></select>
+                </div>
+                <div>
+                  <label for="tr-buchen-h">Haben</label>
+                  <select id="tr-buchen-h"></select>
+                </div>
+                <button class="btn" type="submit">Prüfen</button>
+                <button class="btn ghost" type="button" data-act="neu">Nächste Aufgabe</button>
+              </form>
+              <div class="fb" aria-live="polite"></div>
+            </div>
+
+            <div class="trainer" id="tr-fall">
+              <span class="lvl l3">Erkennen</span>
+              <h4>Fall-Detektiv — Lernziele L6, L7, L9, L13</h4>
+              <p>Welches Instrument gehört zu diesem Fall? Bei Abgrenzungen zählt auch der richtige Grund der Berichtigung.</p>
+              <p class="score" aria-live="polite">Richtig: 0 von 0</p>
+              <p class="task"></p>
+              <div class="opts"></div>
+              <div class="fb" aria-live="polite"></div>
+              <div class="row"><button class="btn ghost" type="button" data-act="neu">Nächster Fall</button></div>
+            </div>
+
+            <script>
+            (function () {
+              "use strict";
+              function $(el, sel) { return el.querySelector(sel); }
+              function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+              function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+              function fmt(n) {
+                var neg = n < 0, v = Math.round(Math.abs(n)).toString();
+                v = v.replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+                return (neg ? "−" : "") + v;
+              }
+              function parse(t) {
+                t = String(t).replace(/CHF/gi, "").replace(/[\s'’\u2019]/g, "").replace(",", ".").replace("−", "-");
+                if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
+                return parseFloat(t);
+              }
+              function shuffle(a) {
+                a = a.slice();
+                for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+                return a;
+              }
+              function setFb(box, ok, html) { box.className = "fb " + (ok ? "ok" : "bad"); box.innerHTML = html; }
+
+              /* ===== 1. Rechentrainer ===== */
+              var R = {
+                lin: function () {
+                  var nd = pick([4, 5, 6, 8, 10]), jahr = rnd(4, 18) * 500, le = rnd(1, 10) * 1000;
+                  var ak = jahr * nd + le;
+                  return { q: "Eine Anlage kostet CHF " + fmt(ak) + ". Nutzungsdauer " + nd + " Jahre, Liquidationserlös CHF " + fmt(le) + ". Wie hoch ist der jährliche lineare Abschreibungsbetrag?",
+                    a: jahr, w: "(" + fmt(ak) + " − " + fmt(le) + ") ÷ " + nd + " = <strong>" + fmt(jahr) + "</strong>. Der Liquidationserlös wird zuerst abgezogen." };
+                },
+                deg: function () {
+                  var sat = pick([20, 25, 40, 50]), n = pick([2, 3]);
+                  var ak = pick([40, 60, 80, 100, 120, 160]) * 1000, bw = ak, txt = "", i, ab;
+                  for (i = 1; i <= n; i++) { ab = bw * sat / 100; txt += "Jahr " + i + ": " + fmt(bw) + " × " + sat + " % = " + fmt(ab) + " → Buchwert " + fmt(bw - ab) + "<br>"; bw = bw - ab; }
+                  return { q: "Eine Anlage kostet CHF " + fmt(ak) + " und wird degressiv mit " + sat + " % abgeschrieben. Wie hoch ist der Buchwert am Ende von Jahr " + n + "?",
+                    a: bw, w: txt + "Der Satz gilt immer für den <strong>Buchwert am Jahresanfang</strong>, nicht für den Anschaffungswert." };
+                },
+                wechsel: function () {
+                  for (var t = 0; t < 200; t++) {
+                    var sat = pick([20, 25, 30, 40, 50]), ak = pick([40, 60, 80, 100, 120]) * 1000;
+                    var nd = pick([5, 6, 8]), n = 2, le = rnd(0, 6) * 1000;
+                    var bw = ak * Math.pow(1 - sat / 100, n), rest = nd - n, a = (bw - le) / rest;
+                    if (Math.abs(bw - Math.round(bw)) > 1e-6 || Math.abs(a - Math.round(a)) > 1e-6 || a <= 0) continue;
+                    return { q: "Eine Anlage (CHF " + fmt(ak) + ") wird 2 Jahre degressiv mit " + sat + " % abgeschrieben. Danach Wechsel auf linear. Gesamtnutzungsdauer " + nd + " Jahre, Liquidationserlös CHF " + fmt(le) + ". Wie hoch ist die jährliche lineare Abschreibung ab Jahr 3?",
+                      a: a, w: "Buchwert nach 2 Jahren = " + fmt(ak) + " × " + (1 - sat / 100) + " × " + (1 - sat / 100) + " = " + fmt(bw) + ".<br>Restnutzungsdauer = " + nd + " − 2 = " + rest + " Jahre.<br>(" + fmt(bw) + " − " + fmt(le) + ") ÷ " + rest + " = <strong>" + fmt(a) + "</strong>." };
+                  }
+                },
+                verk: function () {
+                  var bw = rnd(5, 40) * 1000, diff = pick([-1, 1]) * rnd(1, 9) * 500, vk = bw + diff;
+                  return { q: "Eine Anlage steht mit einem Buchwert von CHF " + fmt(bw) + " in der Bilanz und wird für CHF " + fmt(vk) + " verkauft. Wie gross ist der Gewinn oder Verlust? Gewinn als positive, Verlust als negative Zahl eingeben (z. B. −1'500).",
+                    a: diff, w: "Verkaufspreis − Buchwert = " + fmt(vk) + " − " + fmt(bw) + " = <strong>" + fmt(diff) + "</strong>. " + (diff > 0 ? "Verkauf über Buchwert: Veräusserungsgewinn (Ertrag)." : "Verkauf unter Buchwert: Veräusserungsverlust (Aufwand).") };
+                },
+                rst: function () {
+                  var bild = rnd(4, 20) * 5000, verw = bild - rnd(1, 3) * 5000 + (Math.random() < 0.3 ? 5000 : 0);
+                  if (verw >= bild) verw = bild - 5000; if (verw < 5000) verw = 5000;
+                  return { q: "Eine Rückstellung wurde mit CHF " + fmt(bild) + " gebildet. Der Fall ist erledigt, bezahlt wurden CHF " + fmt(verw) + ". Welcher Betrag muss aufgelöst werden?",
+                    a: bild - verw, w: "Gebildet − verwendet = " + fmt(bild) + " − " + fmt(verw) + " = <strong>" + fmt(bild - verw) + "</strong>. Buchung: Rückstellungen / Ertrag (Gegenkonto je nach Jahr: gleiches Jahr = Aufwandskonto der Bildung, späteres Jahr = ausserordentlicher Ertrag)." };
+                }
+              };
+              (function () {
+                var root = document.getElementById("tr-rechnen"), typ = "alle", cur, ok = 0, tot = 0, done = false;
+                var task = $(root, ".task"), inp = $(root, "input"), fb = $(root, ".fb"), sc = $(root, ".score");
+                function neu() {
+                  var k = typ === "alle" ? pick(Object.keys(R)) : typ;
+                  cur = R[k](); done = false; task.textContent = cur.q; inp.value = ""; fb.className = "fb"; fb.innerHTML = ""; inp.focus();
+                }
+                $(root, "form").addEventListener("submit", function (e) {
+                  e.preventDefault();
+                  if (done) { neu(); return; }
+                  var v = parse(inp.value);
+                  if (isNaN(v)) { setFb(fb, false, "<p>Bitte eine Zahl eingeben.</p>"); return; }
+                  done = true; tot++;
+                  var good = Math.abs(v - cur.a) <= 1;
+                  if (good) ok++;
+                  sc.textContent = "Richtig: " + ok + " von " + tot;
+                  setFb(fb, good, "<p><strong>" + (good ? "Richtig." : "Nicht ganz. Richtig wäre " + fmt(cur.a) + ".") + "</strong></p><p>" + cur.w + "</p>");
+                });
+                $(root, '[data-act="neu"]').addEventListener("click", neu);
+                Array.prototype.forEach.call(root.querySelectorAll("[data-typ]"), function (b) {
+                  b.addEventListener("click", function () {
+                    typ = b.getAttribute("data-typ");
+                    Array.prototype.forEach.call(root.querySelectorAll("[data-typ]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+                    neu();
+                  });
+                });
+                neu(); inp.blur();
+              })();
+
+              /* ===== 2. Buchungssatz-Trainer ===== */
+              var K = ["Abschreibungen", "Maschinen", "WB Maschinen", "Fahrzeuge", "WB Fahrzeuge", "Bank", "Aktive Rechnungsabgrenzung (aRA)", "Passive Rechnungsabgrenzung (pRA)", "Raumaufwand", "Verwaltungsaufwand", "Dienstleistungsertrag", "Liegenschaftsertrag", "Rückstellungen", "Sonstiger Betriebsaufwand", "Ausserordentlicher Aufwand", "Ausserordentlicher Ertrag"];
+              var B = [
+                ["Eine Maschine wird <strong>direkt</strong> abgeschrieben.", "Abschreibungen", "Maschinen", "Direkt: Der Betrag geht ohne Umweg vom Aktivkonto weg."],
+                ["Ein Fahrzeug wird <strong>indirekt</strong> abgeschrieben.", "Abschreibungen", "WB Fahrzeuge", "Indirekt: Das Aktivkonto bleibt unverändert, die Wertberichtigung nimmt zu (Haben)."],
+                ["31.12.: Die Miete für Januar wurde im Dezember bezahlt und als Aufwand erfasst. Abgrenzung.", "Aktive Rechnungsabgrenzung (aRA)", "Raumaufwand", "Aufwand zu gross (Leistungsguthaben). aRA steht am 31.12. im Soll."],
+                ["31.12.: Eine Beratung wurde im Dezember erbracht, die Rechnung folgt im Januar. Abgrenzung.", "Aktive Rechnungsabgrenzung (aRA)", "Dienstleistungsertrag", "Ertrag zu klein (Geldguthaben). aRA im Soll."],
+                ["31.12.: Die Telefonrechnung für das 4. Quartal trifft erst im Januar ein. Abgrenzung.", "Verwaltungsaufwand", "Passive Rechnungsabgrenzung (pRA)", "Aufwand zu klein (Geldschuld). pRA steht am 31.12. im Haben."],
+                ["31.12.: Ein Mieter hat im Dezember die Miete für das 1. Quartal des Folgejahres bezahlt, sie wurde als Ertrag erfasst. Abgrenzung.", "Liegenschaftsertrag", "Passive Rechnungsabgrenzung (pRA)", "Ertrag zu gross (Leistungsschuld). pRA im Haben."],
+                ["01.01.: Rückbuchung der aRA für die Januarmiete.", "Raumaufwand", "Aktive Rechnungsabgrenzung (aRA)", "Rückbuchung = Abschlusssatz gespiegelt. Der Aufwand fällt jetzt im richtigen Jahr an."],
+                ["01.01.: Rückbuchung der pRA für die Telefonrechnung.", "Passive Rechnungsabgrenzung (pRA)", "Verwaltungsaufwand", "Gespiegelt zum Abschlusssatz. Die Rechnung kann nun normal verbucht werden."],
+                ["Es wird eine Garantierückstellung für den normalen Betrieb gebildet.", "Sonstiger Betriebsaufwand", "Rückstellungen", "Bildung belastet den Erfolg (Aufwand, Soll) und erhöht das Fremdkapital (Haben)."],
+                ["Für einen laufenden Prozess wird eine Rückstellung gebildet.", "Ausserordentlicher Aufwand", "Rückstellungen", "Ein Prozess gehört nicht zum gewöhnlichen Betrieb, deshalb ausserordentlich."],
+                ["Die Rückstellung wird verwendet: Der Betrag wird über die Bank bezahlt.", "Rückstellungen", "Bank", "Verwendung: nur Bilanz, erfolgsneutral. Die Rückstellung wird verbraucht."],
+                ["Eine Rückstellung wird <strong>in einem späteren Jahr</strong> als nicht mehr nötig aufgelöst.", "Rückstellungen", "Ausserordentlicher Ertrag", "Nicht im gleichen Jahr wie die Bildung: über den ausserordentlichen Ertrag."],
+                ["Eine Rückstellung wird <strong>im gleichen Jahr</strong> aufgelöst, in dem sie über «Sonstiger Betriebsaufwand» gebildet wurde.", "Rückstellungen", "Sonstiger Betriebsaufwand", "Gleiches Jahr: Die Bildung wird einfach rückgängig gemacht, über das ursprüngliche Aufwandskonto."],
+                ["Verkauf einer indirekt abgeschriebenen Maschine, <strong>Schritt 1</strong>: Wertberichtigung auflösen.", "WB Maschinen", "Maschinen", "Danach steht auf dem Aktivkonto genau der Buchwert."],
+                ["Verkauf über Buchwert: Der <strong>Gewinn</strong> von 2'000 wird verbucht (Erlös über die Bank).", "Bank", "Ausserordentlicher Ertrag", "Veräusserungsgewinn = Ertrag, steht im Haben."],
+                ["Verkauf unter Buchwert: Der <strong>Verlust</strong> von 1'000 wird verbucht.", "Ausserordentlicher Aufwand", "Fahrzeuge", "Veräusserungsverlust = Aufwand im Soll. Das Aktivkonto wird ausgebucht."]
+              ];
+              (function () {
+                var root = document.getElementById("tr-buchen"), ok = 0, tot = 0, done = false, idx = -1, queue = [];
+                var task = $(root, ".task"), ss = $(root, "#tr-buchen-s"), sh = $(root, "#tr-buchen-h"), fb = $(root, ".fb"), sc = $(root, ".score");
+                [ss, sh].forEach(function (sel) {
+                  sel.innerHTML = '<option value="">– Konto wählen –</option>' + K.map(function (k) { return "<option>" + k + "</option>"; }).join("");
+                });
+                function neu() {
+                  if (!queue.length) queue = shuffle(B.map(function (_, i) { return i; }));
+                  idx = queue.pop(); done = false;
+                  task.innerHTML = B[idx][0]; ss.value = ""; sh.value = ""; fb.className = "fb"; fb.innerHTML = "";
+                }
+                $(root, "form").addEventListener("submit", function (e) {
+                  e.preventDefault();
+                  if (done) return;
+                  if (!ss.value || !sh.value) { setFb(fb, false, "<p>Bitte Soll und Haben wählen.</p>"); return; }
+                  var b = B[idx], good = ss.value === b[1] && sh.value === b[2];
+                  done = true; tot++; if (good) ok++;
+                  sc.textContent = "Richtig: " + ok + " von " + tot;
+                  setFb(fb, good, "<p><strong>" + (good ? "Richtig." : "Nicht ganz.") + "</strong> Lösung: <code>" + b[1] + " / " + b[2] + "</code></p><p>" + b[3] + "</p>");
+                });
+                $(root, '[data-act="neu"]').addEventListener("click", neu);
+                neu();
+              })();
+
+              /* ===== 3. Fall-Detektiv ===== */
+              var O = ["aRA – Leistungsguthaben", "aRA – Geldguthaben", "pRA – Leistungsschuld", "pRA – Geldschuld", "Rückstellung", "VLL (normale Rechnung)", "Keine Buchung"];
+              var F = [
+                ["Im Dezember wurde die Versicherungsprämie für Januar bis Juni des nächsten Jahres bezahlt und als Aufwand gebucht.", 0, "Wir haben bezahlt, aber die Leistung (Versicherungsschutz) kommt erst. Aufwand zu gross → aRA."],
+                ["Eine Beratung wurde im Dezember erbracht. Die Rechnung wird erst im Januar gestellt.", 1, "Wir haben geleistet, aber noch kein Geld bekommen: Geldguthaben. Ertrag zu klein → aRA."],
+                ["Die Zinsen für das zweite Halbjahr eines Darlehens werden erst im Januar bezahlt. Betrag genau bekannt.", 3, "Wir haben die Leistung (Kapital) genutzt, aber noch nicht bezahlt: Geldschuld. Aufwand zu klein → pRA."],
+                ["Ein Mieter hat im Dezember die Miete für das erste Quartal des Folgejahres bezahlt. Sie wurde als Ertrag gebucht.", 2, "Wir haben Geld bekommen, aber noch nicht geleistet: Leistungsschuld. Ertrag zu gross → pRA."],
+                ["Ein Lieferant hat am 28.12. Ware geliefert und eine Rechnung mit Zahlungsfrist 30 Tage geschickt. Sie wurde noch nicht bezahlt.", 5, "Rechnung liegt vor, Betrag und Fälligkeit sind sicher und bereits verbucht: normale Verbindlichkeit (VLL). Keine Abgrenzung."],
+                ["Gegen die Firma läuft ein Prozess. Ein Verlust ist wahrscheinlich, die Höhe wird auf 60'000 geschätzt.", 4, "Unsicher in Höhe und Fälligkeit, aber wahrscheinlich und schätzbar: Rückstellung."],
+                ["Aus dem Verkauf von Geräten dürften im nächsten Jahr Garantiearbeiten anfallen. Man rechnet nach Erfahrung mit rund 3 % des Umsatzes.", 4, "Risiko aus diesem Jahr, Mittelabfluss wahrscheinlich, Höhe geschätzt: Rückstellung."],
+                ["Es wurden Gutscheine verkauft. Bis zum 31.12. wurde ein Teil davon noch nicht eingelöst.", 2, "Wir haben das Geld, die Leistung steht noch aus: Leistungsschuld → pRA."],
+                ["Die Bankzinsen auf dem Sparkonto bis zum 31.12. werden erst im März gutgeschrieben. Betrag berechenbar.", 1, "Wir haben die Leistung erbracht (Geld zur Verfügung gestellt), das Geld kommt später: Geldguthaben → aRA."],
+                ["Ein Kunde hat gedroht, vielleicht zu klagen. Es gibt keine konkreten Anzeichen und keine Schätzung.", 6, "Eine blosse Möglichkeit ohne Wahrscheinlichkeit und Schätzung erfüllt die Voraussetzungen nicht: keine Rückstellung, keine Buchung."],
+                ["Die Stromrechnung für November und Dezember trifft im Januar ein. Der Betrag ist nach den Zählerständen genau bekannt.", 3, "Der Strom wurde bezogen, bezahlt wird später: Geldschuld. Sichere Höhe, deshalb pRA statt Rückstellung."],
+                ["Für die Werbekampagne des nächsten Jahres wurde im Dezember eine Anzahlung geleistet und als Aufwand gebucht.", 0, "Bezahlt für eine Leistung, die erst im nächsten Jahr kommt: Leistungsguthaben → aRA."]
+              ];
+              (function () {
+                var root = document.getElementById("tr-fall"), ok = 0, tot = 0, idx = -1, queue = [], done = false;
+                var task = $(root, ".task"), opts = $(root, ".opts"), fb = $(root, ".fb"), sc = $(root, ".score");
+                function neu() {
+                  if (!queue.length) queue = shuffle(F.map(function (_, i) { return i; }));
+                  idx = queue.pop(); done = false; task.textContent = F[idx][0]; fb.className = "fb"; fb.innerHTML = "";
+                  opts.innerHTML = "";
+                  O.forEach(function (o, i) {
+                    var b = document.createElement("button");
+                    b.type = "button"; b.className = "opt"; b.textContent = o;
+                    b.addEventListener("click", function () {
+                      if (done) return; done = true; tot++;
+                      var good = i === F[idx][1]; if (good) ok++;
+                      sc.textContent = "Richtig: " + ok + " von " + tot;
+                      Array.prototype.forEach.call(opts.children, function (c, j) {
+                        c.disabled = true;
+                        if (j === F[idx][1]) c.classList.add("ok"); else if (j === i) c.classList.add("bad");
+                      });
+                      setFb(fb, good, "<p><strong>" + (good ? "Richtig." : "Nicht ganz: " + O[F[idx][1]] + ".") + "</strong></p><p>" + F[idx][2] + "</p>");
+                    });
+                    opts.appendChild(b);
+                  });
+                }
+                $(root, '[data-act="neu"]').addEventListener("click", neu);
+                neu();
+              })();
+            })();
+            </script>
+          </section>
+
+          <!-- ============ 17 ============ -->
+          <section id="uebungen">
+            <h2><span class="num">17</span>Übungen mit Lösungen</h2>
+            <p class="sub">
+              17 Aufgaben von den Grundlagen bis zum Transfer. Lösen Sie jede Aufgabe
               zuerst selbst auf Papier und klappen Sie die Lösung erst danach auf —
               Erkennen ist beim Abschluss schwieriger als Rechnen.
             </p>
@@ -2261,11 +2698,57 @@
               </details>
             </div>
 
+            <div class="ue">
+              <span class="lvl l2">Level 2</span>
+              <h4>Übung 9 — Liquidationserlös und Veräusserung</h4>
+              <p>
+                Ein Lieferwagen kostet CHF 52'000. Die Nutzungsdauer beträgt 5 Jahre, der
+                Liquidationserlös wird auf CHF 7'000 geschätzt. Es wird linear und indirekt
+                (Konto WB Fahrzeuge) abgeschrieben.
+              </p>
+              <ol type="a">
+                <li>Wie hoch ist der jährliche Abschreibungsbetrag?</li>
+                <li>Wie hoch ist der Buchwert nach 3 Jahren?</li>
+                <li>Der Lieferwagen wird nach der Abschreibung von Jahr 3 für CHF 27'000 über die Bank verkauft. Buchen Sie.</li>
+                <li>Wie lautet die Buchung, wenn der Verkaufspreis nur CHF 22'000 beträgt?</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>„Liquidationserlös“ heisst: zuerst abziehen, dann verteilen. Beim Verkauf zählt der Vergleich Verkaufspreis gegen Buchwert.</p>
+                  <p class="step">Lösungsweg</p>
+                  <ol type="a">
+                    <li>(52'000 − 7'000) ÷ 5 = <strong>9'000</strong> pro Jahr</li>
+                    <li>52'000 − 3 × 9'000 = <strong>25'000</strong> (WB-Saldo 27'000)</li>
+                    <li>Verkauf 27'000 &gt; Buchwert 25'000, Veräusserungsgewinn 2'000:
+                      <div class="bs"><div class="tw"><table>
+                        <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                        <tbody>
+                          <tr><td class="s">WB Fahrzeuge</td><td class="h">Fahrzeuge</td><td class="n">27'000</td></tr>
+                          <tr><td class="s">Bank</td><td class="h">Fahrzeuge</td><td class="n">25'000</td></tr>
+                          <tr><td class="s">Bank</td><td class="h">Ausserordentlicher Ertrag (8510)</td><td class="n">2'000</td></tr>
+                        </tbody></table></div></div></li>
+                    <li>Verkauf 22'000 &lt; Buchwert 25'000, Veräusserungsverlust 3'000:
+                      <div class="bs"><div class="tw"><table>
+                        <thead><tr><th>Soll</th><th>Haben</th><th class="n">Betrag</th></tr></thead>
+                        <tbody>
+                          <tr><td class="s">WB Fahrzeuge</td><td class="h">Fahrzeuge</td><td class="n">27'000</td></tr>
+                          <tr><td class="s">Bank</td><td class="h">Fahrzeuge</td><td class="n">22'000</td></tr>
+                          <tr><td class="s">Ausserordentlicher Aufwand (8500)</td><td class="h">Fahrzeuge</td><td class="n">3'000</td></tr>
+                        </tbody></table></div></div></li>
+                  </ol>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">Die Wertberichtigung nicht aufzulösen oder den Liquidationserlös (7'000) mit dem Buchwert zu verwechseln. Der Liquidationserlös ist nur die Schätzung vom Kauf; verglichen wird mit dem tatsächlichen Buchwert.</p>
+                </div>
+              </details>
+            </div>
+
             <h3>Level 3 — Schwierige Anwendung</h3>
 
             <div class="ue">
               <span class="lvl l3">Level 3</span>
-              <h4>Übung 9 — Buchwert aus Soll- und Habenbeträgen ermitteln</h4>
+              <h4>Übung 10 — Buchwert aus Soll- und Habenbeträgen ermitteln</h4>
               <p>
                 Die Konten „Mobiliar und Einrichtungen“ und „WB Mobiliar und Einrichtungen“
                 weisen am 31.12. vor der jährlichen Abschreibung folgende Beträge auf:
@@ -2313,7 +2796,7 @@
 
             <div class="ue">
               <span class="lvl l3">Level 3</span>
-              <h4>Übung 10 — Rückstellung über drei Jahre</h4>
+              <h4>Übung 11 — Rückstellung über drei Jahre</h4>
               <p>
                 Im Jahr 2024 wird gegen ein Unternehmen eine Schadenersatzklage eingereicht.
                 Der Anwalt schätzt das Risiko auf CHF 120'000; es handelt sich um ein
@@ -2349,7 +2832,7 @@
 
             <div class="ue">
               <span class="lvl l3">Level 3</span>
-              <h4>Übung 11 — Zwei Darlehen, zwei Richtungen</h4>
+              <h4>Übung 12 — Zwei Darlehen, zwei Richtungen</h4>
               <p>Beide Fälle betreffen den Abschluss per 31.12.2025.</p>
               <ol type="a">
                 <li>
@@ -2405,7 +2888,7 @@
 
             <div class="ue">
               <span class="lvl l3">Level 3</span>
-              <h4>Übung 12 — Verkauf über Buchwert bei indirekter Abschreibung</h4>
+              <h4>Übung 13 — Verkauf über Buchwert bei indirekter Abschreibung</h4>
               <p>
                 Ein Lieferwagen wurde für CHF 56'000 angeschafft. Am 1. Januar beträgt der
                 Saldo des Kontos WB Fahrzeuge CHF 41'000. Im laufenden Jahr wird der
@@ -2444,11 +2927,44 @@
               </details>
             </div>
 
+            <div class="ue">
+              <span class="lvl l3">Level 3</span>
+              <h4>Übung 14 — Wechsel von degressiv auf linear</h4>
+              <p>
+                Eine Maschine wird für CHF 80'000 gekauft und indirekt (WB Maschinen)
+                abgeschrieben: in den ersten 2 Jahren degressiv mit 25 %. Ab Jahr 3 wird auf
+                die lineare Methode gewechselt. Die Gesamtnutzungsdauer beträgt 6 Jahre, der
+                Liquidationserlös CHF 5'000.
+              </p>
+              <ol type="a">
+                <li>Berechnen Sie die Abschreibungen und Buchwerte der Jahre 1 und 2.</li>
+                <li>Wie hoch ist der jährliche Abschreibungsbetrag ab Jahr 3?</li>
+                <li>Buchen Sie die Abschreibung in Jahr 3 und geben Sie Aktivkonto, WB und Buchwert am Ende von Jahr 3 an.</li>
+              </ol>
+              <details>
+                <summary>Lösung anzeigen</summary>
+                <div class="loesung">
+                  <p class="step">Ansatz erkennen</p>
+                  <p>„Wechsel der Methode“: Buchwert zum Wechselzeitpunkt bestimmen, Restnutzungsdauer ermitteln, linear neu rechnen. Der Buchungssatz ändert sich nicht.</p>
+                  <p class="step">Lösungsweg</p>
+                  <ol type="a">
+                    <li>Jahr 1: 25 % von 80'000 = <strong>20'000</strong>, Buchwert 60'000. Jahr 2: 25 % von 60'000 = <strong>15'000</strong>, Buchwert <strong>45'000</strong>.</li>
+                    <li>Restnutzungsdauer = 6 − 2 = 4 Jahre. (45'000 − 5'000) ÷ 4 = <strong>10'000</strong> pro Jahr.</li>
+                    <li><code>Abschreibungen / WB Maschinen 10'000</code>. Ende Jahr 3: Maschinen 80'000, WB 45'000 (20'000 + 15'000 + 10'000), Buchwert <strong>35'000</strong>.</li>
+                  </ol>
+                  <p class="step">Probe</p>
+                  <p>Ende Jahr 6: 45'000 − 4 × 10'000 = 5'000 = Liquidationserlös.</p>
+                  <p class="step">Typischer Irrweg</p>
+                  <p style="margin-bottom:0">(80'000 − 5'000) ÷ 6 = 12'500 zu rechnen. Das ignoriert die bereits verbuchten 35'000 und würde die Maschine unter den Liquidationserlös abschreiben.</p>
+                </div>
+              </details>
+            </div>
+
             <h3>Level 4 — Transfer</h3>
 
             <div class="ue">
               <span class="lvl l4">Level 4</span>
-              <h4>Übung 13 — Fehlersuche</h4>
+              <h4>Übung 15 — Fehlersuche</h4>
               <p>
                 Eine Mitlernende hat die folgenden vier Abschlussbuchungen gemacht. Finden
                 Sie jeweils den Fehler, korrigieren Sie ihn und begründen Sie.
@@ -2504,7 +3020,7 @@
 
             <div class="ue">
               <span class="lvl l4">Level 4</span>
-              <h4>Übung 14 — Welches Instrument?</h4>
+              <h4>Übung 16 — Welches Instrument?</h4>
               <p>
                 Entscheiden Sie für jeden Sachverhalt per 31.12.: Abschreibung,
                 Rechnungsabgrenzung, Rückstellung, VLL oder keine Buchung? Begründen Sie
@@ -2568,7 +3084,7 @@
 
             <div class="ue">
               <span class="lvl l4">Level 4</span>
-              <h4>Übung 15 — Beurteilung: Abschreibung unterlassen</h4>
+              <h4>Übung 17 — Beurteilung: Abschreibung unterlassen</h4>
               <p>
                 Ein Einzelunternehmer verzichtet beim Abschluss bewusst auf die fällige
                 Abschreibung des Geschäftsfahrzeugs von CHF 40'000, weil das Jahr ohnehin
@@ -2607,9 +3123,9 @@
             </div>
           </section>
 
-          <!-- ============ 17 ============ -->
+          <!-- ============ 18 ============ -->
           <section id="simulation">
-            <h2><span class="num">17</span>Prüfungssimulation</h2>
+            <h2><span class="num">18</span>Prüfungssimulation</h2>
             <p class="sub">
               Level 5 — gemischte Geschäftsfälle wie an der Prüfung. Die Aufgaben verraten
               die Methode nicht. 20 Punkte, Richtzeit 45 Minuten. Lösen Sie alles am Stück,
@@ -2911,9 +3427,9 @@
             </div>
           </section>
 
-          <!-- ============ 18 ============ -->
+          <!-- ============ 19 ============ -->
           <section id="lastminute">
-            <h2><span class="num">18</span>Last-Minute-Repetition</h2>
+            <h2><span class="num">19</span>Last-Minute-Repetition</h2>
             <p class="sub">
               Die Checkliste für den Abend davor. Ersetzt die Zusammenfassung nicht —
               prüft nur, ob etwas fehlt.
@@ -2928,6 +3444,8 @@
                     <tbody>
                       <tr><td>Abschreibung direkt</td><td><code>Abschreibungen / Aktivkonto</code></td></tr>
                       <tr><td>Abschreibung indirekt</td><td><code>Abschreibungen / WB Aktivkonto</code></td></tr>
+                      <tr><td>Veräusserungsgewinn (Verkauf &gt; Buchwert)</td><td><code>Bank / Aktivkonto (Buchwert) und Bank / a. o. Ertrag (Gewinn)</code></td></tr>
+                      <tr><td>Veräusserungsverlust (Verkauf &lt; Buchwert)</td><td><code>Bank / Aktivkonto und a. o. Aufwand / Aktivkonto (Verlust)</code></td></tr>
                       <tr><td>WB auflösen bei Verkauf</td><td><code>WB Aktivkonto / Aktivkonto</code></td></tr>
                       <tr><td>Aufwand zu gross</td><td><code>aRA / Aufwandskonto</code></td></tr>
                       <tr><td>Ertrag zu klein</td><td><code>aRA / Ertragskonto</code></td></tr>
@@ -2949,6 +3467,8 @@
                   <li>Linear jährlich = (Anschaffungskosten − Restwert) ÷ Nutzungsdauer</li>
                   <li>Linearer Satz = Betrag ÷ (Anschaffungskosten − Restwert) × 100</li>
                   <li>Degressiv = Buchwert am Jahresanfang × Satz</li>
+                  <li>Linear mit Liquidationserlös = (AK − Liquidationserlös) ÷ Nutzungsdauer</li>
+                  <li>Methodenwechsel auf linear = (Buchwert − Liquidationserlös) ÷ Restnutzungsdauer</li>
                   <li>Degressiver Satz ≈ doppelter linearer Satz</li>
                   <li>ESTV-Tabellenwert = Satz vom Buchwert; vom Anschaffungswert <strong>÷ 2</strong></li>
                   <li>Marchzins = Kapital × Satz × Monate ÷ 12</li>
@@ -2979,7 +3499,9 @@
               <li>Ich kann erklären, warum eine Abschreibung ein Aufwand ist, obwohl kein Geld fliesst.</li>
               <li>Ich erkenne an einer Aufgabe sofort, ob direkt oder indirekt gebucht wird.</li>
               <li>Ich kann linear und degressiv rechnen und weiss, welche Basis jeweils gilt.</li>
-              <li>Ich weiss, wann ein ESTV-Satz halbiert werden muss.</li>
+              <li>Ich kann den Abschreibungsbetrag mit Liquidationserlös berechnen.</li>
+              <li>Ich kann die Methode wechseln, ohne rückwirkend zu korrigieren, und rechne ab Buchwert über die Restnutzungsdauer.</li>
+              <li>Ich erkenne Veräusserungsgewinn und -verlust und kann auch eine Entsorgung verbuchen.</li>
               <li>Ich kann einen Anlageverkauf in der richtigen Reihenfolge verbuchen, inklusive Auflösung der Wertberichtigung.</li>
               <li>Ich kann begründen, warum eine Abschreibung die Liquidität indirekt schont.</li>
               <li>Ich weiss, in welche Richtung stille Reserven den Abschreibungsbetrag verändern.</li>
@@ -3020,5 +3542,22 @@
         </footer>
       </div>
     </div>
+      <script>
+      (function () {
+        var btn = document.getElementById("menu-btn");
+        var nav = document.getElementById("toc");
+        var desktop = window.matchMedia("(min-width: 981px)");
+        function set(open) {
+          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open);
+          btn.setAttribute("aria-label", open ? "Menü schliessen" : "Menü öffnen");
+          document.documentElement.classList.toggle("menu-open", open);
+        }
+        btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+        nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); btn.focus(); } });
+        desktop.addEventListener("change", function () { set(false); });
+      })();
+    </script>
   </body>
 </html>
